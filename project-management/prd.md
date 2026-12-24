@@ -301,6 +301,7 @@ règle « rien hors périmètre ». Ils restent dans `docs/06`.
 | NFR-022 | Contrôle des dépendances entre modules | Un module n'écrit jamais dans les tables d'un autre | `docs/05` |
 | NFR-023 | Contrat OpenAPI généré et vérifié en intégration continue | À jour à chaque livraison | API-03 |
 | NFR-024 | Toute fonction est disponible par l'API et décrite dans OpenAPI | Définition de terminé | `CLAUDE.md` |
+| NFR-026 | Un contrôle automatisé et régulier des versions des outils et des dépendances, dont les constats sont regroupés dans une seule issue ou pull request | Composer, image de base, actions d'intégration continue, avis de sécurité ; une seule issue ou PR, jamais une par dépendance | `docs/05` |
 
 ### 6.6 Langues
 

@@ -91,6 +91,23 @@ de calcul ne s'en trouvent pas gênés : ils sont du PHP pur, sans serveur. Rest
 | ADR-06 | Quelle bibliothèque de graphiques ? | À comparer sur : barres empilées, nuage de points, accessibilité, poids |
 | ADR-07 | Quel fournisseur d'IA ? | Un seul au départ, derrière une interface |
 
+## Maintenance des versions
+
+Les versions de la pile sont datées : elles vieillissent, et les vérifier à la
+main ne tient pas dans la durée.
+
+Un contrôle automatisé passe à intervalle régulier sur les versions des outils
+et des dépendances, et **regroupe ses constats dans une seule issue ou une seule
+pull request**, jamais une par dépendance. Il couvre les dépendances Composer,
+l'image de base, les actions d'intégration continue, et signale les avis de
+sécurité.
+
+Ce contrôle complète l'analyse des dépendances à chaque livraison : celle-ci
+bloque une livraison vulnérable, celui-là entretient la pile sans attendre
+qu'une livraison la révèle.
+
+Le choix de l'outil reste à trancher : voir ADR-08.
+
 ## Environnements
 
 - Local : Docker Compose, une commande pour démarrer et charger le jeu fictif.

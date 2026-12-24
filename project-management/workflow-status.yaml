@@ -3,7 +3,7 @@
 project: fabrique
 track: enterprise
 initialized_at: 2026-12-24T08:27:14Z
-current_phase: planning
+current_phase: design
 
 # Track imposé par l'option --enterprise, et confirmé par le score de
 # complexité calculé sur docs/ : 16 points (seuil Enterprise : 15).
@@ -40,10 +40,21 @@ phases:
       threshold: "80%"
       verdict: passed
   design:
-    status: pending
+    status: done
+    completed_at: 2026-12-24T08:50:44Z
     artifacts:
-      tech_spec: pending
-      architecture: pending
+      tech_spec: done
+      architecture: done
+      adr: done
+    spec_gate:
+      run_at: 2026-12-24T08:50:44Z
+      score: "100/100"
+      threshold: "90%"
+      verdict: passed
+    open_decisions:
+      - "ADR-06 : biblioth\u00e8que de graphiques, aucune d\u00e9cision prise"
+      - "ADR-03 : accept\u00e9 sous r\u00e9serve de la mesure de performance"
+      - "ADR-08 : outil de suivi des versions, \u00e0 aligner sur les autres d\u00e9p\u00f4ts"
   implementation:
     status: pending
 
@@ -56,5 +67,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Phase de conception : spécification technique et rédaction des ADR"
-next_command: "/bear-workflow:design"
+next_action: "Backlog dérivé du PRD et de la spécification technique"
+next_command: "/bear-workflow:plan --only=backlog"

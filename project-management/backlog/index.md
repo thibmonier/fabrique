@@ -1,6 +1,6 @@
 # Backlog Index
 
-> Dernière mise à jour: $(date +%Y-%m-%d)
+> Dernière mise à jour : 2026-12-24
 
 ---
 
@@ -33,6 +33,24 @@ _Aucun sprint actif_
 | US | EPIC | Points | Priorité | Statut |
 |----|------|--------|----------|--------|
 | - | - | - | - | - |
+
+---
+
+## À porter au backlog lors de sa génération
+
+Le backlog n'est pas encore généré : il le sera par
+`/bear-workflow:plan --only=backlog`, à partir de `project-management/prd.md`.
+Les exigences ci-dessous sont déjà portées par le PRD et devront donner une
+story.
+
+| Exigence | Sujet | Où elle est déjà inscrite |
+|----------|-------|---------------------------|
+| NFR-026 | Contrôle automatisé et régulier des versions des outils et des dépendances, constats regroupés dans **une seule issue ou PR**, jamais une par dépendance | `docs/05` section « Maintenance des versions », PRD § 6.5, ADR-08 |
+
+Cette story appartient au lot 1 de l'ordre de réalisation, « Socle et calculs » :
+la compatibilité PHP 8.6 de chaque dépendance est à vérifier avant de figer
+`composer.json` (CT-01), et le contrôle régulier est l'outil de cette
+vérification.
 
 ---
 
