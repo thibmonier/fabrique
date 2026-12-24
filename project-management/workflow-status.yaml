@@ -42,6 +42,15 @@ phases:
     backlog_gate:
         run_at: "2026-12-24T09:14:27Z"
         verdict: failed
+        accepted_deviation:
+          scope: "EPIC-001 uniquement (lot 1)"
+          decided_at: "2026-12-24T10:01:44Z"
+          decided_by: "utilisateur"
+          criterion: "INVEST I (Independent)"
+          rationale: >-
+            Les dépendances du lot 1 sont la chaîne du produit : importer,
+            calculer, qualifier, afficher. Aucune n'est circulaire. L'écart est
+            accepté pour ce lot ; la question est à reposer pour les lots 2 à 5.
         reason: >-
           Critère INVEST « I » : la porte considère qu'une story dont blocked_by
           n'est pas vide n'est pas indépendante. 33 des 34 stories ont au moins une
@@ -73,7 +82,22 @@ phases:
       - "ADR-06 : accepté (Symfony UX Chart.js) ; accessibilité du canvas à vérifier au lecteur d'écran"
       - "ADR-09 : accepté pour le prototype ; comparaison des bibliothèques CSS rouverte pour la v0"
   implementation:
-    status: pending
+    status: in_progress
+    current_sprint: "sprint-1-walking_skeleton"
+    sprint_ready_gate:
+      run_at: "2026-12-24T10:06:30Z"
+      score: "100/100"
+      verdict: passed
+      stories_ready: 5
+      points: 31
+      tasks: 37
+      estimated_hours: 125
+      working_days: 9
+      note: >-
+        Les six critères sont validés, dont les quatre requis. Réserve hors
+        porte : 125 h estimées pour 9 jours ouvrés, soit environ 14 h par jour.
+        Les points disent la taille, les heures disent la charge. Sortir US-010
+        ramènerait le sprint à 26 points et 106 h sans casser le squelette.
 
 # La spécification de ce projet existe déjà et fait autorité : docs/01 à 06.
 # Les artefacts ci-dessus la reprennent, ils ne la remplacent pas.
@@ -84,5 +108,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Démarrer le sprint 1 (Walking Skeleton, 31 points)"
-next_command: "/bear-workflow:start 1"
+next_action: "Développer en TDD, en commençant par TASK-001 puis TASK-003 (goulot : dix tâches en dépendent)"
+next_command: "/bear-workflow:implement 1"

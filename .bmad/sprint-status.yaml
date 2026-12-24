@@ -1,29 +1,59 @@
 # .bmad/sprint-status.yaml
 version: "1.0"
 metadata:
-  sprint_id: "sprint-0"
-  name: "Non démarré"
-  start_date: ""
-  end_date: ""
-  goal: ""
+  sprint_id: "sprint-1-walking_skeleton"
+  name: "Walking Skeleton"
+  start_date: "2026-12-24"
+  end_date: "2027-01-07"
+  working_days: 9
+  goal: >-
+    Importer un fichier de temps, calculer l'atterrissage d'un projet et
+    l'afficher sur sa fiche, par l'écran et par l'API, avec les droits des deux
+    profils.
+  capacity_points: 31
+  estimated_hours: 125
 stories:
   US-001:
     title: "Socle technique et intégration continue"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 8
       completed: 0
+      list:
+        - TASK-001
+        - TASK-002
+        - TASK-003
+        - TASK-004
+        - TASK-005
+        - TASK-006
+        - TASK-007
+        - TASK-008
+      status:
+        TASK-001: to-do
+        TASK-002: to-do
+        TASK-003: to-do
+        TASK-004: to-do
+        TASK-005: to-do
+        TASK-006: to-do
+        TASK-007: to-do
+        TASK-008: to-do
     acceptance_criteria:
       total: 5
       validated: 0
+    dependencies: []
     blocked_reason: null
     history:
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-24T10:06:02Z"
+        note: "Selected for sprint-1-walking_skeleton"
+
   US-002:
     title: "Veille des versions et des avis de sécurité"
     status: backlog
@@ -43,21 +73,45 @@ stories:
         note: "Story created"
   US-003:
     title: "Import CSV rejouable, erreurs ligne par ligne"
-    status: backlog
+    status: ready-for-dev
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 8
       completed: 0
+      list:
+        - TASK-009
+        - TASK-010
+        - TASK-011
+        - TASK-012
+        - TASK-013
+        - TASK-014
+        - TASK-015
+        - TASK-016
+      status:
+        TASK-009: to-do
+        TASK-010: to-do
+        TASK-011: to-do
+        TASK-012: to-do
+        TASK-013: to-do
+        TASK-014: to-do
+        TASK-015: to-do
+        TASK-016: to-do
     acceptance_criteria:
       total: 5
       validated: 0
+    dependencies: ["US-001"]
     blocked_reason: null
     history:
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-24T10:06:02Z"
+        note: "Selected for sprint-1-walking_skeleton"
+
   US-004:
     title: "Correspondance d'identifiants et anomalies"
     status: backlog
@@ -77,21 +131,41 @@ stories:
         note: "Story created"
   US-005:
     title: "Calculs d'un projet : atterrissage, dérive, avancement"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 6
       completed: 0
+      list:
+        - TASK-017
+        - TASK-018
+        - TASK-019
+        - TASK-020
+        - TASK-021
+        - TASK-022
+      status:
+        TASK-017: to-do
+        TASK-018: to-do
+        TASK-019: to-do
+        TASK-020: to-do
+        TASK-021: to-do
+        TASK-022: to-do
     acceptance_criteria:
       total: 5
       validated: 0
+    dependencies: ["US-001", "US-003"]
     blocked_reason: null
     history:
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-24T10:06:02Z"
+        note: "Selected for sprint-1-walking_skeleton"
+
   US-006:
     title: "Marges vendue et à terminaison, avec détail du calcul"
     status: backlog
@@ -128,21 +202,45 @@ stories:
         note: "Story created"
   US-008:
     title: "Connexion et droits des deux profils, écran et API"
-    status: backlog
+    status: ready-for-dev
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 8
       completed: 0
+      list:
+        - TASK-023
+        - TASK-024
+        - TASK-025
+        - TASK-026
+        - TASK-027
+        - TASK-028
+        - TASK-029
+        - TASK-030
+      status:
+        TASK-023: to-do
+        TASK-024: to-do
+        TASK-025: to-do
+        TASK-026: to-do
+        TASK-027: to-do
+        TASK-028: to-do
+        TASK-029: to-do
+        TASK-030: to-do
     acceptance_criteria:
       total: 5
       validated: 0
+    dependencies: ["US-001"]
     blocked_reason: null
     history:
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-24T10:06:02Z"
+        note: "Selected for sprint-1-walking_skeleton"
+
   US-009:
     title: "Liste des projets triée par dérive"
     status: backlog
@@ -162,21 +260,41 @@ stories:
         note: "Story created"
   US-010:
     title: "Fiche projet : vendu, consommé, reste à faire, atterrissage"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
-      total: 0
+      total: 6
       completed: 0
+      list:
+        - TASK-031
+        - TASK-032
+        - TASK-033
+        - TASK-034
+        - TASK-035
+        - TASK-036
+      status:
+        TASK-031: to-do
+        TASK-032: to-do
+        TASK-033: to-do
+        TASK-034: to-do
+        TASK-035: to-do
+        TASK-036: to-do
     acceptance_criteria:
       total: 5
       validated: 0
+    dependencies: ["US-005", "US-008"]
     blocked_reason: null
     history:
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-24T10:06:02Z"
+        note: "Selected for sprint-1-walking_skeleton"
+
   US-011:
     title: "Saisie du reste à faire par lot, historisée"
     status: backlog
@@ -585,6 +703,12 @@ stories:
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+cross_cutting_tasks:
+  TASK-037:
+    title: "Vérifier les versions de la pile avant de figer composer.json"
+    status: to-do
+    sprint_id: "sprint-1-walking_skeleton"
+    estimated_hours: 3
 routing:
   auto_transitions:
     enabled: true
