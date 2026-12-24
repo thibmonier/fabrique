@@ -2,4 +2,9 @@
 router:
     # Configure how to generate URLs in non-HTTP contexts, such as CLI commands.
     # See https://symfony.com/doc/current/routing.html#generating-urls-in-commands
-    default_uri: '%env(DEFAULT_URI)%'
+    # The runtime loads no dotenv file, so DEFAULT_URI carries its own default
+    # here: only a real deployment needs to override it.
+    default_uri: '%env(default:router_default_uri:DEFAULT_URI)%'
+
+parameters:
+    router_default_uri: 'http://localhost'

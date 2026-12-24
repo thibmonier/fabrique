@@ -81,7 +81,7 @@ stories:
         note: "Story created"
   US-003:
     title: "Import CSV rejouable, erreurs ligne par ligne"
-    status: ready-for-dev
+    status: in-progress
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
@@ -119,6 +119,10 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-24T10:48:26Z"
+        note: "wave 2 dispatched to an isolated worker"
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
@@ -210,7 +214,7 @@ stories:
         note: "Story created"
   US-008:
     title: "Connexion et droits des deux profils, écran et API"
-    status: ready-for-dev
+    status: in-progress
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
@@ -248,6 +252,10 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-24T10:48:26Z"
+        note: "wave 2 dispatched to an isolated worker"
 
   US-009:
     title: "Liste des projets triée par dérive"

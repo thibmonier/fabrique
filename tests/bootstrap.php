@@ -2,20 +2,12 @@
 
 declare(strict_types=1);
 
-use Symfony\Component\Dotenv\Dotenv;
-
 require dirname(__DIR__) . '/vendor/autoload.php';
 
 // Configuration comes from the container environment: compose.yaml and the CI
-// workflow both inject APP_ENV, DATABASE_URL and REFERENCE_DATE. The dotenv
-// files are a local convenience only and are never committed, so boot them
-// only when one is present.
-$dotenv = dirname(__DIR__) . '/.env';
-
-if (is_file($dotenv) || is_file($dotenv . '.local.php')) {
-    (new Dotenv())->bootEnv($dotenv);
-}
-
+// workflow inject APP_ENV, APP_DEBUG, APP_SECRET and DATABASE_URL. The runtime
+// loads no dotenv file (extra.runtime.disable_dotenv in composer.json), so
+// nothing here reads one either.
 $_SERVER['APP_ENV'] ??= 'test';
 $_SERVER['APP_DEBUG'] ??= '1';
 
