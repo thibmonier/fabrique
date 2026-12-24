@@ -1,0 +1,16 @@
+{
+  "lang": "fr",
+  "techs": [
+    "symfony",
+    "php"
+  ],
+  "infra": [
+    "docker"
+  ],
+  "hooks": {
+    "profile": "default",
+    "memory": false
+  },
+  "marketplace": "bear-craft-631b9c9b",
+  "version": "unknown"
+}
