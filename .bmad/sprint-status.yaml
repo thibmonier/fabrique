@@ -15,7 +15,7 @@ metadata:
 stories:
   US-001:
     title: "Socle technique et intégration continue"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
@@ -61,6 +61,10 @@ stories:
         to: "review"
         at: "2026-12-24T10:37:59Z"
         note: "8/8 tasks done, DoD met after one fix round; claims verified by the lead"
+      - from: "review"
+        to: "done"
+        at: "2026-12-24T12:09:34Z"
+        note: "squash-merged into main as ae2fadc, CI green; merged on the user's explicit GO, without a separate human code review"
 
   US-002:
     title: "Veille des versions et des avis de sécurité"
@@ -81,7 +85,7 @@ stories:
         note: "Story created"
   US-003:
     title: "Import CSV rejouable, erreurs ligne par ligne"
-    status: review
+    status: done
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
@@ -127,6 +131,10 @@ stories:
         to: "review"
         at: "2026-12-24T11:07:02Z"
         note: "8/8 tasks done; claims verified by the lead on the up-to-date tree. Import authorization deferred to US-008."
+      - from: "review"
+        to: "done"
+        at: "2026-12-24T12:09:34Z"
+        note: "squash-merged into main as ae2fadc, CI green; merged on the user's explicit GO, without a separate human code review"
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
@@ -218,7 +226,7 @@ stories:
         note: "Story created"
   US-008:
     title: "Connexion et droits des deux profils, écran et API"
-    status: review
+    status: done
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
@@ -264,6 +272,10 @@ stories:
         to: "review"
         at: "2026-12-24T11:50:41Z"
         note: "8/8 tasks done; merged with US-003 by the lead, four integration defects fixed. Branch coverage of src/Acces at 76% is still to be raised."
+      - from: "review"
+        to: "done"
+        at: "2026-12-24T12:09:34Z"
+        note: "squash-merged into main as ae2fadc, CI green; merged on the user's explicit GO, without a separate human code review"
 
   US-009:
     title: "Liste des projets triée par dérive"
