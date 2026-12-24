@@ -4,8 +4,15 @@ framework:
     secret: '%env(APP_SECRET)%'
 
     # Note that the session will be started ONLY if you read or write from it.
+    # Session cookie: HttpOnly, Secure as soon as the request is HTTPS, SameSite=Lax (rule 11).
+    # The 20-minute inactivity limit is enforced by App\Acces\Security\IdleSessionListener;
+    # gc_maxlifetime only lets PHP drop abandoned sessions.
     session:
         isolate_attributes: true
+        cookie_secure: auto
+        cookie_httponly: true
+        cookie_samesite: lax
+        gc_maxlifetime: 1800
 
     #esi: true
     #fragments: true

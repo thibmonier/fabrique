@@ -3,8 +3,7 @@
 ```mermaid
 graph TB
     CP["Chef de projet<br/>(P-001)<br/>Saisit, cote, demande"]
-    DIR["Directeur<br/>(P-002)<br/>Consulte, arbitre, ajuste"]
-    ADM["Administrateur<br/>(P-003)<br/>Comptes et imports"]
+    DIR["Directeur<br/>(P-002)<br/>Consulte, arbitre, ajuste<br/>Tient les comptes et les imports"]
 
     APP["<b>Pilotage de projets</b><br/>Application web Symfony<br/>Dérive, marge, facturation, staffing"]
 
@@ -13,7 +12,6 @@ graph TB
 
     CP -->|"Point hebdomadaire, reste à faire,<br/>notes, demandes d'arbitrage"| APP
     DIR -->|"Lecture, réponses d'arbitrage,<br/>ajustement tracé"| APP
-    ADM -->|"Comptes, lancement des imports"| APP
 
     FIC -->|"Import manuel, format de docs/03"| APP
     APP -->|"Texte anonymisé<br/>(codes au lieu des noms)"| IA
@@ -24,7 +22,7 @@ graph TB
     classDef person fill:#2d333b,stroke:#444c56,color:#fff
     class APP sys
     class IA,FIC ext
-    class CP,DIR,ADM person
+    class CP,DIR person
 ```
 
 ## Lecture

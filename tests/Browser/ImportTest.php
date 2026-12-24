@@ -6,7 +6,7 @@ namespace App\Tests\Browser;
 
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Acces\AccesWebTestCase;
 
 /**
  * US-003, FR-024 / FR-026: the journey "drop a file, read the report" through the rendered pages.
@@ -14,15 +14,17 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
  * shortcut: drives the HTML with Symfony's BrowserKit, not a real browser (no JavaScript is used by
  * the screen); a Panther/Playwright run is worth adding when the screens gain Stimulus behaviour.
  */
-final class ImportTest extends WebTestCase
+final class ImportTest extends AccesWebTestCase
 {
-    private KernelBrowser $client;
     private string $directory;
 
     protected function setUp(): void
     {
-        $this->client = self::createClient();
-        self::getContainer()->get(Connection::class)->executeStatement('TRUNCATE anomalies, import_findings, imports, temps, projets, collaborateurs RESTART IDENTITY CASCADE');
+        parent::setUp();
+        $this->connection()->executeStatement('TRUNCATE anomalies, import_findings, imports, temps, projets, collaborateurs RESTART IDENTITY CASCADE');
+        // US-008 reserves the import to the director, checked server-side by one policy for the
+        // screen and the API alike. These tests therefore sign in like any caller would.
+        $this->loginAs(self::DIRECTOR);
         $this->directory = sys_get_temp_dir() . '/import-browser-' . bin2hex(random_bytes(4));
         mkdir($this->directory);
     }

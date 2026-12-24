@@ -89,8 +89,7 @@ gel d'un résultat à une date et l'isolement des données sensibles.
 | Persona | Objectif |
 | --- | --- |
 | P-001 Chef de projet | Rendre un point juste en moins de 10 minutes, et obtenir une décision quand il est bloqué. |
-| P-002 Directeur | Savoir en moins d'une minute sur quoi il est attendu, et décider sur pièces. |
-| P-003 Administrateur | Importer sans doublon et savoir quelle ligne a échoué. |
+| P-002 Directeur | Savoir en moins d'une minute sur quoi il est attendu, décider sur pièces, et importer sans doublon en sachant quelle ligne a échoué. |
 
 ### 3.3 Indicateurs
 
@@ -139,7 +138,7 @@ anti-personas et la matrice personas / fonctionnalités.
 
 | ID | Persona | Périmètre dans le prototype |
 | --- | --- | --- |
-| P-003 | Administrateur | Comptes et imports seulement. L'accueil administrateur est exclu. |
+| — | Administrateur | `docs/01` n'a que deux profils : l'administration se limite aux comptes et aux imports, et revient au directeur. L'accueil administrateur est exclu. |
 
 ### 4.3 Parcours
 

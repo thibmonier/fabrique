@@ -48,9 +48,19 @@ docker compose exec app php bin/console app:dataset:load                        
 
 `app:dataset:load` remplace le contenu des 13 tables par celui des fichiers de `data/` (28 collaborateurs, 12 projets, 526 temps…) et affiche le nombre de lignes par table. Elle est relançable sans doublons. Limite (`shortcut:` dans `DatasetLoader`) : elle écrit directement dans les tables de tous les modules ; les interfaces d'écriture par module arrivent avec les vrais imports (US-003).
 
+### Comptes et droits (US-008)
+
+Deux profils : chef de projet (ses projets) et directeur (tous). Les droits sont décidés à un seul endroit, `App\Acces\Domain\AccessPolicy`, que l'écran, l'API et le futur export appellent par `App\Acces\Http\AccessGate`. Aucun mot de passe n'est versionné : la commande suivante crée les comptes fictifs (chefs de projet C01 à C04 et un directeur) avec des mots de passe générés, affichés une seule fois.
+
+```bash
+docker compose exec app php bin/console app:acces:seed-demo-users
+```
+
+Connexion : <http://localhost:8080/connexion> ou `POST /api/login` (`{"email", "password"}`). Session expirée après 20 minutes d'inactivité ; 5 échecs de connexion en 15 minutes bloquent la connexion (429).
+
 ### Import de fichiers CSV (US-003)
 
-Écran : <http://localhost:8080/imports> (dépôt, compte rendu, rejets par numéro de ligne). API : `POST /api/imports` (multipart : `fichier` + `type` parmi `collaborateurs`, `projets`, `temps`) et `GET /api/imports/{id}`, décrites dans le contrat OpenAPI. Un fichier rejoué met à jour sans doublon (clés d'unicité en base) ; une ligne en erreur est rejetée avec son numéro ; rien n'est supprimé. L'import écrit par les interfaces d'écriture des modules (`src/Projet/Write`, `src/Temps/Write`), pas dans leurs tables. Limites (`shortcut:` dans le code) : aucune authentification avant US-008, trois types de fichiers sur treize.
+Écran : <http://localhost:8080/imports> (dépôt, compte rendu, rejets par numéro de ligne). API : `POST /api/imports` (multipart : `fichier` + `type` parmi `collaborateurs`, `projets`, `temps`) et `GET /api/imports/{id}`, décrites dans le contrat OpenAPI. Un fichier rejoué met à jour sans doublon (clés d'unicité en base) ; une ligne en erreur est rejetée avec son numéro ; rien n'est supprimé. L'import écrit par les interfaces d'écriture des modules (`src/Projet/Write`, `src/Temps/Write`), pas dans leurs tables. L'import est réservé au directeur et vérifié côté serveur par la même politique que le reste (US-008). Limite (`shortcut:` dans le code) : trois types de fichiers sur treize.
 
 ## Configuration
 

@@ -108,50 +108,33 @@ inutile sur ce qui va bien.
 journalier par profil, le staffing de toute l'entité, les finances. Ajuste le
 reste à faire de façon tracée. Répond aux arbitrages.
 
-## P-003 — Administrateur (secondaire, fonction réduite)
-
-**Identité.** Rôle tenu par le directeur ou par l'auteur pendant le prototype,
-sans écran dédié.
-
-**Périmètre.** `docs/01` exclut l'accueil administrateur du prototype :
-« l'administration se limite aux comptes et aux imports ». Ce persona n'a donc
-ni tableau de bord ni parcours propre.
-
-**Objectifs**
-
-1. Créer et désactiver des comptes locaux avec mot de passe (ACC, `docs/01`).
-2. Lancer un import CSV et lire les erreurs ligne par ligne (INT-05).
-3. Rejouer un import sans créer de doublon (INT-04).
-
-**Frustrations**
-
-1. Un import qui échoue sans dire quelle ligne est en cause.
-2. Des éléments non reliés entre sources qui disparaissent des totaux (INT-01).
-
-**Ce qu'il ne fait pas dans le prototype.** Pas de gestion de rôles fins, pas
-de délégation, pas de synchronisation automatique : tout cela est exclu.
+**Fonction d'administration.** `docs/01` n'a que deux profils et exclut
+l'accueil administrateur : « L'administration se limite aux comptes et aux
+imports. » Ces deux tâches reviennent donc au directeur, sans écran dédié ni
+persona distinct — créer et désactiver des comptes locaux, lancer un import
+CSV et lire ses erreurs ligne par ligne (INT-04, INT-05).
 
 ## Matrice personas / fonctionnalités
 
 Trois étoiles : critique. Deux : important. Une : utile.
 
-| Fonctionnalité | P-001 Chef de projet | P-002 Directeur | P-003 Administrateur |
-| --- | --- | --- | --- |
-| Point hebdomadaire (PRJ-11 à PRJ-13) | ★★★ | ★★ | — |
-| Reste à faire par lot (PRJ-03) | ★★★ | ★★ | — |
-| Fiche projet, dérive et marge (PRJ-02, PRJ-04) | ★★★ | ★★★ | — |
-| Accueil avec alertes expliquées (ACC-01 à ACC-06) | ★★★ | ★★★ | — |
-| Décisions à prendre (ACC-09) | ★ | ★★★ | — |
-| Rouge imposé par les seuils (ACC-10) | ★★ | ★★★ | — |
-| Activité à 4 semaines (ACC-11) | ★★ | ★★★ | — |
-| Chiffres clés de l'entité (ACC-12) | — | ★★★ | — |
-| Dashboard Projets et filtres (DAS-02, DAS-05) | ★★ | ★★★ | — |
-| Échéancier de facturation (PRJ-05) | ★★ | ★★★ | — |
-| Notes partagées (PRJ-16) | ★★★ | ★★ | — |
-| Demande d'arbitrage (PRJ-17) | ★★★ | ★★★ | — |
-| Imports CSV (INT-01, INT-04, INT-05) | ★ | ★ | ★★★ |
-| Synthèse par l'IA (IA-01, IAG-02) | ★★ | ★ | — |
-| API et OpenAPI (API-01 à API-03) | — | — | ★ |
+| Fonctionnalité | P-001 Chef de projet | P-002 Directeur |
+| --- | --- | --- |
+| Point hebdomadaire (PRJ-11 à PRJ-13) | ★★★ | ★★ |
+| Reste à faire par lot (PRJ-03) | ★★★ | ★★ |
+| Fiche projet, dérive et marge (PRJ-02, PRJ-04) | ★★★ | ★★★ |
+| Accueil avec alertes expliquées (ACC-01 à ACC-06) | ★★★ | ★★★ |
+| Décisions à prendre (ACC-09) | ★ | ★★★ |
+| Rouge imposé par les seuils (ACC-10) | ★★ | ★★★ |
+| Activité à 4 semaines (ACC-11) | ★★ | ★★★ |
+| Chiffres clés de l'entité (ACC-12) | — | ★★★ |
+| Dashboard Projets et filtres (DAS-02, DAS-05) | ★★ | ★★★ |
+| Échéancier de facturation (PRJ-05) | ★★ | ★★★ |
+| Notes partagées (PRJ-16) | ★★★ | ★★ |
+| Demande d'arbitrage (PRJ-17) | ★★★ | ★★★ |
+| Imports CSV (INT-01, INT-04, INT-05) | ★ | ★★★ |
+| Synthèse par l'IA (IA-01, IAG-02) | ★★ | ★ |
+| API et OpenAPI (API-01 à API-03) | — | — |
 
 ## Anti-personas
 

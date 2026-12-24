@@ -6,21 +6,22 @@ namespace App\Tests\Integration;
 
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
-use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+use App\Tests\Acces\AccesWebTestCase;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 /**
  * US-003, FR-024 / FR-026: POST /api/imports and GET /api/imports/{id} follow architecture/api.md,
  * and their errors are RFC 9457 problem documents.
  */
-final class ImportApiTest extends WebTestCase
+final class ImportApiTest extends AccesWebTestCase
 {
-    private KernelBrowser $client;
-
     protected function setUp(): void
     {
-        $this->client = self::createClient();
-        self::getContainer()->get(Connection::class)->executeStatement('TRUNCATE anomalies, import_findings, imports, temps, projets, collaborateurs RESTART IDENTITY CASCADE');
+        parent::setUp();
+        $this->connection()->executeStatement('TRUNCATE anomalies, import_findings, imports, temps, projets, collaborateurs RESTART IDENTITY CASCADE');
+        // US-008 reserves the import to the director, checked server-side by one policy for the
+        // screen and the API alike. These tests therefore sign in like any caller would.
+        $this->loginAs(self::DIRECTOR);
     }
 
     public function testPostReturnsTheReportWithItsDocumentedShape(): void

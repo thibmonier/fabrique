@@ -218,12 +218,12 @@ stories:
         note: "Story created"
   US-008:
     title: "Connexion et droits des deux profils, écran et API"
-    status: in-progress
+    status: review
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list:
         - TASK-023
         - TASK-024
@@ -234,14 +234,14 @@ stories:
         - TASK-029
         - TASK-030
       status:
-        TASK-023: to-do
-        TASK-024: to-do
-        TASK-025: to-do
-        TASK-026: to-do
-        TASK-027: to-do
-        TASK-028: to-do
-        TASK-029: to-do
-        TASK-030: to-do
+        TASK-023: done
+        TASK-024: done
+        TASK-025: done
+        TASK-026: done
+        TASK-027: done
+        TASK-028: done
+        TASK-029: done
+        TASK-030: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -260,6 +260,10 @@ stories:
         to: "in-progress"
         at: "2026-12-24T10:48:26Z"
         note: "wave 2 dispatched to an isolated worker"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-24T11:50:41Z"
+        note: "8/8 tasks done; merged with US-003 by the lead, four integration defects fixed. Branch coverage of src/Acces at 76% is still to be raised."
 
   US-009:
     title: "Liste des projets triée par dérive"

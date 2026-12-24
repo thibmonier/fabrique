@@ -28,8 +28,7 @@ remplace pas.** En cas de contradiction, la spécification l'emporte.
 | ID | Persona | Rôle |
 | --- | --- | --- |
 | P-001 | Camille Roux | Chef de projet — persona principal |
-| P-002 | Dominique Vasseur | Directeur d'entité |
-| P-003 | Administrateur | Imports, configuration, exploitation |
+| P-002 | Dominique Vasseur | Directeur d'entité — tient aussi les comptes et les imports |
 
 Détail, matrice persona × fonctionnalité et anti-personas : `personas.md`.
 

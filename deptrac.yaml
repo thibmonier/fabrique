@@ -19,7 +19,7 @@ deptrac:
     - { name: Acces, collectors: [{ type: classLike, value: '^App\\Acces\\' }] }
     - { name: Shared, collectors: [{ type: classLike, value: '^App\\Shared\\' }] }
     - { name: Web, collectors: [{ type: classLike, value: '^App\\Web\\' }, { type: classLike, value: '^App\\Kernel$' }] }
-    - { name: Symfony, collectors: [{ type: classLike, value: '^Symfony\\' }] }
+    - { name: Symfony, collectors: [{ type: classLike, value: '^(Symfony|Psr|Twig)\\' }] }
     - { name: Doctrine, collectors: [{ type: classLike, value: '^(Doctrine|ApiPlatform)\\' }] }
   ruleset:
     Projet: [Shared, Symfony, Doctrine]

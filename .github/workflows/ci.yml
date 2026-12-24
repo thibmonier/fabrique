@@ -15,7 +15,11 @@ jobs:
     env:
       # Every PHP command runs in the project image, never on the runner's own PHP.
       # Tests and coverage use the CLI SAPI: pcov and Xdebug are not supported inside FrankenPHP.
-      RUN: docker run --rm --network ci -e APP_ENV=test -e APP_DEBUG=1 -e APP_SECRET=ci-only-not-a-secret -e DATABASE_URL=postgresql://app@database:5432/app?serverVersion=18 -v ${{ github.workspace }}:/app -w /app fabrique-dev
+      # COMPOSER_AUTH authenticates the downloads: an anonymous codeload.github.com share is rate
+      # limited, and a 429 there failed a run once. The token is the run's own, scoped to this
+      # repository, and is not a stored secret.
+      COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+      RUN: docker run --rm --network ci -e APP_ENV=test -e COMPOSER_AUTH -e APP_DEBUG=1 -e APP_SECRET=ci-only-not-a-secret -e DATABASE_URL=postgresql://app@database:5432/app?serverVersion=18 -v ${{ github.workspace }}:/app -w /app fabrique-dev
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
