@@ -69,6 +69,11 @@ jobs:
           $RUN php bin/console doctrine:database:create --if-not-exists
           $RUN php bin/console doctrine:migrations:migrate --no-interaction
 
+      # Panther tests run inside the step below, with the rest of the suite. This check is
+      # here so a missing browser fails with one clear line instead of a WebDriver timeout.
+      - name: Browser available for Panther
+        run: $RUN sh -c 'chromium --version && chromedriver --version'
+
       - name: Tests and coverage (Xdebug, CLI SAPI)
         run: |
           $RUN php -d memory_limit=2G -d zend_extension=xdebug -d xdebug.mode=coverage \
@@ -79,6 +84,9 @@ jobs:
 
       - name: Branch coverage threshold on calculation code (90 %, src/Pilotage)
         run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Pilotage 90
+
+      - name: Branch coverage threshold on access control (85 %, src/Acces)
+        run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Acces 85
 
       - name: Generate the OpenAPI contract
         run: $RUN php bin/console api:openapi:export --yaml --output=var/openapi.yaml

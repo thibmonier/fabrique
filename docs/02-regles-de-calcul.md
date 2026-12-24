@@ -77,12 +77,27 @@ Le taux d'intercontrat d'une semaine passe à l'orange au-delà de 10 % et au ro
 
 Les seuils sont des paramètres, pas des constantes dans le code.
 
+## Valeurs non calculables
+
+Une règle qui manque de données rend « non calculable » **comme valeur de retour**,
+jamais une exception ni un zéro. Un zéro est un chiffre faux présenté comme vrai :
+une marge de 0 % et une marge inconnue se lisent de la même façon à l'écran, et
+c'est exactement la confusion que cet outil existe pour supprimer. Chaque valeur
+non calculable porte le motif qui l'explique, affiché comme une demande de
+correction.
+
+Trois formules ont besoin des jours vendus : la dérive, la marge vendue et la
+marge perdue. La marge vendue divise par le montant du contrat, et la marge
+perdue ne divise pas, mais toutes trois valorisent les jours vendus ; aucune
+n'a de sens quand ce nombre est inconnu, nul ou négatif.
+
 ## Cas limites à tester
 
 | Cas | Résultat attendu |
 | --- | --- |
 | Dérive de 10 % exactement | Orange |
-| Jours vendus à zéro ou absents | Dérive « non calculable », orange, demande de correction |
+| Jours vendus à zéro, absents ou négatifs | Dérive, marge vendue et marge perdue « non calculables », orange, demande de correction |
+| Aucun temps saisi sur le projet | Marges « non calculables », faute de coût moyen ; le projet ne devient pas orange pour autant |
 | Aucun reste à faire saisi | Atterrissage « non calculable », orange, demande de saisie |
 | Consommé nul et reste à faire nul | Avancement de 0 %, sans division par zéro |
 | Consommé supérieur au vendu | Rouge, même si le reste à faire est nul |

@@ -108,5 +108,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Développer en TDD, en commençant par TASK-001 puis TASK-003 (goulot : dix tâches en dépendent)"
-next_command: "/bear-workflow:implement 1"
+next_action: "Faire relire la PR #2 par un humain (règle 09, jamais fait sur ce sprint), trancher les cinq questions de sprint-review.md, puis démarrer le sprint 2"
+next_command: "/bear-workflow:start 2"

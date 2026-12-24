@@ -106,7 +106,7 @@ final readonly class ProjectReadRepository
             $this->text($row, 'client'),
             $this->text($row, 'type'),
             $this->text($row, 'chef_de_projet_id'),
-            (float) $this->text($row, 'jours_vendus'),
+            null === $row['jours_vendus'] ? null : (float) $this->text($row, 'jours_vendus'), // nullable since the CSV import (US-003)
             (float) $this->text($row, 'montant_contrat'),
             $this->text($row, 'statut'),
             $this->text($row, 'prochain_jalon'),

@@ -75,6 +75,27 @@ abstract class AccesWebTestCase extends WebTestCase
         return $decoded;
     }
 
+    protected static function text(mixed $value): string
+    {
+        self::assertIsString($value);
+
+        return $value;
+    }
+
+    protected static function textOrNull(mixed $value): ?string
+    {
+        return null === $value ? null : self::text($value);
+    }
+
+    /** Number of rows a query returns for its first column, as an integer. */
+    protected function rowCount(string $sql): int
+    {
+        $count = $this->connection()->fetchOne($sql);
+        self::assertIsNumeric($count);
+
+        return (int) $count;
+    }
+
     protected function connection(): Connection
     {
         return self::getContainer()->get(Connection::class);

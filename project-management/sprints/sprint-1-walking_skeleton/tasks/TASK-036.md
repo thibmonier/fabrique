@@ -13,7 +13,7 @@ Parcours principal : connexion, liste, fiche projet.
 
 ## Fichiers à créer ou modifier
 
-- `tests/Browser/ProjectSheetTest.php`
+- `tests/Functional/ProjectSheetTest.php`
 
 ## Critères de validation
 

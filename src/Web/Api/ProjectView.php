@@ -17,7 +17,10 @@ use App\Projet\Repository\ProjectSummary;
 )]
 final class ProjectView
 {
-    /** @param array{libelle: string, date: string} $prochain_jalon */
+    /**
+     * @param array{libelle: string, date: string} $prochain_jalon
+     * @param array<string, mixed>|null $indicateurs calculated at read time; only on the single-project answer
+     */
     public function __construct(
         #[ApiProperty(identifier: true)]
         public string $id,
@@ -25,14 +28,16 @@ final class ProjectView
         public string $client,
         public string $type,
         public string $chef_de_projet_id,
-        public float $jours_vendus,
+        public ?float $jours_vendus,
         public float $montant_contrat,
         public string $statut,
         public array $prochain_jalon,
+        public ?array $indicateurs = null,
     ) {}
 
-    public static function fromSummary(ProjectSummary $p): self
+    /** @param array<string, mixed>|null $indicators */
+    public static function fromSummary(ProjectSummary $p, ?array $indicators = null): self
     {
-        return new self($p->id, $p->nom, $p->client, $p->type, $p->chefDeProjetId, $p->joursVendus, $p->montantContrat, $p->statut, ['libelle' => $p->prochainJalon, 'date' => $p->dateJalon]);
+        return new self($p->id, $p->nom, $p->client, $p->type, $p->chefDeProjetId, $p->joursVendus, $p->montantContrat, $p->statut, ['libelle' => $p->prochainJalon, 'date' => $p->dateJalon], $indicators);
     }
 }

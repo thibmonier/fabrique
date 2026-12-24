@@ -33,9 +33,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends git autoconf gc
 FROM base AS dev
 COPY --from=composer:2.11 /usr/bin/composer /usr/local/bin/composer
 COPY --from=xdebug-build /usr/local/lib/php/extensions /usr/local/lib/php/extensions
-RUN apt-get update && apt-get install -y --no-install-recommends git unzip \
+# Chromium and its driver are here for Panther, which drives a real browser: it
+# renders CSS, runs JavaScript and presses real keys, which BrowserKit cannot do.
+# Keyboard accessibility is a Definition of Done criterion, so it needs a real
+# browser to be checked at all. Chromium rather than Chrome: Google ships no
+# arm64 Linux build. The dev stage only -- production carries neither.
+RUN apt-get update && apt-get install -y --no-install-recommends git unzip chromium chromium-driver \
     && rm -rf /var/lib/apt/lists/*
-ENV APP_ENV=dev COMPOSER_ALLOW_SUPERUSER=1
+ENV APP_ENV=dev COMPOSER_ALLOW_SUPERUSER=1 \
+    PANTHER_NO_SANDBOX=1 \
+    PANTHER_CHROME_BINARY=/usr/bin/chromium \
+    PANTHER_CHROME_DRIVER_BINARY=/usr/bin/chromedriver
 
 # ---- prod
 FROM base AS prod

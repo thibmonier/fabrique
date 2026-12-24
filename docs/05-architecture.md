@@ -14,7 +14,7 @@ Une application unique découpée en modules, exposée par une API, déployée d
 | Interface | Twig, Stimulus, Live Components | Voir ADR-02 |
 | Graphiques | Une seule bibliothèque | Voir ADR-06 |
 | Traitements asynchrones | Messenger et Scheduler | Transport en base au départ |
-| Tests | PHPUnit, tests de navigateur sur les parcours principaux | |
+| Tests | PHPUnit ; Panther pilote un vrai navigateur sur les parcours principaux | Chromium dans l'image de développement seulement |
 | Qualité | PHPStan au niveau maximal, style PER-CS 3.0, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf |
 | Démonstration | Railway ou équivalent | Données fictives seulement |
 
@@ -64,7 +64,7 @@ Règles :
 | Affichage d'un écran | Moins de 2 secondes pour 95 % des requêtes |
 | Volume de référence | 50 personnes, 100 projets, 5 ans d'historique |
 | Tests | Toutes les règles de calcul et tous les droits |
-| Couverture de tests | 90 % des branches sur le code de calcul, 90 % des lignes ailleurs |
+| Couverture de tests | 90 % des branches sur le code de calcul, 85 % des branches sur le contrôle d'accès, 90 % des lignes ailleurs |
 
 La couverture de branches mesure si chaque comparaison a été éprouvée dans les deux
 sens. C'est la seule métrique qui dit quelque chose d'utile sur des règles à seuils :
@@ -72,7 +72,22 @@ une règle à trois paliers peut afficher 100 % des lignes en n'ayant jamais fra
 seul seuil. Elle n'est produite que par Xdebug en mode `coverage`, avec
 `pathCoverage="true"` dans `phpunit.xml` ; PCOV ne mesure que les lignes et reste
 bien plus rapide. D'où le partage : branches sur le code de calcul, qui est du PHP
-pur et s'exécute en quelques millisecondes, lignes sur le reste.
+pur et s'exécute en quelques millisecondes, lignes sur le reste. Le contrôle
+d'accès, lui aussi du PHP pur, est mesuré en branches pour la même raison : une
+table de droits se trompe dans un cas sur seize sans qu'une ligne manque.
+
+Son seuil est plus bas, à 85 %, et ce n'est pas une tolérance accordée à du code
+moins soigné. Xdebug compte comme branche le chemin `UnhandledMatchError` de
+chaque `match`, que PHP rend inatteignable dès que le `match` couvre tous les cas
+d'un enum. Une table de droits écrite ainsi — un `match` par action, un par rôle —
+porte donc un plafond mécanique bien en dessous de 100 %. Mesuré sur les seules
+branches atteignables, le contrôle d'accès dépasse 99 %.
+
+Un seuil qu'on ne peut pas atteindre ne protège rien : il pousse à écrire des
+tests dont le seul effet est de faire monter le compteur, par exemple en appelant
+une méthode privée par réflexion. La règle 07 demande de tester le comportement,
+pas l'implémentation ; le seuil est donc fixé à un niveau que le code franchit
+honnêtement, et sert de cliquet contre les régressions.
 
 Dans les deux cas, la couverture se collecte **hors de FrankenPHP**, par le SAPI
 CLI. La documentation officielle de FrankenPHP range pcov parmi les extensions
