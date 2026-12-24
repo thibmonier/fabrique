@@ -13,7 +13,7 @@ final readonly class ProjectSummary
         public string $client,
         public string $type,
         public string $chefDeProjetId,
-        public float $joursVendus,
+        public ?float $joursVendus,
         public float $montantContrat,
         public string $statut,
         public string $prochainJalon,

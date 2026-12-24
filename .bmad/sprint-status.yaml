@@ -155,12 +155,12 @@ stories:
         note: "Story created"
   US-005:
     title: "Calculs d'un projet : atterrissage, dérive, avancement"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
       total: 6
-      completed: 0
+      completed: 6
       list:
         - TASK-017
         - TASK-018
@@ -169,12 +169,12 @@ stories:
         - TASK-021
         - TASK-022
       status:
-        TASK-017: to-do
-        TASK-018: to-do
-        TASK-019: to-do
-        TASK-020: to-do
-        TASK-021: to-do
-        TASK-022: to-do
+        TASK-017: done
+        TASK-018: done
+        TASK-019: done
+        TASK-020: done
+        TASK-021: done
+        TASK-022: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -189,6 +189,10 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "review"
+        at: "2026-12-24T12:41:28Z"
+        note: "6/6 tasks done; ADR-03 measured at 7.7 ms p50 against a 2000 ms target, so the decision stands"
 
   US-006:
     title: "Marges vendue et à terminaison, avec détail du calcul"
