@@ -20,6 +20,9 @@ jobs:
       # repository, and is not a stored secret.
       COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
       RUN: docker run --rm --network ci -e APP_ENV=test -e COMPOSER_AUTH -e APP_DEBUG=1 -e APP_SECRET=ci-only-not-a-secret -e DATABASE_URL=postgresql://app@database:5432/app?serverVersion=18 -v ${{ github.workspace }}:/app -w /app fabrique-dev
+      # Same image and the same variables, in the dev environment. Kept beside RUN so the
+      # two lists cannot drift: a variable missing from one of them failed a run once.
+      RUN_DEV: docker run --rm -e APP_ENV=dev -e COMPOSER_AUTH -e APP_DEBUG=1 -e APP_SECRET=ci-only-not-a-secret -e DATABASE_URL=postgresql://app@database:5432/app?serverVersion=18 -v ${{ github.workspace }}:/app -w /app fabrique-dev
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -55,8 +58,8 @@ jobs:
 
       - name: Static analysis (PHPStan, max level)
         run: |
-          docker run --rm -e APP_ENV=dev -e APP_DEBUG=1 -e APP_SECRET=ci-only-not-a-secret -v "$PWD":/app -w /app fabrique-dev php bin/console cache:warmup
-          docker run --rm -e APP_ENV=dev -e APP_DEBUG=1 -e APP_SECRET=ci-only-not-a-secret -v "$PWD":/app -w /app fabrique-dev vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+          $RUN_DEV php bin/console cache:warmup
+          $RUN_DEV vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
       - name: Module dependencies (Deptrac)
         run: $RUN vendor/bin/deptrac analyse --no-progress
