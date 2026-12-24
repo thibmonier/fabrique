@@ -80,6 +80,9 @@ jobs:
       - name: Branch coverage threshold on calculation code (90 %, src/Pilotage)
         run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Pilotage 90
 
+      - name: Branch coverage threshold on access control (85 %, src/Acces)
+        run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Acces 85
+
       - name: Generate the OpenAPI contract
         run: $RUN php bin/console api:openapi:export --yaml --output=var/openapi.yaml
 
