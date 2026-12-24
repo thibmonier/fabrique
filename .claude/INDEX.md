@@ -1,6 +1,7 @@
 # Bear-Craft Rules Index - Symfony
 
-> Condensed reference for Symfony 8.2, PHP 8.4+, Doctrine ORM, API Platform, Messenger
+> Condensed reference for Symfony 8.2, PHP 8.6, API Platform 5, PostgreSQL, Doctrine ORM,
+> Messenger and Scheduler. Stack of record: `docs/05-architecture.md`.
 
 ## Architecture Quick Reference
 
@@ -35,15 +36,16 @@ src/
 | Constants | UPPER_SNAKE | `MAX_RETRIES` |
 | Properties | camelCase | `\$firstName` |
 
-**Always**: PSR-12, PHP 8.3+ attributes, strict types, final classes.
+**Always**: PHP 8.6 attributes, strict types, final classes. Style is enforced by the
+project's style tool; the specification does not name a standard yet.
 
 ## Testing Quick Reference
 
 **TDD Cycle**: RED → GREEN → REFACTOR
 
-**Symfony Stack**: PHPUnit (or Pest) + Behat + Infection (mutation testing)
+**Test stack**: PHPUnit, plus browser tests on the main user journeys
 
-**Coverage Target**: ≥80% | **Key Metrics**: Branch, Statement, Integration
+**Quality gate**: PHPStan at its maximum level, no baseline | module dependency check
 
 ## Security Essentials
 
@@ -72,8 +74,8 @@ src/
 
 ### Symfony Specific
 - `symfony/architecture.md` - Clean Architecture + DDD
-- `symfony/coding-standards.md` - PSR-12 & PHP 8.3+
-- `symfony/testing.md` - PHPUnit, Behat, Infection
+- `symfony/coding-standards.md` - PHP coding standards (generic)
+- `symfony/testing.md` - PHPUnit patterns (generic)
 - `symfony/quality-tools.md` - PHPStan, Psalm, PHP-CS-Fixer
 - `symfony/security.md` - Symfony security, OWASP
 - `symfony/ddd-patterns.md` - DDD tactical patterns

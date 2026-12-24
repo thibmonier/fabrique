@@ -9,8 +9,8 @@ file_contexts:
       - kiss-dry-yagni
     auto_load: false
     quick_tips: |
-      Strict types required. Use PHP 8.3+ attributes.
-      Follow PSR-12 coding standards. Final classes by default.
+      Strict types required. Use PHP 8.6 attributes.
+      Final classes by default. Style is enforced by the project's style tool.
 
   # Test files
   "*Test.php":
@@ -19,7 +19,8 @@ file_contexts:
     auto_load: false
     quick_tips: |
       TDD: RED -> GREEN -> REFACTOR
-      Use data providers, coverage >= 80%
+      Use data providers. Calculation rules: write the test first,
+      against data/resultats_attendus.json.
 
   "**/tests/**":
     suggest_skills:

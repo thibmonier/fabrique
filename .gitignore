@@ -13,3 +13,6 @@
 /public/bundles/
 
 .DS_Store
+
+# Reglages Claude Code locaux
+.claude/settings.local.json

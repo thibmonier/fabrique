@@ -1,8 +1,27 @@
 # fabrique - Symfony Project
 
-**Stack**: Symfony 8.2, PHP 8.4+, Doctrine ORM, API Platform, Messenger
+`docs/05-architecture.md` is the source of truth for the stack and the
+module layout. Where this file disagrees with the specification, the
+specification wins: report the contradiction instead of choosing silently.
 
-**Tests**: PHPUnit (or Pest) + Behat + Infection (mutation testing)
+**Stack**: Symfony 8.2, PHP 8.6 (fall back to 8.5 if a dependency blocks it),
+FrankenPHP with Caddy, API Platform 5, PostgreSQL (also queues and cache),
+Doctrine ORM, Messenger and Scheduler, Twig with Stimulus and Live Components
+
+**Tests**: PHPUnit, plus browser tests on the main user journeys
+
+**Quality**: PHPStan at its maximum level with no baseline, style check,
+module dependency check
+
+These versions date from December 2026. Check them before freezing
+`composer.json`.
+
+## Modules
+
+Projet, Temps, Suivi, Pilotage, Intégration, Assistance, Accès. A module
+never writes into another module's tables. Calculation code is plain PHP,
+with no database and no framework, and a calculation rule lives in exactly
+one place: screens, API and exports all call it.
 
 ## Quick Reference
 
@@ -10,7 +29,9 @@ See `@.claude/INDEX.md` for condensed checklists and patterns.
 
 ## Full Documentation
 
-For detailed rules and examples: `@.claude/references/<topic>.md`
+For detailed rules and examples: `@.claude/references/<topic>.md`. These
+reference files ship with bear-craft and were written for another project:
+read them as generic guidance, never as this project's stack.
 
 ## Available Commands
 
