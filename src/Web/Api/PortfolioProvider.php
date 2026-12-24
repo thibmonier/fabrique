@@ -10,6 +10,7 @@ use App\Acces\Domain\AccessPolicy;
 use App\Acces\Http\AccessGate;
 use App\Finance\Cost\CostFilter;
 use App\Web\Portfolio\PortfolioService;
+use App\Web\Portfolio\ProjectIndicatorsService;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -25,6 +26,7 @@ final readonly class PortfolioProvider implements ProviderInterface
 
     public function __construct(
         private PortfolioService $portfolio,
+        private ProjectIndicatorsService $indicators,
         private AccessGate $gate,
         private AccessPolicy $policy,
     ) {}
@@ -37,11 +39,18 @@ final readonly class PortfolioProvider implements ProviderInterface
         return match ($operation->getClass()) {
             Me::class => Me::fromActor($this->gate->authorizeAuthenticated(), $this->policy),
             ProjectList::class => $this->projectList((int) ($request?->query->get('page') ?? 1), (int) ($request?->query->get('par_page') ?? self::DEFAULT_PAGE_SIZE)),
-            ProjectView::class => ProjectView::fromSummary($this->portfolio->project($this->identifier($uriVariables))),
+            ProjectView::class => $this->projectView($this->identifier($uriVariables)),
             ProfileCostRates::class => new ProfileCostRates($this->portfolio->dailyCostRates()),
             CostTotal::class => $this->costTotal($request),
             default => throw new \LogicException('Unsupported resource: ' . $operation->getClass()),
         };
+    }
+
+    private function projectView(string $id): ProjectView
+    {
+        $project = $this->portfolio->project($id);
+
+        return ProjectView::fromSummary($project, IndicatorsPayload::from($this->indicators->forProject($id)));
     }
 
     private function projectList(int $page, int $perPage): ProjectList

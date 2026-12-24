@@ -28,6 +28,14 @@
         </testsuite>
     </testsuites>
 
+    <!-- The ADR-03 measurement wipes its tables and takes minutes: run it by name only
+         (tests/Performance/ReadTimeMeasurementTest.php explains how). -->
+    <groups>
+        <exclude>
+            <group>performance</group>
+        </exclude>
+    </groups>
+
     <source ignoreSuppressionOfDeprecations="true"
             ignoreIndirectDeprecations="true"
             restrictNotices="true"

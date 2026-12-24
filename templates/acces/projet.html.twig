@@ -11,7 +11,7 @@
         <dt>Client</dt><dd>{{ project.client }}</dd>
         <dt>Type</dt><dd>{{ project.type }}</dd>
         <dt>Statut</dt><dd>{{ project.statut }}</dd>
-        <dt>Jours vendus</dt><dd>{{ project.joursVendus|number_format(0, ',', ' ') }}</dd>
+        <dt>Jours vendus</dt><dd>{{ project.joursVendus is null ? 'Non renseignés' : project.joursVendus|number_format(0, ',', ' ') }}</dd>
         <dt>Montant du contrat</dt><dd>{{ project.montantContrat|number_format(0, ',', ' ') }} €</dd>
         <dt>Prochain jalon</dt><dd>{{ project.prochainJalon }} ({{ project.dateJalon }})</dd>
     </dl>
