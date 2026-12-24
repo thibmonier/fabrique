@@ -15,12 +15,12 @@ metadata:
 stories:
   US-001:
     title: "Socle technique et intégration continue"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list:
         - TASK-001
         - TASK-002
@@ -31,14 +31,14 @@ stories:
         - TASK-007
         - TASK-008
       status:
-        TASK-001: to-do
-        TASK-002: to-do
-        TASK-003: to-do
-        TASK-004: to-do
-        TASK-005: to-do
-        TASK-006: to-do
-        TASK-007: to-do
-        TASK-008: to-do
+        TASK-001: done
+        TASK-002: done
+        TASK-003: done
+        TASK-004: done
+        TASK-005: done
+        TASK-006: done
+        TASK-007: done
+        TASK-008: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -53,6 +53,14 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-24T10:10:12Z"
+        note: "Worker dispatched, worktree isolation"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-24T10:37:59Z"
+        note: "8/8 tasks done, DoD met after one fix round; claims verified by the lead"
 
   US-002:
     title: "Veille des versions et des avis de sécurité"
@@ -73,12 +81,12 @@ stories:
         note: "Story created"
   US-003:
     title: "Import CSV rejouable, erreurs ligne par ligne"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list:
         - TASK-009
         - TASK-010
@@ -89,14 +97,14 @@ stories:
         - TASK-015
         - TASK-016
       status:
-        TASK-009: to-do
-        TASK-010: to-do
-        TASK-011: to-do
-        TASK-012: to-do
-        TASK-013: to-do
-        TASK-014: to-do
-        TASK-015: to-do
-        TASK-016: to-do
+        TASK-009: done
+        TASK-010: done
+        TASK-011: done
+        TASK-012: done
+        TASK-013: done
+        TASK-014: done
+        TASK-015: done
+        TASK-016: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -111,6 +119,14 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-24T10:48:26Z"
+        note: "wave 2 dispatched to an isolated worker"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-24T11:07:02Z"
+        note: "8/8 tasks done; claims verified by the lead on the up-to-date tree. Import authorization deferred to US-008."
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
@@ -202,12 +218,12 @@ stories:
         note: "Story created"
   US-008:
     title: "Connexion et droits des deux profils, écran et API"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list:
         - TASK-023
         - TASK-024
@@ -218,14 +234,14 @@ stories:
         - TASK-029
         - TASK-030
       status:
-        TASK-023: to-do
-        TASK-024: to-do
-        TASK-025: to-do
-        TASK-026: to-do
-        TASK-027: to-do
-        TASK-028: to-do
-        TASK-029: to-do
-        TASK-030: to-do
+        TASK-023: done
+        TASK-024: done
+        TASK-025: done
+        TASK-026: done
+        TASK-027: done
+        TASK-028: done
+        TASK-029: done
+        TASK-030: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -240,6 +256,14 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-24T10:48:26Z"
+        note: "wave 2 dispatched to an isolated worker"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-24T11:50:41Z"
+        note: "8/8 tasks done; merged with US-003 by the lead, four integration defects fixed. Branch coverage of src/Acces at 76% is still to be raised."
 
   US-009:
     title: "Liste des projets triée par dérive"

@@ -54,7 +54,7 @@ graph TB
 Reprises de `docs/05-architecture.md`, et vérifiées automatiquement (NFR-022) :
 
 1. **Un module n'écrit jamais dans les tables d'un autre.** Les dépendances entre modules métier se font par identifiant, jamais par jointure directe.
-2. **Pilotage ne fait que lire.** Il n'écrit nulle part, sauf l'historique des statuts qui lui appartient.
+2. **Pilotage ne fait que lire, et ne dépend que de Partagé.** Il n'écrit nulle part, sauf l'historique des statuts qui lui appartient. Les flèches « lecture seule » du diagramme sont des flux de données, **pas des dépendances de code** : Pilotage reçoit des structures simples, jamais les entités des autres modules. Sans cela, la persistance de Projet, Temps et Suivi entrerait dans le code de calcul et la règle « PHP pur » ne tiendrait plus. Le contrôle des dépendances déclare donc `Pilotage: [Shared]`.
 3. **Intégration écrit par les interfaces d'écriture** que les modules métier exposent, jamais dans leurs tables.
 4. **Assistance lit Pilotage et Suivi**, et rien d'autre. Elle n'écrit aucun chiffre (FR-036).
 5. **Pas d'abstraction « au cas où »** (CT-06) : une interface existe si deux implémentations existent ou si un test l'exige.

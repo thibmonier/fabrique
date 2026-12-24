@@ -1,0 +1,19 @@
+api_platform:
+    # JSON in, JSON out; errors as RFC 7807 problem documents (docs/05, api.md).
+    formats:
+        # json first: it is the default; jsonld only serves the API entry point.
+        json: ['application/json']
+        jsonld: ['application/ld+json']
+    error_formats:
+        jsonproblem: ['application/problem+json']
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Web/Api'
+            - '%kernel.project_dir%/src/Integration/ApiResource'
+    title: Pilotage de projets
+    version: 1.0.0
+    defaults:
+        # Session cookie authentication (US-008): the API shares the screens' session and rights.
+        stateless: false
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Cookie', 'Origin']

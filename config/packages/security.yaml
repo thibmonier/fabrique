@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=../schema.json
+# US-008. Everything not explicitly allowed is refused (NFR-005): the last access_control rule
+# requires a session for every path that is not listed as public. The business rights themselves
+# (who sees which project) are decided in App\Acces\Domain\AccessPolicy, not here.
+security:
+    password_hashers:
+        # Rule 11: Argon2id, 128 MiB (memory_cost is in KiB), t >= 3, p = 1 (fixed by libsodium).
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+            algorithm: argon2id
+            memory_cost: 131072
+            time_cost: 3
+
+    providers:
+        users:
+            entity:
+                class: App\Acces\Entity\Utilisateur
+                property: email
+
+    firewalls:
+        dev:
+            pattern: ^/(_profiler(/|$)|(_wdt|assets|build)/)
+            security: false
+        main:
+            lazy: true
+            provider: users
+            user_checker_on_refresh: true
+            entry_point: App\Web\Security\LoginEntryPoint
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                default_target_path: app_home
+                always_use_default_target_path: true
+            json_login:
+                check_path: /api/login
+                username_path: email
+                password_path: password
+                success_handler: App\Web\Security\ApiLoginHandler
+                failure_handler: App\Web\Security\ApiLoginHandler
+            # Locks a username/IP pair, and the IP alone, after repeated failures (NFR-008).
+            login_throttling:
+                max_attempts: 5
+                interval: '15 minutes'
+            logout:
+                path: /deconnexion
+                target: app_login
+                invalidate_session: true
+                enable_csrf: true
+
+    access_control:
+        - { path: ^/connexion$, roles: PUBLIC_ACCESS }
+        - { path: ^/sante$, roles: PUBLIC_ACCESS }
+        - { path: ^/api/login$, roles: PUBLIC_ACCESS }
+        # The OpenAPI contract and its entry point carry no project data.
+        - { path: '^/api/?$', roles: PUBLIC_ACCESS }
+        - { path: '^/api/(docs|contexts|errors|validation_errors)', roles: PUBLIC_ACCESS }
+        - { path: ^/, roles: IS_AUTHENTICATED_FULLY }
+
+when@test:
+    security:
+        password_hashers:
+            # Cheapest Argon2id settings: tests create accounts all the time. The production
+            # values are asserted from this very file by PasswordHashingConfigTest.
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: argon2id
+                memory_cost: 10
+                time_cost: 3

@@ -1,0 +1,34 @@
+# Module dependency check (docs/05-architecture.md, "Modules").
+# A module may only depend on the modules listed under its name in `ruleset`.
+# Pilotage is pure PHP: it depends on Shared only, so it cannot receive another module's
+# entities. Data reaches it as plain structures built by Integration or Web.
+# shortcut: this checks class dependencies, not SQL; "never write another module's tables"
+# is enforced indirectly (no module may use another module's persistence classes unless
+# listed). Revisit when the first entities exist (US-003).
+deptrac:
+  paths:
+    - ./src
+  layers:
+    - { name: Projet, collectors: [{ type: classLike, value: '^App\\Projet\\' }] }
+    - { name: Temps, collectors: [{ type: classLike, value: '^App\\Temps\\' }] }
+    - { name: Suivi, collectors: [{ type: classLike, value: '^App\\Suivi\\' }] }
+    - { name: Pilotage, collectors: [{ type: classLike, value: '^App\\Pilotage\\' }] }
+    - { name: Finance, collectors: [{ type: classLike, value: '^App\\Finance\\' }] }
+    - { name: Integration, collectors: [{ type: classLike, value: '^App\\Integration\\' }] }
+    - { name: Assistance, collectors: [{ type: classLike, value: '^App\\Assistance\\' }] }
+    - { name: Acces, collectors: [{ type: classLike, value: '^App\\Acces\\' }] }
+    - { name: Shared, collectors: [{ type: classLike, value: '^App\\Shared\\' }] }
+    - { name: Web, collectors: [{ type: classLike, value: '^App\\Web\\' }, { type: classLike, value: '^App\\Kernel$' }] }
+    - { name: Symfony, collectors: [{ type: classLike, value: '^(Symfony|Psr|Twig)\\' }] }
+    - { name: Doctrine, collectors: [{ type: classLike, value: '^(Doctrine|ApiPlatform)\\' }] }
+  ruleset:
+    Projet: [Shared, Symfony, Doctrine]
+    Temps: [Projet, Shared, Symfony, Doctrine]
+    Suivi: [Projet, Shared, Symfony, Doctrine]
+    Pilotage: [Shared]
+    Finance: [Temps, Shared, Symfony, Doctrine]
+    Integration: [Projet, Temps, Suivi, Finance, Shared, Symfony, Doctrine]
+    Assistance: [Pilotage, Suivi, Shared, Symfony, Doctrine]
+    Acces: [Shared, Symfony, Doctrine]
+    Shared: []
+    Web: [Projet, Temps, Suivi, Finance, Pilotage, Integration, Assistance, Acces, Shared, Symfony, Doctrine]

@@ -16,3 +16,26 @@
 
 # Reglages Claude Code locaux
 .claude/settings.local.json
+
+# Worktrees des agents, jamais versionnés
+.claude/worktrees/
+
+###> friendsofphp/php-cs-fixer ###
+/.php-cs-fixer.php
+/.php-cs-fixer.cache
+###< friendsofphp/php-cs-fixer ###
+###> phpunit/phpunit ###
+/phpunit.xml
+/.phpunit.cache/
+###< phpunit/phpunit ###
+# Outils de qualité
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/.deptrac.cache
+
+# Fichiers dotenv : configuration locale uniquement. La configuration réelle
+# vient de l'environnement du conteneur (compose.yaml, workflow de CI).
+# Les variables surchargeables sont documentées dans .env.example.
+/.env
+/.env.dev
+/.env.test

@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Epic | EPIC-001 |
-| Persona | P-003 Administrateur |
+| Persona | P-002 Directeur (fonction d'administration) |
 | Points | 3 |
 | MoSCoW | Must |
 | Sprint | sprint-2 |

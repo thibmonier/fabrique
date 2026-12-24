@@ -167,6 +167,7 @@ l'existence du projet, et donc la composition du portefeuille de l'entité.
 C'est le cœur, délibérément pauvre en technique :
 
 - **PHP pur**, sans base de données ni framework (CT-03, NFR-003).
+- **Ne dépend que de la couche Partagé.** Les données des autres modules lui arrivent en structures simples, construites par Intégration ou par Web. Il ne reçoit jamais leurs entités : les flux de lecture du diagramme de composants ne sont pas des dépendances de code.
 - **Une règle de calcul à un seul endroit** (NFR-010) : c'est ce qui garantit FR-014 par construction.
 - **Les seuils sont des paramètres**, pas des constantes (NFR-011).
 - **Tests écrits avant le code**, contre `data/resultats_attendus.json` (NFR-012), cas limites de `docs/02` compris (NFR-013).

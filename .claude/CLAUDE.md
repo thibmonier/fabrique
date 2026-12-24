@@ -19,7 +19,8 @@ These versions date from December 2026. Check them before freezing
 
 ## Modules
 
-Projet, Temps, Suivi, Pilotage, Intégration, Assistance, Accès. A module
+Projet, Temps, Suivi, Finance, Pilotage, Intégration, Assistance, Accès,
+plus deux couches techniques sans règle de gestion : Partagé (`Shared`) et Web. A module
 never writes into another module's tables. Calculation code is plain PHP,
 with no database and no framework, and a calculation rule lives in exactly
 one place: screens, API and exports all call it.

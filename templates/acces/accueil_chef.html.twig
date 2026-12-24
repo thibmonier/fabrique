@@ -1,0 +1,10 @@
+{% extends 'acces/layout.html.twig' %}
+
+{% block title %}Accueil du chef de projet – Pilotage de projets{% endblock %}
+
+{% block body %}
+<h1>Accueil du chef de projet</h1>
+<p class="muted">Vos projets uniquement : les totaux ci-dessous portent sur ces projets.</p>
+
+{{ include('acces/_projets.html.twig') }}
+{% endblock %}
