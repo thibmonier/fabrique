@@ -36,8 +36,7 @@ src/
 | Constants | UPPER_SNAKE | `MAX_RETRIES` |
 | Properties | camelCase | `\$firstName` |
 
-**Always**: PHP 8.6 attributes, strict types, final classes. Style is enforced by the
-project's style tool; the specification does not name a standard yet.
+**Always**: PHP 8.6 attributes, strict types, final classes, PER-CS 3.0 style.
 
 ## Testing Quick Reference
 
@@ -74,7 +73,7 @@ project's style tool; the specification does not name a standard yet.
 
 ### Symfony Specific
 - `symfony/architecture.md` - Clean Architecture + DDD
-- `symfony/coding-standards.md` - PHP coding standards (generic)
+- `symfony/coding-standards.md` - PHP coding standards (generic; this project uses PER-CS 3.0)
 - `symfony/testing.md` - PHPUnit patterns (generic)
 - `symfony/quality-tools.md` - PHPStan, Psalm, PHP-CS-Fixer
 - `symfony/security.md` - Symfony security, OWASP

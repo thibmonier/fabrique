@@ -15,7 +15,7 @@ Une application unique découpée en modules, exposée par une API, déployée d
 | Graphiques | Une seule bibliothèque | Voir ADR-06 |
 | Traitements asynchrones | Messenger et Scheduler | Transport en base au départ |
 | Tests | PHPUnit, tests de navigateur sur les parcours principaux | |
-| Qualité | PHPStan au niveau maximal, contrôle du style, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf |
+| Qualité | PHPStan au niveau maximal, style PER-CS 3.0, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf |
 | Démonstration | Railway ou équivalent | Données fictives seulement |
 
 Ces versions datent de décembre 2026. Les vérifier avant de figer le `composer.json`.

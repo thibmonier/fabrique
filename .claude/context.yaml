@@ -10,7 +10,7 @@ file_contexts:
     auto_load: false
     quick_tips: |
       Strict types required. Use PHP 8.6 attributes.
-      Final classes by default. Style is enforced by the project's style tool.
+      Final classes by default. PER-CS 3.0 style.
 
   # Test files
   "*Test.php":
