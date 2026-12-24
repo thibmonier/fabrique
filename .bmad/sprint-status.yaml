@@ -300,12 +300,12 @@ stories:
         note: "Story created"
   US-010:
     title: "Fiche projet : vendu, consommé, reste à faire, atterrissage"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
       total: 6
-      completed: 0
+      completed: 6
       list:
         - TASK-031
         - TASK-032
@@ -314,12 +314,12 @@ stories:
         - TASK-035
         - TASK-036
       status:
-        TASK-031: to-do
-        TASK-032: to-do
-        TASK-033: to-do
-        TASK-034: to-do
-        TASK-035: to-do
-        TASK-036: to-do
+        TASK-031: done
+        TASK-032: done
+        TASK-033: done
+        TASK-034: done
+        TASK-035: done
+        TASK-036: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -334,6 +334,10 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "review"
+        at: "2026-12-24T13:15:44Z"
+        note: "6/6 tasks done; the screen and the API share one service, proven by test. The mockup conformity criterion is not met and cannot be: the mockup shows the target screen, not the sprint-1 increment."
 
   US-011:
     title: "Saisie du reste à faire par lot, historisée"

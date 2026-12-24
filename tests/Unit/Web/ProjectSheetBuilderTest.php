@@ -1,0 +1,125 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Unit\Web;
+
+use App\Pilotage\ConsumedLine;
+use App\Pilotage\ProjectCalculator;
+use App\Pilotage\ProjectFacts;
+use App\Pilotage\Ratio;
+use App\Pilotage\Reason;
+use App\Projet\Repository\ProjectSummary;
+use App\Web\Portfolio\ProjectSheet;
+use App\Web\Portfolio\ProjectSheetBuilder;
+use App\Web\Portfolio\SheetFigure;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * US-010 / PRJ-02, NFR-018: what the project sheet shows for a complete project and for each of the
+ * "not computable" cases of docs/02. The figures come from the real calculator, never rebuilt here.
+ */
+final class ProjectSheetBuilderTest extends TestCase
+{
+    private const REFERENCE = '2027-01-18';
+
+    public function testPrj02ACompleteProjectShowsTheFourFiguresAndTheDrift(): void
+    {
+        $sheet = $this->sheet(sold: 320.0, facts: $this->facts('320', '146'));
+
+        self::assertSame(['320 j', '214 j', '146 j', '360 j'], $this->values($sheet));
+        self::assertSame('+12,5 %', $this->figure($sheet, 'atterrissage')->badge);
+        self::assertSame('214 consommés + 146 restants, pour 320 vendus', $this->figure($sheet, 'atterrissage')->hint);
+        self::assertSame([], $sheet->notices);
+        self::assertFalse($sheet->needsAttention);
+    }
+
+    public function testPrj02WithoutRemainingWorkTheLandingIsNotComputableAndTheManagerIsAskedToEnterIt(): void
+    {
+        $sheet = $this->sheet(sold: 320.0, facts: $this->facts('320', null));
+
+        self::assertSame(['320 j', '214 j', null, null], $this->values($sheet));
+        self::assertSame(Reason::RemainingMissing->message(), $this->figure($sheet, 'reste')->hint);
+        self::assertSame(Reason::RemainingMissing->message(), $this->figure($sheet, 'atterrissage')->hint);
+        self::assertSame(['Saisir le reste à faire du projet.'], array_map(static fn($n): string => $n->text, $sheet->notices));
+        self::assertTrue($sheet->needsAttention);
+    }
+
+    public function testPrj02WithoutSoldDaysTheSoldFigureIsMissingAndNeverZero(): void
+    {
+        foreach ([null, 0.0, -5.0] as $sold) {
+            $sheet = $this->sheet(sold: $sold, facts: $this->facts(null, '146'));
+
+            self::assertNull($this->figure($sheet, 'vendu')->value, 'no zero shown for sold days');
+            self::assertSame('360 j', $this->figure($sheet, 'atterrissage')->value);
+            self::assertNull($this->figure($sheet, 'atterrissage')->badge, 'no drift without sold days');
+            self::assertSame(['Corriger les jours vendus du projet.'], array_map(static fn($n): string => $n->text, $sheet->notices));
+            self::assertTrue($sheet->needsAttention);
+        }
+    }
+
+    public function testPrj02SoldDaysMissingStaysReportedWhenOtherMissingDataHidesItFromTheFormulas(): void
+    {
+        $sheet = $this->sheet(sold: null, facts: $this->facts(null, null, contractCents: 0));
+
+        self::assertContains('Corriger les jours vendus du projet.', array_map(static fn($n): string => $n->text, $sheet->notices));
+        self::assertTrue($sheet->needsAttention);
+    }
+
+    public function testPrj02WithNoTimeEnteredTheNoticeIsInformativeAndTheProjectIsNotFlagged(): void
+    {
+        $facts = new ProjectFacts('T1', Ratio::fromDecimal('320'), 20480000, [], Ratio::fromDecimal('100'), 0);
+        $sheet = $this->sheet(sold: 320.0, facts: $facts);
+
+        self::assertSame('0 j', $this->figure($sheet, 'consomme')->value);
+        self::assertCount(1, $sheet->notices);
+        self::assertFalse($sheet->notices[0]->requiresAction);
+        self::assertSame(Reason::CostBasisMissing->message(), $sheet->notices[0]->text);
+        self::assertFalse($sheet->needsAttention);
+    }
+
+    public function testInt02TheSheetCarriesTheDateOfTheLastImportAndTheReferenceDate(): void
+    {
+        $import = new \DateTimeImmutable('2027-01-18 06:00:00');
+        $sheet = $this->sheet(sold: 320.0, facts: $this->facts('320', '146'), import: $import);
+
+        self::assertSame($import, $sheet->lastImportAt);
+        self::assertSame('18/01/2027', $sheet->referenceDate);
+        self::assertStringContainsString('avant le 18/01/2027', $this->figure($sheet, 'consomme')->hint);
+    }
+
+    private function sheet(?float $sold, ProjectFacts $facts, ?\DateTimeImmutable $import = null): ProjectSheet
+    {
+        $project = new ProjectSummary('T1', 'Projet de test', 'Client de test', 'Forfait', 'C01', $sold, 204800.0, 'actif', 'Recette', '2027-02-05');
+
+        return (new ProjectSheetBuilder())->build($project, (new ProjectCalculator())->calculate($facts), $import, new \DateTimeImmutable(self::REFERENCE));
+    }
+
+    private function facts(?string $sold, ?string $remaining, int $contractCents = 20480000): ProjectFacts
+    {
+        return new ProjectFacts(
+            'T1',
+            null === $sold ? null : Ratio::fromDecimal($sold),
+            $contractCents,
+            [new ConsumedLine(Ratio::fromDecimal('214'), 41000)],
+            null === $remaining ? null : Ratio::fromDecimal($remaining),
+            0,
+        );
+    }
+
+    /** @return list<?string> */
+    private function values(ProjectSheet $sheet): array
+    {
+        return array_map(static fn(SheetFigure $f): ?string => $f->value, $sheet->figures);
+    }
+
+    private function figure(ProjectSheet $sheet, string $key): SheetFigure
+    {
+        foreach ($sheet->figures as $figure) {
+            if ($figure->key === $key) {
+                return $figure;
+            }
+        }
+        self::fail("No figure $key");
+    }
+}
