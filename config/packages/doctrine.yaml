@@ -13,11 +13,50 @@ doctrine:
         naming_strategy: doctrine.orm.naming_strategy.underscore
         identity_generation_preferences:
             Doctrine\DBAL\Platforms\PostgreSQLPlatform: identity
-        auto_mapping: true
+        auto_mapping: false
         mappings:
-            App:
-                dir: '%kernel.project_dir%/src/Entity'
-                prefix: 'App\Entity'
+            Projet:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Projet/Entity'
+                prefix: 'App\Projet\Entity'
+                alias: Projet
+            Temps:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Temps/Entity'
+                prefix: 'App\Temps\Entity'
+                alias: Temps
+            Suivi:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Suivi/Entity'
+                prefix: 'App\Suivi\Entity'
+                alias: Suivi
+            Finance:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Finance/Entity'
+                prefix: 'App\Finance\Entity'
+                alias: Finance
+            Integration:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Integration/Entity'
+                prefix: 'App\Integration\Entity'
+                alias: Integration
+            Assistance:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Assistance/Entity'
+                prefix: 'App\Assistance\Entity'
+                alias: Assistance
+            Acces:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/src/Acces/Entity'
+                prefix: 'App\Acces\Entity'
+                alias: Acces
 
 when@test:
     doctrine:
