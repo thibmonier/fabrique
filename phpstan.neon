@@ -1,0 +1,14 @@
+# Maximum level, with no list of tolerated errors: the code is new
+# (docs/05-architecture.md). scripts/ci/no-tolerated-errors.sh enforces it in CI.
+includes:
+    - vendor/phpstan/phpstan-symfony/extension.neon
+    - vendor/phpstan/phpstan-doctrine/extension.neon
+    - vendor/phpstan/phpstan-phpunit/extension.neon
+
+parameters:
+    level: max
+    paths:
+        - src
+        - tests
+    symfony:
+        containerXmlPath: var/cache/dev/App_KernelDevDebugContainer.xml

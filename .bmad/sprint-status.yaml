@@ -15,12 +15,12 @@ metadata:
 stories:
   US-001:
     title: "Socle technique et intégration continue"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list:
         - TASK-001
         - TASK-002
@@ -31,14 +31,14 @@ stories:
         - TASK-007
         - TASK-008
       status:
-        TASK-001: to-do
-        TASK-002: to-do
-        TASK-003: to-do
-        TASK-004: to-do
-        TASK-005: to-do
-        TASK-006: to-do
-        TASK-007: to-do
-        TASK-008: to-do
+        TASK-001: done
+        TASK-002: done
+        TASK-003: done
+        TASK-004: done
+        TASK-005: done
+        TASK-006: done
+        TASK-007: done
+        TASK-008: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -53,6 +53,14 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-24T10:06:02Z"
         note: "Selected for sprint-1-walking_skeleton"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-24T10:10:12Z"
+        note: "Worker dispatched, worktree isolation"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-24T10:37:59Z"
+        note: "8/8 tasks done, DoD met after one fix round; claims verified by the lead"
 
   US-002:
     title: "Veille des versions et des avis de sécurité"

@@ -19,7 +19,87 @@ Toutes les données sont fictives.
 | `design/maquettes/` | 10 écrans HTML validés, à ouvrir dans un navigateur |
 | `data/` | Jeu fictif, cas limites et résultats attendus |
 
-## Démarrer
+## Prérequis
+
+- Docker avec Compose v2. Rien d'autre : PHP, Composer et PostgreSQL tournent dans les conteneurs.
+- Les ports 8080 (application) et, en interne seulement, 5432 (PostgreSQL).
+
+## Installation et démarrage
+
+```bash
+docker compose up --build
+```
+
+Cette seule commande construit l'image (FrankenPHP, PHP 8.6), démarre PostgreSQL, installe les dépendances Composer au premier lancement et sert l'application.
+
+- Page de santé : <http://localhost:8080/sante>
+- Point d'entrée de l'API : <http://localhost:8080/api>
+
+Aucun secret n'est versionné : PostgreSQL n'est joignable que depuis le réseau Compose (pas de port publié) et `APP_SECRET` est généré à chaque démarrage s'il n'est pas fourni.
+
+### Schéma et jeu fictif
+
+Le jeu fictif ne se charge pas au démarrage du conteneur, mais par une commande dédiée, à lancer après `docker compose up` :
+
+```bash
+docker compose exec app php bin/console doctrine:migrations:migrate --no-interaction   # crée le schéma
+docker compose exec app php bin/console app:dataset:load                               # charge data/*.csv
+```
+
+`app:dataset:load` remplace le contenu des 13 tables par celui des fichiers de `data/` (28 collaborateurs, 12 projets, 526 temps…) et affiche le nombre de lignes par table. Elle est relançable sans doublons. Limite (`shortcut:` dans `DatasetLoader`) : elle écrit directement dans les tables de tous les modules ; les interfaces d'écriture par module arrivent avec les vrais imports (US-003).
+
+## Configuration
+
+Variables d'environnement lues par `compose.yaml` (liste et valeurs par défaut dans `.env.example`) :
+
+| Variable | Défaut | Rôle |
+| --- | --- | --- |
+| `REFERENCE_DATE` | `2027-01-18` | Date de référence du jeu fictif, au format AAAA-MM-JJ. Jamais écrite dans le code : `REFERENCE_DATE=2027-02-01 docker compose up -d` suffit. |
+| `APP_PORT` | `8080` | Port local de l'application. |
+| `POSTGRES_USER`, `POSTGRES_DB` | `app` | Compte et base PostgreSQL. |
+| `APP_SECRET` | généré | À fournir seulement pour garder les sessions entre redémarrages. |
+
+## Tests et contrôles qualité
+
+Toutes les commandes passent par Docker (`app` est le service Compose) :
+
+```bash
+docker compose exec app php bin/console doctrine:database:create --if-not-exists --env=test   # une fois
+docker compose exec app php bin/console doctrine:migrations:migrate --no-interaction --env=test   # une fois
+docker compose exec -e APP_ENV=test app php bin/phpunit         # tests, dont les tests de démarrage
+docker compose exec app vendor/bin/php-cs-fixer fix --dry-run --diff   # style PER-CS 3.0
+docker compose exec app vendor/bin/phpstan analyse --memory-limit=1G   # PHPStan, niveau maximal
+docker compose exec app vendor/bin/deptrac analyse                     # dépendances entre modules
+docker compose exec app php bin/console api:openapi:export --yaml      # contrat OpenAPI
+```
+
+L'intégration continue (`.github/workflows/ci.yml`) exécute les mêmes contrôles, mesure la couverture, et publie le contrat OpenAPI comme artefact. PHPStan n'admet **aucune liste d'erreurs tolérées** : `scripts/ci/no-tolerated-errors.sh` fait échouer la CI si un fichier de baseline, une clé `ignoreErrors` ou un `@phpstan-ignore` apparaît.
+
+Le contrôle des dépendances (`deptrac.yaml`) déclare les sept modules (`src/Projet`, `Temps`, `Suivi`, `Pilotage`, `Integration`, `Assistance`, `Acces`) et le noyau `src/Shared`. Pilotage ne dépend que de `Shared` : ni Symfony, ni Doctrine, ni les entités des autres modules (les données lui parviennent en structures simples). Limite : il vérifie les dépendances entre classes, pas les requêtes SQL.
+
+### Couverture
+
+Cible : 90 % des branches sur le code de calcul, 90 % des lignes ailleurs (`docs/05-architecture.md`). La couverture est **toujours collectée par le SAPI CLI**, jamais dans FrankenPHP (pcov y est non supporté).
+
+```bash
+docker compose exec -e APP_ENV=test app php -d memory_limit=2G -d zend_extension=xdebug \
+  -d xdebug.mode=coverage bin/phpunit --coverage-text --coverage-clover var/coverage/clover.xml --coverage-php var/coverage/coverage.php
+docker compose exec app php scripts/ci/check-line-coverage.php var/coverage/clover.xml 90
+docker compose exec app php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Pilotage 90
+```
+
+Xdebug est installé dans l'image mais désactivé par défaut. `pathCoverage="true"` est activé dans `phpunit.xml.dist` : il fournit la couverture de branches et de chemins. La CI applique le seuil de 90 % des lignes sur l'ensemble (`scripts/ci/check-line-coverage.php`) et le seuil de 90 % des branches sur `src/Pilotage` (`scripts/ci/check-branch-coverage.php`, qui lit le rapport `--coverage-php`, le seul à garder les branches). Tant que Pilotage ne contient aucun fichier, ce second contrôle réussit en le disant (« ensemble vide ») ; il s'applique dès la première règle de calcul. `src/Migrations` est exclu de la mesure.
+
+## Limites constatées
+
+Mesurées le 24 décembre 2026 sur `dunglas/frankenphp:1.14.2-php8.6.1-trixie` :
+
+- **Extensions PHP absentes de l'image de base** : `intl`, `mbstring`, `pdo_pgsql`, `zip`. Le `Dockerfile` les compile avec `install-php-extensions` (la construction est plus longue). Le reste de ce que demandent Symfony, Doctrine et API Platform (`ctype`, `iconv`, `pdo`, `opcache`, `sodium`, `xml`…) est présent. `apcu` n'est pas installé : non requis pour l'instant.
+- **Xdebug** : aucune version stable ne supporte PHP 8.6. La 3.5.3 refuse de se configurer (`Need a PHP version >= 8.0.0 and < 8.6.0`). Seule la préversion `3.6.0alpha1` fonctionne ; elle est compilée depuis ses sources dans le `Dockerfile` (l'image PHP 8.6 n'embarque plus PEAR, donc `install-php-extensions xdebug` échoue). La couverture de branches et de chemins fonctionne avec elle. Dès qu'une 3.6 stable paraît, changer `XDEBUG_REF` dans le `Dockerfile`. **Repli** si la préversion pose problème : retirer `pathCoverage` de `phpunit.xml.dist` pour ne mesurer que les lignes, et abandonner le seuil de branches.
+- **PHP CS Fixer** 3.95 ne supporte officiellement PHP que jusqu'à 8.5 : `.php-cs-fixer.dist.php` autorise l'exécution sur 8.6 (`shortcut:` à retirer dès la prise en charge).
+- La mémoire nécessaire à la couverture avec chemins dépasse la limite par défaut (256 Mo) : d'où `-d memory_limit=2G`.
+
+## Démarrer le travail avec Claude Code
 
 1. Créer un dépôt Git privé à partir de ce dossier.
 2. Ouvrir `design/maquettes/accueil-directeur.html` pour voir la cible.

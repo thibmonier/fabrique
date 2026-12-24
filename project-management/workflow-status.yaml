@@ -8,7 +8,7 @@ current_phase: implementation
 # Track imposé par l'option --enterprise, et confirmé par le score de
 # complexité calculé sur docs/ : 16 points (seuil Enterprise : 15).
 complexity_score:
-  files_to_change: 3      # application neuve, 7 modules
+  files_to_change: 3      # application neuve, 8 modules
   new_entities: 3         # ~29 objets métier dans docs/03-donnees.md
   integrations: 3         # imports de fichiers, fournisseur d'IA
   estimated_stories: 3    # 40 exigences référencées dans docs/

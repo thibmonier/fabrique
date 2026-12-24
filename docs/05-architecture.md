@@ -27,14 +27,25 @@ Ces versions datent de décembre 2026. Les vérifier avant de figer le `composer
 | Projet | Projets, lots, jalons, échéances, reste à faire | |
 | Temps | Collaborateurs, temps, affectations, besoins, absences | Projet, par identifiant |
 | Suivi | Points hebdomadaires, notes, arbitrages | Projet, par identifiant |
-| Pilotage | Calculs, seuils, statuts, alertes, dashboards | Lecture des autres modules |
+| Finance | Coût journalier par profil, CA mensuel | Temps, par identifiant de profil |
+| Pilotage | Calculs, seuils, statuts, alertes, dashboards | Partagé seulement ; il lit les données des autres modules par structures simples, jamais par leurs entités |
 | Intégration | Imports, correspondances, anomalies | Interfaces d'écriture des autres modules |
 | Assistance | Accès à l'IA, remplacement des noms, journal, plafond | Pilotage et Suivi, en lecture |
 | Accès | Utilisateurs, rôles, journal | |
 
+Deux couches techniques complètent les huit modules métier. Elles ne portent
+aucune règle de gestion :
+
+| Couche | Responsabilité | Dépend de |
+| --- | --- | --- |
+| Partagé (`Shared`) | Valeurs et types communs à plusieurs modules, en PHP pur | Rien |
+| Web | Contrôleurs HTTP, gabarits, points d'entrée | Tous les modules |
+
 Règles :
 
 - Les calculs sont du PHP pur, sans base de données ni framework. Ils se testent en quelques millisecondes.
+- **Pilotage ne dépend que de Partagé.** Il lit les autres modules par des structures simples qu'on lui passe, jamais par leurs entités : c'est la seule façon de tenir la règle précédente, puisque les autres modules portent la persistance. Le contrôle des dépendances le vérifie.
+- **Le coût journalier par profil est la donnée la plus sensible du prototype.** Elle appartient à Finance, elle est réservée au directeur, et le filtrage s'applique jusque dans le détail des calculs qui l'utilisent.
 - Un module n'écrit jamais dans les tables d'un autre.
 - Pas de couche ajoutée « au cas où » : une abstraction existe si deux implémentations existent ou si un test l'exige.
 

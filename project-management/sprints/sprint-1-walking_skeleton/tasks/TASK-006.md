@@ -9,7 +9,7 @@
 
 ## Description
 
-Déclarer les sept modules (Projet, Temps, Suivi, Pilotage, Intégration, Assistance, Accès) et interdire qu'un module écrive dans les tables d'un autre. Pilotage ne dépend ni du framework ni de la base.
+Déclarer les huit modules (Projet, Temps, Suivi, Finance, Pilotage, Intégration, Assistance, Accès) et les deux couches techniques (Partagé, Web), puis interdire qu'un module écrive dans les tables d'un autre. **Pilotage ne dépend que de Partagé** : ni framework, ni base, ni entités des autres modules.
 
 ## Fichiers à créer ou modifier
 

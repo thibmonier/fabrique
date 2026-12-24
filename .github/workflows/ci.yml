@@ -1,0 +1,82 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: Qualité, tests, couverture, OpenAPI
+    runs-on: ubuntu-latest
+    env:
+      # Every PHP command runs in the project image, never on the runner's own PHP.
+      # Tests and coverage use the CLI SAPI: pcov and Xdebug are not supported inside FrankenPHP.
+      RUN: docker run --rm --network ci -e APP_ENV=test -e DATABASE_URL=postgresql://app@database:5432/app?serverVersion=18 -v ${{ github.workspace }}:/app -w /app fabrique-dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build the project image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: dev
+          load: true
+          tags: fabrique-dev
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start PostgreSQL (throwaway, trust auth on a private network)
+        run: |
+          docker network create ci
+          docker run -d --name database --network ci -e POSTGRES_USER=app -e POSTGRES_DB=app -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18-alpine
+          until docker exec database pg_isready -U app -d app; do sleep 1; done
+
+      - name: Install dependencies
+        run: $RUN composer install --no-interaction --prefer-dist
+
+      - name: Audit dependencies
+        run: $RUN composer audit
+
+      - name: Style (PER-CS 3.0)
+        run: $RUN vendor/bin/php-cs-fixer fix --dry-run --diff
+
+      - name: No tolerated PHPStan errors
+        run: scripts/ci/no-tolerated-errors.sh
+
+      - name: Static analysis (PHPStan, max level)
+        run: |
+          docker run --rm -e APP_ENV=dev -v "$PWD":/app -w /app fabrique-dev php bin/console cache:warmup
+          docker run --rm -e APP_ENV=dev -v "$PWD":/app -w /app fabrique-dev vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+
+      - name: Module dependencies (Deptrac)
+        run: $RUN vendor/bin/deptrac analyse --no-progress
+
+      - name: Create the test schema
+        run: |
+          $RUN php bin/console doctrine:database:create --if-not-exists
+          $RUN php bin/console doctrine:migrations:migrate --no-interaction
+
+      - name: Tests and coverage (Xdebug, CLI SAPI)
+        run: |
+          $RUN php -d memory_limit=2G -d zend_extension=xdebug -d xdebug.mode=coverage \
+            bin/phpunit --coverage-text --coverage-clover var/coverage/clover.xml --coverage-php var/coverage/coverage.php
+
+      - name: Line coverage threshold (90 %)
+        run: $RUN php scripts/ci/check-line-coverage.php var/coverage/clover.xml 90
+
+      - name: Branch coverage threshold on calculation code (90 %, src/Pilotage)
+        run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Pilotage 90
+
+      - name: Generate the OpenAPI contract
+        run: $RUN php bin/console api:openapi:export --yaml --output=var/openapi.yaml
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: openapi-contract
+          path: var/openapi.yaml

@@ -24,7 +24,7 @@ Ces versions datent de décembre 2026 et sont à revérifier avant de figer
 
 | ADR | Question | Position de départ | Ce qui reste à établir |
 | --- | --- | --- | --- |
-| ADR-01 | Application unique ou plusieurs services ? | Application unique en modules | Rien ne contredit la position de départ au périmètre du prototype : 7 modules, une équipe, un déploiement de démonstration. À acter tel quel, avec la raison. |
+| ADR-01 | Application unique ou plusieurs services ? | Application unique en modules | Rien ne contredit la position de départ au périmètre du prototype : 8 modules, une équipe, un déploiement de démonstration. À acter tel quel, avec la raison. |
 | ADR-02 | Twig ou client JavaScript séparé ? | Twig, Stimulus et Live Components | Vérifier que les écrans de la maquette tiennent sans client séparé, en particulier le point hebdomadaire (PRJ-11, saisie préremplie) et les filtres du dashboard (DAS-05, totaux et graphiques qui suivent le filtre). |
 | ADR-03 | Calculer à la lecture ou stocker les résultats ? | Calcul à la lecture ; seuls les statuts sont historisés | Mesurer sur le volume de référence (50 personnes, 100 projets, 5 ans) que le calcul à la lecture tient la cible de 2 secondes pour 95 % des requêtes. C'est la décision la plus exposée : ACC-10 impose un recalcul à chaque import ou saisie. |
 | ADR-04 | Format commun des connecteurs ? | Le format CSV de `docs/03-donnees.md` | Vérifier que ce format permet le remplacement d'un import par un connecteur sans toucher aux calculs (opportunité O-01), et qu'il porte de quoi satisfaire INT-01 (correspondance d'identifiants) et INT-04 (rejouabilité). |
