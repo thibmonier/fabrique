@@ -19,7 +19,8 @@ file_contexts:
     auto_load: false
     quick_tips: |
       TDD: RED -> GREEN -> REFACTOR
-      Use data providers. Calculation rules: write the test first,
+      Use data providers. Target 90% line coverage.
+      Calculation rules: write the test first,
       against data/resultats_attendus.json.
 
   "**/tests/**":

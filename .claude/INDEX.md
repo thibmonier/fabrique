@@ -46,6 +46,8 @@ src/
 
 **Quality gate**: PHPStan at its maximum level, no baseline | module dependency check
 
+**Coverage target**: 90% of lines; every calculation rule and every permission covered
+
 ## Security Essentials
 
 - **Input Validation**: ALWAYS validate at boundaries

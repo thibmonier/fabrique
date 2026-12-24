@@ -11,7 +11,7 @@ Doctrine ORM, Messenger and Scheduler, Twig with Stimulus and Live Components
 **Tests**: PHPUnit, plus browser tests on the main user journeys
 
 **Quality**: PHPStan at its maximum level with no baseline, PER-CS 3.0 style,
-module dependency check
+module dependency check, 90% line coverage
 
 These versions date from December 2026. Check them before freezing
 `composer.json`.

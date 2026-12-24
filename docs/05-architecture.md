@@ -53,6 +53,7 @@ Règles :
 | Affichage d'un écran | Moins de 2 secondes pour 95 % des requêtes |
 | Volume de référence | 50 personnes, 100 projets, 5 ans d'historique |
 | Tests | Toutes les règles de calcul et tous les droits |
+| Couverture de tests | 90 % des lignes |
 
 ## Sécurité
 
