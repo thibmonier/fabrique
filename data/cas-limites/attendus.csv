@@ -1,0 +1,7 @@
+projet_id;statut;motif
+L001;orange;Dérive de 10 % exactement : le seuil rouge est strictement supérieur à 10 %
+L002;orange;Jours vendus absents : dérive non calculable
+L003;orange;Reste à faire absent : atterrissage non calculable
+L004;rouge;Consommé supérieur au vendu
+L005;orange;Reste à faire non actualisé depuis plus de 2 semaines
+L006;rouge;Reste à faire non actualisé depuis plus de 4 semaines

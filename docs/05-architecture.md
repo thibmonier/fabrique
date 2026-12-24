@@ -1,0 +1,81 @@
+# Architecture
+
+Une application unique découpée en modules, exposée par une API, déployée dans une image Docker.
+
+## Pile technique
+
+| Composant | Choix | À vérifier au démarrage |
+| --- | --- | --- |
+| Framework | Symfony 8.2 | Dernière version corrective |
+| Langage | PHP 8.6 | Compatibilité de chaque dépendance ; repli sur PHP 8.5 si l'une bloque |
+| Serveur | FrankenPHP avec Caddy | Extensions disponibles pour PHP 8.6 |
+| API | API Platform 5 | Compatibilité avec PHP 8.6 |
+| Base de données | PostgreSQL | Sert aussi aux files et au cache |
+| Interface | Twig, Stimulus, Live Components | Voir ADR-02 |
+| Graphiques | Une seule bibliothèque | Voir ADR-06 |
+| Traitements asynchrones | Messenger et Scheduler | Transport en base au départ |
+| Tests | PHPUnit, tests de navigateur sur les parcours principaux | |
+| Qualité | PHPStan au niveau maximal, contrôle du style, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf |
+| Démonstration | Railway ou équivalent | Données fictives seulement |
+
+Ces versions datent de décembre 2026. Les vérifier avant de figer le `composer.json`.
+
+## Modules
+
+| Module | Responsabilité | Dépend de |
+| --- | --- | --- |
+| Projet | Projets, lots, jalons, échéances, reste à faire | |
+| Temps | Collaborateurs, temps, affectations, besoins, absences | Projet, par identifiant |
+| Suivi | Points hebdomadaires, notes, arbitrages | Projet, par identifiant |
+| Pilotage | Calculs, seuils, statuts, alertes, dashboards | Lecture des autres modules |
+| Intégration | Imports, correspondances, anomalies | Interfaces d'écriture des autres modules |
+| Assistance | Accès à l'IA, remplacement des noms, journal, plafond | Pilotage et Suivi, en lecture |
+| Accès | Utilisateurs, rôles, journal | |
+
+Règles :
+
+- Les calculs sont du PHP pur, sans base de données ni framework. Ils se testent en quelques millisecondes.
+- Un module n'écrit jamais dans les tables d'un autre.
+- Pas de couche ajoutée « au cas où » : une abstraction existe si deux implémentations existent ou si un test l'exige.
+
+## API
+
+- Contrat OpenAPI généré et vérifié en intégration continue.
+- Mêmes règles et mêmes droits que l'interface.
+- Pagination et filtres sur toutes les listes.
+- Un champ interdit au profil est absent de la réponse, pas mis à `null`.
+- Erreurs au format standard, avec un message en français utilisable à l'écran.
+
+## Exigences de qualité
+
+| Sujet | Cible |
+| --- | --- |
+| Affichage d'un écran | Moins de 2 secondes pour 95 % des requêtes |
+| Volume de référence | 50 personnes, 100 projets, 5 ans d'historique |
+| Tests | Toutes les règles de calcul et tous les droits |
+
+## Sécurité
+
+- Mots de passe hachés par le composant Security de Symfony, limitation des tentatives de connexion.
+- Protection CSRF, politique de sécurité du contenu, cookies sécurisés.
+- Secrets hors du dépôt, analyse des dépendances à chaque livraison.
+- Journal des connexions, des exports et des changements de droits.
+- Coûts par profil absents des journaux et des messages d'erreur.
+
+## Décisions à rédiger avant de coder
+
+| ADR | Question | Position de départ |
+| --- | --- | --- |
+| ADR-01 | Application unique ou plusieurs services ? | Application unique en modules |
+| ADR-02 | Twig ou client JavaScript séparé ? | Twig, Stimulus et Live Components |
+| ADR-03 | Calculer à la lecture ou stocker les résultats ? | Calcul à la lecture ; seuls les statuts sont historisés |
+| ADR-04 | Format commun des connecteurs ? | Le format CSV de `docs/03-donnees.md` |
+| ADR-05 | Où déployer la démonstration ? | Railway |
+| ADR-06 | Quelle bibliothèque de graphiques ? | À comparer sur : barres empilées, nuage de points, accessibilité, poids |
+| ADR-07 | Quel fournisseur d'IA ? | Un seul au départ, derrière une interface |
+
+## Environnements
+
+- Local : Docker Compose, une commande pour démarrer et charger le jeu fictif.
+- Démonstration : même image, données fictives, accès protégé par mot de passe.
+- Date de référence réglable, pour rejouer le jeu fictif au 18 janvier 2027.

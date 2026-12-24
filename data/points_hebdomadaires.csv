@@ -1,0 +1,10 @@
+projet_id;semaine;etat;delais;perimetre_qualite;budget;relation_client;confiance_jalon
+P001;2027-S02;publié;orange;orange;orange;vert;4
+P002;2027-S02;publié;orange;vert;vert;vert;4
+P003;2027-S02;publié;vert;vert;vert;vert;4
+P004;2027-S02;publié;orange;vert;vert;vert;4
+P005;2027-S02;publié;orange;vert;rouge;vert;3
+P008;2027-S02;publié;orange;vert;orange;vert;3
+P009;2027-S02;publié;vert;vert;vert;vert;4
+P010;2027-S02;publié;orange;vert;vert;vert;4
+P012;2027-S02;publié;vert;vert;vert;vert;4

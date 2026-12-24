@@ -1,0 +1,13 @@
+id;nom;client;type;chef_de_projet_id;jours_vendus;montant_contrat;statut;prochain_jalon;date_jalon
+P001;Portail adhérents;Mutuelle Armor;Forfait;C01;320;204800;actif;Recette usager;2027-02-05
+P002;Refonte intranet;Groupe Valmer;Forfait;C01;180;113400;actif;Version bêta;2027-01-29
+P003;Application terrain;Énergies du Ponant;Centre de services;C01;420;256200;actif;Version 2.4;2027-01-22
+P004;TMA catalogue;Brévin Distribution;Run / TMA;C01;120;72000;actif;Revue mensuelle;2027-01-26
+P005;API logistique;Transports Kerdoan;Forfait;C02;240;151200;actif;Mise en production;2027-02-12
+P006;Espace client;Banque du Littoral;Centre de services;C02;560;347200;actif;Version 5.1;2027-01-28
+P007;Moteur de réservation;Escale Voyages;Forfait;C02;290;185600;actif;Conception validée;2027-02-04
+P008;Refonte e-commerce;Maison Talvern;Forfait;C03;350;227500;actif;Recette du paiement;2027-02-19
+P009;Données RH;Cliniques Aubrac;Régie;C03;200;118000;actif;Fin de commande;2027-03-31
+P010;TMA portail;Ville de Saint-Ronan;Run / TMA;C03;90;54000;actif;Revue mensuelle;2027-01-27
+P011;Socle mobile;Assurances Téméo;Centre de services;C04;300;186000;actif;Version 1.8;2027-01-25
+P012;Back-office;Coopérative du Marais;Forfait;C04;150;94500;actif;Atelier de cadrage;2027-01-21

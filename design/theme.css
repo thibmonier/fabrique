@@ -1,0 +1,92 @@
+/* Thème de l'application. Changer d'identité visuelle = modifier ce seul fichier. */
+
+:root {
+  color-scheme: light;
+
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Structure */
+  --color-nav: #01031B;
+  --color-nav-border: #01031B;
+  --color-nav-text: #B9BDD6;
+  --color-bg: #F4F5FA;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8F9FC;
+  --color-border: #DDE0EB;
+  --color-text: #0B0E2A;
+  --color-text-muted: #555A77;
+
+  /* Accent : action principale et sélection, jamais une alerte */
+  --color-accent: #D8346E;
+  --color-on-accent: #FFFFFF;
+  --color-accent-text: #B32256;
+  --color-accent-soft: #FCE9F0;
+
+  /* Statuts */
+  --color-critical: #B3261E;
+  --color-critical-soft: #FCEBE9;
+  --color-warning: #855300;
+  --color-warning-soft: #FDF0D5;
+  --color-good: #17683F;
+  --color-good-soft: #E3F4EA;
+
+  /* Formes */
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --radius-chip: 6px;
+  --gap-cards: 18px;
+  --padding-card: 20px;
+  --target-min: 44px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-nav-border: #2A2F52;
+  --color-bg: #080A1E;
+  --color-surface: #10132B;
+  --color-surface-alt: #161A36;
+  --color-border: #2A2F52;
+  --color-text: #EEF0FA;
+  --color-text-muted: #A9AECB;
+
+  --color-accent-text: #FF8DB3;
+  --color-accent-soft: #3A1530;
+
+  --color-critical: #FF9D92;
+  --color-critical-soft: #3B1A22;
+  --color-warning: #F3C064;
+  --color-warning-soft: #35290F;
+  --color-good: #74D6A4;
+  --color-good-soft: #10311F;
+}
+
+/* Graphiques : palette claire par défaut, dans les deux thèmes (DES-03) */
+:root {
+  --chart-surface: #FFFFFF;
+  --chart-text: #0B0E2A;
+  --chart-text-muted: #555A77;
+  --chart-grid: #E6E8F1;
+  --chart-axis: #8A8FA8;
+  --chart-1: #2F6FDB; /* consommé, ferme, facturé */
+  --chart-2: #C98500; /* atterrissage, sans mission, à facturer */
+  --chart-3: #0F9D8A; /* provisoire */
+  --chart-4: #9A7BE0; /* pondéré */
+  --chart-neutral: #C9CDDC; /* congés */
+  --chart-critical: #C5362C;
+  --chart-warning: #C98500;
+  --chart-good: #2E8B5B;
+}
+
+/* Option « graphiques sombres », active seulement avec le thème sombre */
+:root[data-theme='dark'][data-charts='dark'] {
+  --chart-surface: #10132B;
+  --chart-text: #EEF0FA;
+  --chart-text-muted: #A9AECB;
+  --chart-grid: #262B4C;
+  --chart-axis: #6C7296;
+  --chart-1: #5B95F5;
+  --chart-3: #199E70;
+  --chart-critical: #E8665A;
+  --chart-good: #3FA873;
+}

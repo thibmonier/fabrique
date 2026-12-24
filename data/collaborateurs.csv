@@ -1,0 +1,29 @@
+id;nom;profil;site;facturable;jours_par_semaine
+C01;Camille Roux;Chef de projet;Site A;oui;5
+C02;Hugo Lemaire;Chef de projet;Site B;oui;5
+C03;Inès Garnier;Chef de projet;Site A;oui;5
+C04;Yanis Morel;Chef de projet;Site B;oui;5
+C05;Léa Morvan;Dév. front;Site A;oui;5
+C06;Tom Riou;Dév. back;Site B;oui;5
+C07;Sarah Kermen;UX / UI;Site A;oui;5
+C08;Nils Carré;QA;Site A;oui;5
+C09;Ana Lopes;QA;Site B;oui;5
+C10;Marc Tessier;DevOps;Site A;oui;5
+C11;Julie Aubin;Dév. back;Site A;oui;5
+C12;Paul Guérin;Dév. back;Site B;oui;5
+C13;Adrien Lestic;Dév. back;Site B;oui;5
+C14;Maud Pérenne;Dév. back;Site A;oui;5
+C15;Olivier Kersan;Dév. back;Site B;oui;5
+C16;Fanny Duthoit;Dév. back;Site A;oui;5
+C17;Bilal Naceri;Dév. back;Site B;oui;5
+C18;Rose Lauzier;Dév. back;Site A;oui;5
+C19;Théo Maubert;Dév. front;Site B;oui;5
+C20;Nora Villard;Dév. front;Site A;oui;5
+C21;Simon Abgral;Dév. front;Site B;oui;5
+C22;Clara Besnault;Dév. front;Site A;oui;5
+C23;Hélène Tardif;QA;Site B;oui;5
+C24;Igor Vasse;QA;Site A;oui;5
+C25;Manon Quillard;UX / UI;Site B;oui;5
+C26;Jules Orsane;UX / UI;Site A;oui;5
+C27;Eva Lorient;DevOps;Site B;oui;5
+C28;Karim Selmane;DevOps;Site A;oui;5

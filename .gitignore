@@ -1,0 +1,15 @@
+# Secrets et réglages locaux
+.env.local
+.env.*.local
+
+# Exports réels : jamais dans le dépôt
+*.xlsx
+*.xls
+/exports/
+
+# Symfony
+/var/
+/vendor/
+/public/bundles/
+
+.DS_Store

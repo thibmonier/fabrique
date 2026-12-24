@@ -1,0 +1,52 @@
+projet_id;libelle;date_prevue;montant;etat
+P001;Commande;2026-10-15;61440;encaissé
+P001;Conception validée;2026-12-14;61440;facturé
+P001;Mise en production;2027-03-12;30720;à facturer
+P001;Recette usager;2027-02-05;51200;à facturer
+P002;Avancement;2026-12-10;22680;facturé
+P002;Commande;2026-09-15;34020;encaissé
+P002;Version bêta;2027-01-29;28350;à facturer
+P002;Échéance 03/2027;2027-03-28;13280;à facturer
+P002;Échéance 04/2027;2027-04-28;15070;à facturer
+P003;Avancement;2026-12-10;50388;facturé
+P003;Avancement de janvier;2027-01-08;38000;facturé
+P003;Commande;2026-09-15;75582;encaissé
+P003;Solde;2027-09-30;70980;à facturer
+P003;Échéance 01/2027;2027-01-28;21250;à facturer
+P004;Avancement;2026-12-10;14400;facturé
+P004;Commande;2026-09-15;21600;encaissé
+P004;Revue trimestrielle;2027-01-10;14400;à facturer
+P004;Échéance 05/2027;2027-05-28;130;à facturer
+P004;Échéance 06/2027;2027-06-28;21470;à facturer
+P005;Avancement;2026-12-10;48384;facturé
+P005;Commande;2026-09-15;72576;encaissé
+P005;Mise en production;2027-02-12;30240;à facturer
+P006;Avancement;2026-12-10;60384;facturé
+P006;Avancement de janvier;2027-01-08;40000;facturé
+P006;Commande;2026-09-15;90576;encaissé
+P006;Solde;2027-09-30;119710;à facturer
+P006;Échéance 06/2027;2027-06-28;36530;à facturer
+P007;Avancement;2026-12-10;29696;facturé
+P007;Commande;2026-09-15;44544;encaissé
+P007;Solde;2027-09-30;21360;à facturer
+P007;Échéance 03/2027;2027-03-28;45000;à facturer
+P007;Échéance 04/2027;2027-04-28;45000;à facturer
+P008;Avancement;2026-12-10;40952;facturé
+P008;Commande;2026-09-15;61428;encaissé
+P008;Solde;2027-09-30;88560;à facturer
+P008;Échéance 02/2027;2027-02-28;36560;à facturer
+P009;Avancement;2026-12-10;31152;facturé
+P009;Commande;2026-09-15;46728;encaissé
+P009;Échéance 04/2027;2027-04-28;31930;à facturer
+P009;Échéance 05/2027;2027-05-28;8190;à facturer
+P010;Avancement;2026-12-10;12528;facturé
+P010;Commande;2026-09-15;18792;encaissé
+P010;Échéance 05/2027;2027-05-28;22680;à facturer
+P011;Avancement;2026-12-10;35712;facturé
+P011;Commande;2026-09-15;53568;encaissé
+P011;Solde;2027-09-30;51720;à facturer
+P011;Échéance 03/2027;2027-03-28;45000;à facturer
+P012;Avancement;2026-12-10;11340;facturé
+P012;Commande;2026-09-15;17010;encaissé
+P012;Solde;2027-09-30;21150;à facturer
+P012;Échéance 05/2027;2027-05-28;45000;à facturer

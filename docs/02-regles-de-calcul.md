@@ -1,0 +1,93 @@
+# Règles de calcul
+
+Chaque indicateur a une seule formule, utilisée par les écrans, l'API et les exports.
+
+## Conventions
+
+- Date de référence du jeu fictif : **lundi 18 janvier 2027**, semaine 3.
+- Le consommé additionne les temps des semaines commencées **avant** la date de référence.
+- Le reste à faire retenu est la dernière saisie, tous lots confondus.
+- Les seuils se comparent sur la valeur non arrondie. L'arrondi ne sert qu'à l'affichage : une décimale pour les pourcentages.
+- Montants : entiers en centimes ou décimaux exacts, jamais de nombres flottants.
+
+## Projet
+
+| Indicateur | Formule |
+| --- | --- |
+| Atterrissage | Consommé + reste à faire |
+| Dérive | Atterrissage ÷ jours vendus − 1 |
+| Avancement | Consommé ÷ atterrissage |
+| CA produit | Montant du contrat × avancement |
+| Coût | Σ jours × coût journalier du profil |
+| Marge vendue | (Montant − coût des jours vendus) ÷ montant |
+| Marge à terminaison | (Montant − coût du consommé − coût du reste à faire) ÷ montant |
+| Marge perdue | (Atterrissage − jours vendus) × coût journalier |
+| Facturé | Σ échéances facturées ou encaissées |
+| Reste à facturer sur le produit | CA produit − facturé, si positif |
+| Facturé d'avance | Facturé − CA produit, si positif |
+
+Dans le jeu fictif, tous les profils coûtent 410 € par jour. C'est volontaire : les résultats se vérifient à la main. Le code doit gérer un coût différent par profil.
+
+Le reste à faire est saisi par lot, sans profil. Il est valorisé au coût journalier moyen du projet. Avec des coûts différents par profil, la moyenne sera pondérée par le consommé du projet. Point à confirmer avant de sortir du jeu fictif.
+
+### Exemple : Portail adhérents (P001)
+
+| Donnée | Calcul | Résultat |
+| --- | --- | --- |
+| Atterrissage | 214 + 146 | 360 jours |
+| Dérive | 360 ÷ 320 − 1 | +12,5 % |
+| Marge vendue | (204 800 − 320 × 410) ÷ 204 800 | 35,9 % |
+| Marge à terminaison | (204 800 − 360 × 410) ÷ 204 800 | 27,9 % |
+| Marge perdue | 40 × 410 | 16 400 € |
+| Statut | Dérive supérieure à 10 % | Rouge |
+
+## Entité
+
+| Indicateur | Formule |
+| --- | --- |
+| Dérive totale | Σ atterrissages ÷ Σ jours vendus − 1 |
+| Marge totale | (Σ montants − Σ coûts) ÷ Σ montants, jamais la moyenne des marges |
+| Carnet de commandes | Σ montant × (1 − avancement) |
+| Taux d'intercontrat | Personnes sans mission ÷ (personnes facturables − personnes en congés) |
+| Intercontrat sur plusieurs semaines | Σ sans mission ÷ Σ disponibles, jamais la moyenne des taux |
+| Besoin non couvert | Σ par projet, semaine et profil de (besoin − affecté), si positif |
+
+Classement d'une personne pour une semaine, dans cet ordre : en congés si 5 jours d'absence, ferme si au moins une affectation ferme, provisoire si seulement des affectations provisoires, sans mission sinon.
+
+Simplification assumée : le taux d'intercontrat compte des personnes entières. L'outil complet le calculera en jours pour traiter les temps partiels et les absences de quelques jours.
+
+## Statut d'un projet
+
+Le statut est le plus grave des critères ci-dessous. Il est recalculé à chaque import et à chaque saisie.
+
+| Critère | Orange | Rouge |
+| --- | --- | --- |
+| Dérive | Plus de 5 % | Plus de 10 % |
+| Écart entre marge vendue et marge à terminaison | Plus de 3 points | Plus de 8 points |
+| Échéance non facturée | Plus de 5 jours de retard | Plus de 15 jours de retard |
+| Reste à faire non actualisé | Plus de 2 semaines | Plus de 4 semaines |
+| Consommé supérieur au vendu | Sans objet | Immédiat |
+| Point hebdomadaire manquant | 1 semaine | 2 semaines |
+
+Le point hebdomadaire manquant produit une relance, mais ne change pas la santé du projet. Tous les autres critères la changent.
+
+La saisie du chef de projet peut aggraver un statut, jamais l'améliorer en dessous de ce que donnent les seuils.
+
+Le taux d'intercontrat d'une semaine passe à l'orange au-delà de 10 % et au rouge au-delà de 15 %.
+
+Les seuils sont des paramètres, pas des constantes dans le code.
+
+## Cas limites à tester
+
+| Cas | Résultat attendu |
+| --- | --- |
+| Dérive de 10 % exactement | Orange |
+| Jours vendus à zéro ou absents | Dérive « non calculable », orange, demande de correction |
+| Aucun reste à faire saisi | Atterrissage « non calculable », orange, demande de saisie |
+| Consommé nul et reste à faire nul | Avancement de 0 %, sans division par zéro |
+| Consommé supérieur au vendu | Rouge, même si le reste à faire est nul |
+| Toute l'équipe en congés | Taux d'intercontrat « sans objet » |
+| Seuil franchi sans demande du chef de projet | Rouge, avec « Aucune analyse du chef de projet » |
+| Projet redevenu sous le seuil | Statut amélioré au recalcul suivant, historique conservé |
+
+Les fichiers de `data/cas-limites/` couvrent les principaux.

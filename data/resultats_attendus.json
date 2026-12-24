@@ -1,0 +1,267 @@
+{
+  "date_reference": "2027-01-18",
+  "projets": {
+    "P001": {
+      "nom": "Portail adhérents",
+      "consomme": 214.0,
+      "reste": 146.0,
+      "atterrissage": 360.0,
+      "derive_pct": 12.5,
+      "marge_vendue_pct": 35.94,
+      "marge_terminaison_pct": 27.93,
+      "avancement_pct": 59.44,
+      "ca_produit": 121742.22,
+      "facture": 122880.0,
+      "marge_perdue": 16400.0,
+      "retard_facturation_jours": 0,
+      "sante": "rouge"
+    },
+    "P002": {
+      "nom": "Refonte intranet",
+      "consomme": 96.0,
+      "reste": 94.0,
+      "atterrissage": 190.0,
+      "derive_pct": 5.56,
+      "marge_vendue_pct": 34.92,
+      "marge_terminaison_pct": 31.31,
+      "avancement_pct": 50.53,
+      "ca_produit": 57296.84,
+      "facture": 56700.0,
+      "marge_perdue": 4100.0,
+      "retard_facturation_jours": 0,
+      "sante": "orange"
+    },
+    "P003": {
+      "nom": "Application terrain",
+      "consomme": 268.0,
+      "reste": 150.0,
+      "atterrissage": 418.0,
+      "derive_pct": -0.48,
+      "marge_vendue_pct": 32.79,
+      "marge_terminaison_pct": 33.11,
+      "avancement_pct": 64.11,
+      "ca_produit": 164262.2,
+      "facture": 163970.0,
+      "marge_perdue": -820.0,
+      "retard_facturation_jours": 0,
+      "sante": "vert"
+    },
+    "P004": {
+      "nom": "TMA catalogue",
+      "consomme": 71.0,
+      "reste": 48.0,
+      "atterrissage": 119.0,
+      "derive_pct": -0.83,
+      "marge_vendue_pct": 31.67,
+      "marge_terminaison_pct": 32.24,
+      "avancement_pct": 59.66,
+      "ca_produit": 42957.98,
+      "facture": 36000.0,
+      "marge_perdue": -410.0,
+      "retard_facturation_jours": 8,
+      "sante": "orange"
+    },
+    "P005": {
+      "nom": "API logistique",
+      "consomme": 228.0,
+      "reste": 41.0,
+      "atterrissage": 269.0,
+      "derive_pct": 12.08,
+      "marge_vendue_pct": 34.92,
+      "marge_terminaison_pct": 27.06,
+      "avancement_pct": 84.76,
+      "ca_produit": 128154.65,
+      "facture": 120960.0,
+      "marge_perdue": 11890.0,
+      "retard_facturation_jours": 0,
+      "sante": "rouge"
+    },
+    "P006": {
+      "nom": "Espace client",
+      "consomme": 310.0,
+      "reste": 255.0,
+      "atterrissage": 565.0,
+      "derive_pct": 0.89,
+      "marge_vendue_pct": 33.87,
+      "marge_terminaison_pct": 33.28,
+      "avancement_pct": 54.87,
+      "ca_produit": 190499.12,
+      "facture": 190960.0,
+      "marge_perdue": 2050.0,
+      "retard_facturation_jours": 0,
+      "sante": "vert"
+    },
+    "P007": {
+      "nom": "Moteur de réservation",
+      "consomme": 122.0,
+      "reste": 172.0,
+      "atterrissage": 294.0,
+      "derive_pct": 1.38,
+      "marge_vendue_pct": 35.94,
+      "marge_terminaison_pct": 35.05,
+      "avancement_pct": 41.5,
+      "ca_produit": 77017.69,
+      "facture": 74240.0,
+      "marge_perdue": 1640.0,
+      "retard_facturation_jours": 0,
+      "sante": "vert"
+    },
+    "P008": {
+      "nom": "Refonte e-commerce",
+      "consomme": 190.0,
+      "reste": 199.0,
+      "atterrissage": 389.0,
+      "derive_pct": 11.14,
+      "marge_vendue_pct": 36.92,
+      "marge_terminaison_pct": 29.89,
+      "avancement_pct": 48.84,
+      "ca_produit": 111118.25,
+      "facture": 102380.0,
+      "marge_perdue": 15990.0,
+      "retard_facturation_jours": 0,
+      "sante": "rouge"
+    },
+    "P009": {
+      "nom": "Données RH",
+      "consomme": 132.0,
+      "reste": 68.0,
+      "atterrissage": 200.0,
+      "derive_pct": 0.0,
+      "marge_vendue_pct": 30.51,
+      "marge_terminaison_pct": 30.51,
+      "avancement_pct": 66.0,
+      "ca_produit": 77880.0,
+      "facture": 77880.0,
+      "marge_perdue": 0.0,
+      "retard_facturation_jours": 0,
+      "sante": "vert"
+    },
+    "P010": {
+      "nom": "TMA portail",
+      "consomme": 52.0,
+      "reste": 43.0,
+      "atterrissage": 95.0,
+      "derive_pct": 5.56,
+      "marge_vendue_pct": 31.67,
+      "marge_terminaison_pct": 27.87,
+      "avancement_pct": 54.74,
+      "ca_produit": 29557.89,
+      "facture": 31320.0,
+      "marge_perdue": 2050.0,
+      "retard_facturation_jours": 0,
+      "sante": "orange"
+    },
+    "P011": {
+      "nom": "Socle mobile",
+      "consomme": 145.0,
+      "reste": 158.0,
+      "atterrissage": 303.0,
+      "derive_pct": 1.0,
+      "marge_vendue_pct": 33.87,
+      "marge_terminaison_pct": 33.21,
+      "avancement_pct": 47.85,
+      "ca_produit": 89009.9,
+      "facture": 89280.0,
+      "marge_perdue": 1230.0,
+      "retard_facturation_jours": 0,
+      "sante": "vert"
+    },
+    "P012": {
+      "nom": "Back-office",
+      "consomme": 60.0,
+      "reste": 92.0,
+      "atterrissage": 152.0,
+      "derive_pct": 1.33,
+      "marge_vendue_pct": 34.92,
+      "marge_terminaison_pct": 34.05,
+      "avancement_pct": 39.47,
+      "ca_produit": 37302.63,
+      "facture": 28350.0,
+      "marge_perdue": 820.0,
+      "retard_facturation_jours": 0,
+      "sante": "vert"
+    }
+  },
+  "portefeuille": {
+    "jours_vendus": 3220.0,
+    "atterrissage": 3354.0,
+    "derive_pct": 4.16,
+    "montant": 2010400.0,
+    "marge_vendue_pct": 34.33,
+    "marge_terminaison_pct": 31.6,
+    "reste_a_faire": 1466.0,
+    "carnet": 883600.62,
+    "marge_perdue_projets_rouges": 44280.0,
+    "rouges": 3,
+    "oranges": 3,
+    "verts": 6
+  },
+  "staffing": {
+    "S4": {
+      "semaine_du": "2027-01-25",
+      "ferme": 23,
+      "provisoire": 1,
+      "conges": 2,
+      "sans_mission": 2,
+      "intercontrat_pct": 7.69,
+      "besoins_non_couverts_jours": 5.0
+    },
+    "S5": {
+      "semaine_du": "2027-02-01",
+      "ferme": 21,
+      "provisoire": 2,
+      "conges": 2,
+      "sans_mission": 3,
+      "intercontrat_pct": 11.54,
+      "besoins_non_couverts_jours": 3.0
+    },
+    "S6": {
+      "semaine_du": "2027-02-08",
+      "ferme": 18,
+      "provisoire": 3,
+      "conges": 4,
+      "sans_mission": 3,
+      "intercontrat_pct": 12.5,
+      "besoins_non_couverts_jours": 5.0
+    },
+    "S7": {
+      "semaine_du": "2027-02-15",
+      "ferme": 15,
+      "provisoire": 3,
+      "conges": 6,
+      "sans_mission": 4,
+      "intercontrat_pct": 18.18,
+      "besoins_non_couverts_jours": 3.0
+    },
+    "moyenne_4_semaines": {
+      "intercontrat_pct": 12.24,
+      "besoins_non_couverts_jours": 16.0
+    }
+  },
+  "facturation": {
+    "2027-01": {
+      "facture": 78000.0,
+      "a_facturer": 64000.0
+    },
+    "2027-02": {
+      "facture": 0.0,
+      "a_facturer": 118000.0
+    },
+    "2027-03": {
+      "facture": 0.0,
+      "a_facturer": 134000.0
+    },
+    "2027-04": {
+      "facture": 0.0,
+      "a_facturer": 92000.0
+    },
+    "2027-05": {
+      "facture": 0.0,
+      "a_facturer": 76000.0
+    },
+    "2027-06": {
+      "facture": 0.0,
+      "a_facturer": 58000.0
+    }
+  }
+}

@@ -1,0 +1,7 @@
+id;nom;client;type;chef_de_projet_id;jours_vendus;montant_contrat;statut;prochain_jalon;date_jalon
+L001;Dérive à 10 % pile;Client de test;Forfait;C01;100;60000;actif;Livraison;2027-03-01
+L002;Budget absent;Client de test;Forfait;C01;;10000;actif;Livraison;2027-03-01
+L003;Sans reste à faire;Client de test;Forfait;C01;30;18000;actif;Livraison;2027-03-01
+L004;Budget dépassé;Client de test;Forfait;C01;20;12000;actif;Livraison;2027-03-01
+L005;Saisie de 3 semaines;Client de test;Forfait;C01;50;30000;actif;Livraison;2027-03-01
+L006;Saisie de 5 semaines;Client de test;Forfait;C01;50;30000;actif;Livraison;2027-03-01
