@@ -88,8 +88,9 @@ de calcul ne s'en trouvent pas gênés : ils sont du PHP pur, sans serveur. Rest
 | ADR-03 | Calculer à la lecture ou stocker les résultats ? | Calcul à la lecture ; seuls les statuts sont historisés |
 | ADR-04 | Format commun des connecteurs ? | Le format CSV de `docs/03-donnees.md` |
 | ADR-05 | Où déployer la démonstration ? | Railway |
-| ADR-06 | Quelle bibliothèque de graphiques ? | À comparer sur : barres empilées, nuage de points, accessibilité, poids |
+| ADR-06 | Quelle bibliothèque de graphiques ? | Les composants Symfony en priorité : Symfony UX Chart.js. À éprouver sur : barres empilées, nuage de points, accessibilité, poids |
 | ADR-07 | Quel fournisseur d'IA ? | Un seul au départ, derrière une interface |
+| ADR-09 | Framework CSS ou CSS natif ? | CSS natif et `design/theme.css`, comme les maquettes ; les bibliothèques CSS restent à comparer pour la v0 |
 
 ## Maintenance des versions
 
@@ -106,7 +107,11 @@ Ce contrôle complète l'analyse des dépendances à chaque livraison : celle-ci
 bloque une livraison vulnérable, celui-là entretient la pile sans attendre
 qu'une livraison la révèle.
 
-Le choix de l'outil reste à trancher : voir ADR-08.
+Pour le prototype, ce contrôle n'ajoute aucun outil : il s'appuie sur
+`composer audit`, `composer outdated`, `npm audit` si une dépendance front existe,
+et la comparaison de l'étiquette de l'image Docker. Il y ajoute une analyse de
+compatibilité et de criticité, pour que la mise à jour puisse être lancée dans la
+foulée. Voir ADR-08.
 
 ## Environnements
 

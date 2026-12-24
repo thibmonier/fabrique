@@ -1,50 +1,80 @@
 # ADR-06 — Bibliothèque de graphiques
 
-- **Statut** : **proposé — décision non prise, comparaison à mener**
+- **Statut** : accepté sous réserve de la vérification d'accessibilité décrite plus bas
 - **Date** : 2026-12-24
-- **Référence** : `docs/05-architecture.md`, DES-03, DES-04, DES-05, `docs/04-design-system.md`
+- **Référence** : `docs/05-architecture.md`, DES-03, DES-04, DES-05, `docs/04-design-system.md`, ADR-02
 
 ## Contexte
 
-C'est le seul ADR de `docs/05-architecture.md` sans position de départ : la
-spécification demande de comparer, elle ne propose rien. Trancher ici, sans
-comparaison réelle, reviendrait à décider en silence ce que la spécification a
-explicitement laissé ouvert.
+C'était le seul ADR de `docs/05-architecture.md` sans position de départ. Le
+projet étant un monolithe Symfony servi par Twig, Stimulus et Live Components
+(ADR-02), l'orientation retenue est d'utiliser **au maximum les composants
+Symfony** plutôt que d'ajouter un écosystème JavaScript parallèle.
 
 ## Décision
 
-**Aucune.** Cet ADR reste ouvert jusqu'à ce que la comparaison ci-dessous ait
-été menée sur les maquettes réelles.
+**Symfony UX Chart.js** (`symfony/ux-chartjs`), le pont Symfony officiel vers
+Chart.js.
 
-## Critères, et ce qu'ils exigent
+| Pourquoi | Détail |
+| --- | --- |
+| Cohérence avec ADR-02 | Le graphique se déclare en PHP, se rend en Twig, se pilote par un contrôleur Stimulus. Aucun point d'entrée JavaScript séparé |
+| Pont officiel | `symfony/ux-chartjs` fait partie de la liste des paquets Symfony UX, au même titre que Turbo, Twig Components et Live Components |
+| Compatibilité | Le paquet demande PHP ≥ 8.1 et `symfony/stimulus-bundle` ; `symfony/ux-turbo` demande PHP ≥ 8.4. Les deux sont compatibles avec PHP 8.6 |
+| Licence | MIT, dépendance publique déclarée (règle 2 de `CLAUDE.md`) |
 
-| Critère | Exigence | Source |
-| --- | --- | --- |
-| Barres empilées | Présentes dans les maquettes de dashboard | `docs/05`, `design/maquettes/` |
-| Nuage de points | Présent dans les maquettes de dashboard | `docs/05`, `design/maquettes/` |
-| Accessibilité | Utilisable au clavier, contraste d'au moins 3:1 avec le fond | FR-033, NFR-015, NFR-016 |
-| Poids | Critère explicite de la spécification | `docs/05` |
-| Thème clair forcé | Rendu clair par défaut **même en thème sombre**, avec une option séparée | FR-032 |
-| Palette par thème | Palette définie par le projet, pas celle de la bibliothèque | FR-033 |
-| Export et impression | Même rendu en clair quel que soit le thème de l'application | FR-034 |
-| Licence | Dépendance publique, licence déclarée | Règle 2 de `CLAUDE.md` |
+## Ce qui a emporté la décision : FR-032 et FR-034
 
-## Ce qui pèse le plus
+Deux exigences ne sont pas des réglages courants — le **rendu clair forcé sous
+thème sombre** (FR-032) et l'**export en clair** (FR-034). Beaucoup de
+bibliothèques lient leur thème à celui de la page par la cascade CSS, et obtenir
+l'inverse demande alors de réécrire leur thème.
 
-Deux exigences ne sont pas des réglages courants et méritent d'être éprouvées
-avant tout choix : le **rendu clair forcé sous thème sombre** (FR-032) et
-l'**export en clair** (FR-034). Beaucoup de bibliothèques lient leur thème à
-celui de la page ; obtenir l'inverse peut demander de réécrire leur thème
-entier.
+Chart.js ne lit pas la cascade : **ses couleurs viennent de sa configuration
+JavaScript**. Un graphique garde donc la palette qu'on lui donne, quel que soit
+le thème de la page. Ce qui est une limite ailleurs — un graphique qui ignore le
+CSS — est ici exactement ce que la spécification demande. La palette vient de
+`design/theme.css` et est injectée dans la configuration, ce qui satisfait aussi
+FR-033.
 
-## Conséquence de l'attente
+## La réserve : le canvas et l'accessibilité
 
-Le lot 2 de l'ordre de réalisation — dashboard Projets et fiche projet —
-dépend de cette décision. Elle est donc à prendre pendant le lot 1, « Socle et
-calculs », et non plus tard. C'est le risque R-11.
+Chart.js dessine dans un `<canvas>`. Un canvas n'a **aucun nœud du DOM par
+point** : il est opaque au clavier et aux technologies d'assistance. Or
+`docs/04-design-system.md` exige, pour chaque graphique :
 
-## Méthode proposée
+- la valeur exacte **au survol et au clavier** ;
+- un **tableau des données accessible depuis chaque graphique**.
 
-Construire une maquette jetable d'un seul graphique du dashboard, en thème
-sombre, avec deux ou trois candidats, et vérifier les huit critères ci-dessus.
-Mesurer le poids livré. Puis rédiger la décision ici.
+Ce tableau n'est donc pas un supplément d'accessibilité : **c'est le chemin
+clavier et lecteur d'écran**, et il est obligatoire. Il est rendu côté serveur
+en Twig, à partir des mêmes données que le graphique — donc des mêmes règles de
+calcul (NFR-010), sans recalcul.
+
+| Exigence | Comment elle est tenue |
+| --- | --- |
+| Valeur exacte au survol | Infobulle Chart.js |
+| Valeur exacte au clavier | Tableau de données rendu en Twig, atteignable au clavier |
+| Tableau des données | Même source que le graphique, pas un second calcul |
+| Contraste ≥ 3:1 | Palette du projet, mesurée (NFR-016) |
+
+**À vérifier dans le lot 1, avant de construire les dashboards** : que le couple
+canvas + tableau satisfait réellement NFR-015 et NFR-016 sur un écran réel, avec
+un lecteur d'écran. Si cette vérification échoue, l'alternative est une
+bibliothèque rendant du SVG, où chaque point est un nœud du DOM focalisable.
+C'est la seule raison qui ferait rouvrir cet ADR.
+
+## Alternatives écartées
+
+| Alternative | Pourquoi écartée |
+| --- | --- |
+| Bibliothèque SVG en JavaScript direct (D3, ECharts) | Écosystème JavaScript parallèle, contraire à l'orientation « composants Symfony en priorité » et à ADR-02 |
+| Graphiques rendus côté serveur en SVG | Pas d'infobulle au survol sans JavaScript ; DES-04 exige la valeur exacte au survol |
+| Plusieurs bibliothèques selon le type de graphique | `docs/05-architecture.md` impose une seule bibliothèque |
+
+## Conséquences
+
+- Les six familles de graphiques de `docs/04` (mini-courbe, barres horizontales, barres empilées, courbe, nuage de points) se construisent toutes avec le même pont.
+- Chaque graphique livré s'accompagne de son tableau de données : c'est une ligne de la Definition of Done, pas une option.
+- La palette est définie une fois dans `design/theme.css` et injectée ; aucun graphique n'utilise la palette par défaut de la bibliothèque.
+- US-017 porte la vérification de FR-032, FR-033 et FR-034 ; US-014 porte celle du tableau de données et du parcours clavier.

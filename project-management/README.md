@@ -1,196 +1,114 @@
-# Gestion de Projet
+# Pilotage de projets — backlog
 
-Ce répertoire contient la gestion de projet.
+Vue d'ensemble du backlog du prototype. **Ce dossier dérive de `docs/`, il ne le
+remplace pas.** En cas de contradiction, la spécification l'emporte.
 
-## Workflow
+| Source de référence | Contenu |
+| --- | --- |
+| `docs/01-specification-prototype.md` | Périmètre, exigences, droits, décision de fin de prototype |
+| `docs/02-regles-de-calcul.md` | Formules, seuils, statuts |
+| `docs/03-donnees.md` | Données et imports |
+| `docs/04-design-system.md` | Interface, composants, graphiques |
+| `docs/05-architecture.md` | Pile technique, exigences de qualité |
+| `docs/06-cible.md` | Suite prévue, **à ne pas développer** |
 
-1. `/bear-project:backlog add epic` - Créer un EPIC
-2. `/bear-project:backlog add story` - Ajouter des User Stories
-3. `/bear-project:backlog move story US-XXX sprint-N` - Planifier le sprint
-4. `/bear-project:backlog add task` ou `/bear-workflow:start` - Créer les tâches
-5. `/bear-workflow:status --board` - Suivre l'avancement
-6. `/bear-project:backlog move task` - Mettre à jour les statuts
+## Chiffres du backlog
 
-## Statuts
+| | |
+| --- | --- |
+| Epics | 5 |
+| User stories | 34 |
+| Points | 185 |
+| Exigences fonctionnelles couvertes | 41 sur 41 |
+| Story la plus grosse | 8 points |
+| Sprints estimés | 7, à deux semaines |
 
-| Icône | Statut | Description |
-|-------|--------|-------------|
-| 🔴 | To Do | Pas encore commencé |
-| 🟡 | In Progress | En cours |
-| ⏸️ | Blocked | Bloqué |
-| 🟢 | Done | Terminé |
+## Personas
 
-## Agents disponibles
+| ID | Persona | Rôle |
+| --- | --- | --- |
+| P-001 | Camille Roux | Chef de projet — persona principal |
+| P-002 | Dominique Vasseur | Directeur d'entité |
+| P-003 | Administrateur | Imports, configuration, exploitation |
 
-### 🎯 Product Owner (`@po`)
-Expert en gestion de backlog, personas, User Stories et priorisation.
-- Certifié CSPO (Certified Scrum Product Owner)
-- Maîtrise : INVEST, 3C, Gherkin, SMART, MoSCoW, MMF
+Détail, matrice persona × fonctionnalité et anti-personas : `personas.md`.
 
-### 🔧 Tech Lead (`@tech`)
-Expert en architecture, décomposition technique et facilitation Scrum.
-- Certifié CSM (Certified Scrum Master)
-- Maîtrise : Architecture hexagonale
+> Ces personas sont **dérivés du tableau de droits de `docs/01`**, pas
+> d'entretiens. C'est une limite assumée, et c'est précisément ce que PT-04 et
+> PT-05 doivent corriger.
 
-## Commandes personnalisées
+## Epics
 
-### Génération & Gestion de Backlog (`/bear-project:`)
+| ID | Epic | Points | Lot | Sprints |
+| --- | --- | --- | --- | --- |
+| EPIC-001 | Socle et calculs | 52 | Lot 1 | 1 à 2 |
+| EPIC-002 | Projets | 49 | Lot 2 | 3 à 5 |
+| EPIC-003 | Saisie | 26 | Lot 3 | 3 à 4 |
+| EPIC-004 | Accueils | 32 | Lot 4 | 5 à 6 |
+| EPIC-005 | Assistance et démonstration | 26 | Lot 5 | 6 à 7 |
 
-| Commande | Description |
-|----------|-------------|
-| `/bear-workflow:plan --only=backlog` | Génère le backlog complet |
-| `/bear-workflow:start N` | Décompose le sprint N en tâches |
-| `/bear-project:migrate --analyze` | Analyser le backlog existant |
-| `/bear-project:migrate` | Migrer un backlog existant |
-| `/bear-project:migrate --resync` | Synchroniser l'index du backlog |
+L'ordre des lots est celui du `README.md` du projet, pas une invention du
+backlog : les calculs d'abord, les écrans ensuite.
 
-### Gestion des EPICs (`/bear-project:`)
+## Feuille de route
 
-| Commande | Description |
-|----------|-------------|
-| `/bear-project:backlog add epic "Nom"` | Créer un nouvel EPIC |
-| `/bear-project:backlog list epic` | Lister tous les EPICs |
-| `/bear-project:backlog edit epic EPIC-XXX` | Modifier un EPIC |
+```mermaid
+gantt
+    dateFormat YYYY-MM-DD
+    axisFormat S%W
+    title Ordre des lots (durées indicatives, aucune date d'engagement)
 
-### Gestion des User Stories (`/bear-project:`)
-
-| Commande | Description |
-|----------|-------------|
-| `/bear-project:backlog add story EPIC-XXX "Nom"` | Créer une User Story |
-| `/bear-project:backlog list story` | Lister les User Stories |
-| `/bear-project:backlog edit story US-XXX` | Modifier une US |
-| `/bear-project:migrate --stories` | Mettre à jour plusieurs US |
-
-### Gestion des Tasks (`/bear-project:`)
-
-| Commande | Description |
-|----------|-------------|
-| `/bear-project:backlog add task US-XXX "[TYPE] Desc" Xh` | Créer une tâche |
-| `/bear-project:backlog list task` | Lister les tâches |
-| `/bear-project:backlog move task TASK-XXX statut` | Changer le statut |
-
-### Visualisation & Exécution (`/bear-project:`)
-
-| Commande | Description |
-|----------|-------------|
-| `/bear-workflow:status --board` | Afficher le Kanban du sprint |
-| `/bear-workflow:status --queue` | Statut par lot des éléments |
-| `/bear-workflow:implement N` | Exécuter un sprint complet |
-| `/bear-workflow:implement --epic EPIC-XXX` | Exécuter un EPIC complet |
-| `/bear-workflow:implement --queue` | Exécuter la file d'attente |
-| `/bear-workflow:plan --only=prd` | Générer le PRD |
-| `/bear-workflow:design` | Générer la spécification technique |
-
-### Sprint
-
-| Commande | Description |
-|----------|-------------|
-| `/bear-workflow:status` | Métriques détaillées du sprint |
-| `/bear-project:backlog move story US-XXX statut` | Changer statut/sprint d'une US |
-| `/bear-project:backlog next story` | Prochaine story prête pour le dev |
-| `/bear-project:backlog move story --auto` | Routage automatique des stories |
-| `/bear-workflow:implement US-XXX` | Développer une story |
-
-### Quality Gates (`/bear-gate:`)
-
-| Commande | Description |
-|----------|-------------|
-| `/bear-gate:check backlog` | Valide la conformité du backlog (score /100) |
-| `/bear-gate:check prd` | Valider le PRD |
-| `/bear-gate:check spec` | Valider la spécification technique |
-| `/bear-gate:check story US-XXX` | Valider une User Story (DoD) |
-| `/bear-gate:check sprint N` | Valider un sprint |
-| `/bear-gate:check all` | Rapport de qualité complet |
-
-## Structure projet
-
-```
-project-management/
-├── README.md                     # Vue d'ensemble
-├── personas.md                   # Définition des personas (min 3)
-├── definition-of-done.md         # DoD du projet
-├── dependencies-matrix.md        # Matrice des dépendances (Mermaid)
-├── backlog/
-│   ├── epics/
-│   │   └── EPIC-XXX-nom.md       # Avec MMF
-│   └── user-stories/
-│       └── US-XXX-nom.md         # INVEST + 3C + Gherkin SMART
-└── sprints/
-    └── sprint-{N}-{slug}/
-        ├── sprint-goal.md        # Sprint Goal + Cérémonies + Rétro
-        ├── sprint-dependencies.md
-        ├── board.md              # Kanban
-        └── tasks/
-            ├── README.md
-            └── TASK-XXX.md       # Un fichier par tâche
+    section Socle
+    EPIC-001 Socle et calculs      :e1, 2027-01-18, 28d
+    section Produit
+    EPIC-002 Projets               :e2, after e1, 42d
+    EPIC-003 Saisie                :e3, after e1, 28d
+    section Lecture
+    EPIC-004 Accueils              :e4, after e3, 28d
+    EPIC-005 Assistance            :e5, after e3, 28d
 ```
 
-## Standards SCRUM appliqués
+> Les durées sont indicatives et dérivées des points, **pas des engagements**.
+> La vélocité réelle n'existera qu'après la rétrospective du sprint 1. PT-08
+> prévoit de mesurer l'effort par récit pendant l'implémentation : c'est cette
+> mesure qui fera foi, pas ce diagramme.
 
-### Fondamentaux
-- **3 Piliers** : Transparence, Inspection, Adaptation
-- **Manifeste Agile** : 4 valeurs, 12 principes
-- **Sprint** : 2 semaines fixe
-- **Vélocité** : 20-40 points/sprint
+## Ce qui décide de la suite
 
-### User Stories
-- Format : "En tant que [P-XXX]... Je veux... Afin de..."
-- Validation **INVEST** : Independent, Negotiable, Valuable, Estimable, Sized ≤8pts, Testable
-- Les **3 C** : Carte, Conversation, Confirmation
-- **Vertical Slicing** : UI + API + DB
+Le prototype n'a pas pour but d'être fini, mais de trancher deux questions
+(`docs/01`) :
 
-### Critères d'Acceptance
-- Format **Gherkin** : GIVEN [contexte] / WHEN [acteur] [action] / THEN [résultat]
-- Validation **SMART** : Spécifique, Mesurable, Atteignable, Réaliste, Temporel
-- Minimum : 1 nominal + 2 alternatifs + 2 erreurs
+| Test | Question | Stories porteuses |
+| --- | --- | --- |
+| **PT-04** | Un chef de projet rend-il son point hebdomadaire en moins de dix minutes ? | US-018, US-019, US-020 |
+| **PT-05** | Un directeur voit-il un projet qui dérive avant son comité ? | US-023, US-025, US-028 |
 
-### Epics
-- **MMF** (Minimum Marketable Feature) obligatoire
-- Dépendances avec graphe **Mermaid**
+Tout le reste — pile technique, qualité du code, assistance par IA — peut être
+irréprochable sans que ces deux questions soient tranchées.
 
-### Sprints
-- Sprint 1 = **Walking Skeleton** (fonctionnalité complète minimale)
-- **Sprint Goal** en une phrase
-- **Cérémonies** : Planning (Part 1 & 2), Daily, Review, Rétro, Affinage
-- **Directive Fondamentale** de la Rétrospective incluse
+## Métriques de suivi
 
-### Tâches
-- Estimation en **heures** (0.5h - 8h max)
-- Types : [DB], [BE], [FE-WEB], [FE-MOB], [TEST], [DOC], [REV], [OPS]
-- Dépendances avec graphe **Mermaid**
-- Statuts : 🔲 À faire | 🔄 En cours | 👀 Review | ✅ Done | 🚫 Bloqué
+| Métrique | Source | Cible |
+| --- | --- | --- |
+| Statut des stories | `.bmad/sprint-status.yaml` | Source unique de vérité |
+| Couverture de branches du calcul | CI, hors FrankenPHP | ≥ 90 % |
+| Couverture de lignes ailleurs | CI | ≥ 90 % |
+| Temps de rendu d'un écran | Mesure sur 50 personnes, 100 projets, 5 ans | < 2 s |
+| Chiffres identiques entre écrans | US-028, test automatisé | 100 % |
+| Versions et avis de sécurité | US-002, une seule issue | Aucun avis critique ouvert |
 
-## Workflow recommandé
+## Fichiers
 
-```bash
-# 1. Initialiser le backlog
-/bear-workflow:plan --only=backlog
-
-# 2. Valider la conformité
-/bear-gate:check backlog
-
-# 3. Planifier le sprint 1
-/bear-workflow:start 001
-
-# 4. Obtenir la prochaine story
-/bear-project:backlog next story
-
-# 5. Développer une story
-/bear-workflow:implement US-XXX
-
-# 6. Suivre le sprint
-/bear-workflow:status
-
-# 7. Préparer le sprint suivant
-/bear-workflow:start 002
-```
-
-## Conventions de nommage
-
-| Élément | Format | Exemple |
-|---------|--------|---------|
-| Epic | EPIC-XXX-nom | EPIC-001-authentification |
-| User Story | US-XXX-nom | US-001-inscription |
-| Persona | P-XXX | P-001 |
-| Sprint | sprint-{N}-{slug} | sprint-1-walking_skeleton   |
-| Tâche | TASK-XXX | TASK-005 |
+| Fichier | Rôle |
+| --- | --- |
+| `prd.md` | 41 FR et 25 NFR, chacun citant son exigence d'origine |
+| `personas.md` | Personas, matrice, anti-personas |
+| `tech-spec.md` | Spécification technique |
+| `architecture/` | C4, ERD, API, sécurité |
+| `definition-of-done.md` | Définition de terminé |
+| `dependencies-matrix.md` | Dépendances, chemin critique |
+| `backlog/epics/` | 5 epics |
+| `backlog/user-stories/` | 34 stories |
+| `sprints/sprint-1-walking_skeleton/` | Objectif et dépendances du sprint 1 |
+| `analysis/` | Contraintes, risques, options techniques |
+| `workflow-status.yaml` | Avancement du workflow |

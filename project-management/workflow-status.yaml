@@ -3,7 +3,7 @@
 project: fabrique
 track: enterprise
 initialized_at: 2026-12-24T08:27:14Z
-current_phase: design
+current_phase: implementation
 
 # Track imposé par l'option --enterprise, et confirmé par le score de
 # complexité calculé sur docs/ : 16 points (seuil Enterprise : 15).
@@ -33,12 +33,29 @@ phases:
     artifacts:
       prd: done
       personas: done
-      backlog: pending
+      backlog: done
     prd_gate:
       run_at: 2026-12-24T08:41:15Z
       score: "100/100"
       threshold: "80%"
       verdict: passed
+    backlog_gate:
+        run_at: "2026-12-24T09:14:27Z"
+        verdict: failed
+        reason: >-
+          Critère INVEST « I » : la porte considère qu'une story dont blocked_by
+          n'est pas vide n'est pas indépendante. 33 des 34 stories ont au moins une
+          dépendance, parce que le produit est une chaîne (importer, calculer,
+          qualifier, afficher). Aucune dépendance n'est circulaire et chaque story
+          reste livrable une fois ses prérequis faits. Les cinq autres critères
+          INVEST sont validés pour les 34 stories. Décision à prendre par
+          l'utilisateur : accepter l'écart ou découper.
+        stories: 34
+        points: 185
+        scenarios_gherkin: 170
+        invest_6_sur_6: 1
+        invest_5_sur_6: 33
+        fr_couvertes: "41/41"
   design:
     status: done
     completed_at: 2026-12-24T08:50:44Z
@@ -52,9 +69,9 @@ phases:
       threshold: "90%"
       verdict: passed
     open_decisions:
-      - "ADR-06 : biblioth\u00e8que de graphiques, aucune d\u00e9cision prise"
-      - "ADR-03 : accept\u00e9 sous r\u00e9serve de la mesure de performance"
-      - "ADR-08 : outil de suivi des versions, \u00e0 aligner sur les autres d\u00e9p\u00f4ts"
+      - "ADR-03 : accepté sous réserve de la mesure de performance, dès le lot 1"
+      - "ADR-06 : accepté (Symfony UX Chart.js) ; accessibilité du canvas à vérifier au lecteur d'écran"
+      - "ADR-09 : accepté pour le prototype ; comparaison des bibliothèques CSS rouverte pour la v0"
   implementation:
     status: pending
 
@@ -67,5 +84,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Backlog dérivé du PRD et de la spécification technique"
-next_command: "/bear-workflow:plan --only=backlog"
+next_action: "Démarrer le sprint 1 (Walking Skeleton, 31 points)"
+next_command: "/bear-workflow:start 1"

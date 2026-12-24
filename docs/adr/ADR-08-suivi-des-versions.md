@@ -1,6 +1,6 @@
 # ADR-08 — Outil de suivi régulier des versions
 
-- **Statut** : **proposé — à aligner sur la convention des autres dépôts**
+- **Statut** : accepté
 - **Date** : 2026-12-24
 - **Référence** : `docs/05-architecture.md`, section « Maintenance des versions », NFR-026
 
@@ -24,25 +24,41 @@ une seule issue ou pull request**, jamais une par dépendance.
 | Composer | Oui | Oui |
 | Mise en place | Application à installer, ou auto-hébergement | Intégré à GitHub |
 
-## Recommandation
-
-**Renovate**, pour une raison précise : son tableau de bord est littéralement
-« une seule issue » qui récapitule l'état des versions, ce que l'exigence
-demande. Dependabot sait regrouper des PR, mais n'offre pas ce point de
-rassemblement unique, et son regroupement ne couvre pas les avis de sécurité.
-
-Avantage secondaire, utile ici : les cases à cocher du tableau de bord
-permettent de déclencher une mise à jour à la pièce. Sur un prototype où la
-compatibilité PHP 8.6 de chaque dépendance est à vérifier une par une (CT-01),
-c'est exactement le geste attendu.
-
 ## Décision
 
-**Aucune pour l'instant.** Ce dépôt doit s'aligner sur ce que `sylius-b2b-demo`,
-`cve-alert` et les autres utilisent déjà : une convention commune vaut mieux
-qu'un choix localement optimal. Cette information n'est pas dans ce dépôt.
+**Aucun outil externe pour le prototype.** Le contrôle régulier s'appuie sur ce
+qui est déjà installé :
 
-À trancher en indiquant l'outil retenu ailleurs, puis à acter ici.
+| Étape | Moyen |
+| --- | --- |
+| Avis de sécurité PHP | `composer audit` |
+| Avis de sécurité JavaScript, si une dépendance front existe | `npm audit` |
+| Image de base | Comparaison de l'étiquette de l'image Docker avec la version publiée |
+| Versions disponibles | `composer outdated --direct` |
+| Analyse | Compatibilité et criticité, pour pouvoir lancer la mise à jour dans la foulée |
+| Restitution | **Une seule issue ou pull request**, jamais une par dépendance |
+
+L'analyse est le cœur de la décision : le contrôle ne se contente pas de lister
+des versions en retard, il indique pour chacune si la montée est compatible avec
+PHP 8.6 et quelle est sa criticité, afin que la mise à jour puisse être lancée
+immédiatement derrière plutôt que d'ouvrir une enquête.
+
+**Renovate n'est pas écarté** : c'est un bon candidat pour l'architecture
+définitive, et son tableau de bord en une seule issue correspond exactement à
+l'exigence. Il est simplement hors de propos pour un prototype, dont la raison
+d'être est de répondre à PT-04 et PT-05 et non d'installer une chaîne
+d'outillage.
+
+## Pourquoi pas Renovate dès maintenant
+
+| Argument | Portée |
+| --- | --- |
+| Installation d'une application externe ou auto-hébergement | Coût de mise en place sans rapport avec l'enjeu du prototype |
+| Configuration à écrire et à maintenir | Le prototype a peu de dépendances et une seule équipe |
+| `composer audit` est déjà requis | L'analyse des dépendances à chaque livraison (NFR-009) est de toute façon à faire |
+
+À reconsidérer au passage en v0, quand le nombre de dépendances et la durée de
+vie du dépôt le justifieront.
 
 ## Conséquences, quel que soit l'outil
 

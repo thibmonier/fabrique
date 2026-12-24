@@ -1,3 +1,4 @@
+# .bmad/sprint-status.yaml
 version: "1.0"
 metadata:
   sprint_id: "sprint-0"
@@ -5,7 +6,585 @@ metadata:
   start_date: ""
   end_date: ""
   goal: ""
-stories: {}
+stories:
+  US-001:
+    title: "Socle technique et intégration continue"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-002:
+    title: "Veille des versions et des avis de sécurité"
+    status: backlog
+    story_points: 3
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-003:
+    title: "Import CSV rejouable, erreurs ligne par ligne"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-004:
+    title: "Correspondance d'identifiants et anomalies"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-005:
+    title: "Calculs d'un projet : atterrissage, dérive, avancement"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-006:
+    title: "Marges vendue et à terminaison, avec détail du calcul"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-007:
+    title: "Statut d'un projet : seuils paramétrables et historisation"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-008:
+    title: "Connexion et droits des deux profils, écran et API"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-009:
+    title: "Liste des projets triée par dérive"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-010:
+    title: "Fiche projet : vendu, consommé, reste à faire, atterrissage"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-011:
+    title: "Saisie du reste à faire par lot, historisée"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-012:
+    title: "Échéancier de facturation et alerte de retard"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-013:
+    title: "Staffing prévu à 8 semaines, ferme et provisoire"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-014:
+    title: "Dashboard Projets : projets qui dérivent et leur coût"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-015:
+    title: "Filtres du dashboard appliqués aux totaux, graphiques et liste"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-016:
+    title: "Thème clair par défaut et choix conservé"
+    status: backlog
+    story_points: 3
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-017:
+    title: "Graphiques en clair forcé, palette par thème et export en clair"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-002"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-018:
+    title: "Point hebdomadaire prérempli"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-003"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-019:
+    title: "Cotation des quatre axes avec tendance"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-003"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-020:
+    title: "Confiance dans le prochain jalon"
+    status: backlog
+    story_points: 3
+    epic_id: "EPIC-003"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-021:
+    title: "Fil de notes partagé"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-003"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-022:
+    title: "Demande d'arbitrage et réponse"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-003"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-023:
+    title: "Accueil du chef de projet : alertes classées et expliquées"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-004"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-024:
+    title: "Page utile sans alerte"
+    status: backlog
+    story_points: 3
+    epic_id: "EPIC-004"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-025:
+    title: "Accueil du directeur : décisions à prendre"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-004"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-026:
+    title: "Activité à 4 semaines et intercontrat"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-004"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-027:
+    title: "Chiffres clés de l'entité"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-004"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-028:
+    title: "Cohérence entre accueils, dashboards et exports"
+    status: backlog
+    story_points: 3
+    epic_id: "EPIC-004"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-029:
+    title: "Point d'accès unique au modèle et anonymisation refusante"
+    status: backlog
+    story_points: 8
+    epic_id: "EPIC-005"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-030:
+    title: "Synthèse proposée, validée par le chef de projet"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-005"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-031:
+    title: "Journal de coût, plafond et interrupteur de l'IA"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-005"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-032:
+    title: "Aucun chiffre ne vient du modèle"
+    status: backlog
+    story_points: 3
+    epic_id: "EPIC-005"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-033:
+    title: "Déploiement de la démonstration"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-005"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
+  US-034:
+    title: "Parité écran / API et contrat OpenAPI à jour"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    tasks:
+      total: 0
+      completed: 0
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-24T09:11:23Z"
+        note: "Story created"
 routing:
   auto_transitions:
     enabled: true

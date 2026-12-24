@@ -16,6 +16,7 @@
 | Version | Date | Changement |
 | --- | --- | --- |
 | 1.0 | 2026-12-24 | Première rédaction. Les 7 ADR de `docs/05` sont rédigés, ADR-06 reste ouvert. ADR-08 ajouté pour le suivi des versions. |
+| 1.1 | 2026-12-24 | ADR-06 tranché : Symfony UX Chart.js. ADR-08 tranché : aucun outil externe. ADR-09 ajouté : CSS natif plutôt qu'un framework. |
 
 ## 1. Vue d'ensemble
 
@@ -112,7 +113,8 @@ Détail : `architecture/c4-component.md`. Sept modules, dont un seul calcule.
 | API | API Platform 5 | Compatibilité avec PHP 8.6 |
 | Base de données | PostgreSQL | Sert aussi aux files et au cache |
 | Interface | Twig, Stimulus, Live Components | ADR-02 |
-| Graphiques | **Non choisi** | ADR-06, seule décision ouverte |
+| Graphiques | Symfony UX Chart.js | ADR-06 |
+| Styles | CSS natif et `design/theme.css` | ADR-09, aucun framework CSS |
 | Asynchrone | Messenger et Scheduler | Transport en base au départ |
 
 ### 2.5 Décisions
@@ -124,9 +126,10 @@ Détail : `architecture/c4-component.md`. Sept modules, dont un seul calcule.
 | ADR-03 | Calcul à la lecture, statuts historisés | Accepté **sous réserve de mesure** |
 | ADR-04 | Format CSV comme contrat des connecteurs | Accepté |
 | ADR-05 | Démonstration sur Railway | Accepté sous réserve de vérification |
-| ADR-06 | Bibliothèque de graphiques | **Ouvert — aucune décision** |
+| ADR-06 | Bibliothèque de graphiques | Accepté — Symfony UX Chart.js |
+| ADR-09 | CSS natif plutôt qu'un framework CSS | Accepté pour le prototype |
 | ADR-07 | Fournisseur d'IA derrière un point d'accès unique | Interface acceptée, fournisseur ouvert |
-| ADR-08 | Outil de suivi des versions | **Proposé** — à aligner sur les autres dépôts |
+| ADR-08 | Suivi des versions sans outil externe | Accepté |
 
 ## 3. Modèle de données
 
@@ -183,8 +186,12 @@ maquettés.
 | FR-032 | Graphiques en clair **même en thème sombre**, option séparée |
 | FR-034 | Export et impression en clair quel que soit le thème |
 
-FR-032 et FR-034 ne sont pas des réglages courants : ils conditionnent le choix
-d'ADR-06 et sont à éprouver avant de le trancher.
+FR-032 et FR-034 ne sont pas des réglages courants. Ils ont emporté le choix
+d'ADR-06 : Chart.js tient ses couleurs de sa configuration JavaScript, pas de la
+cascade CSS, si bien qu'un graphique garde la palette qu'on lui donne quel que
+soit le thème de la page. Contrepartie : le `<canvas>` est opaque au clavier et
+aux lecteurs d'écran, donc le tableau de données exigé par `docs/04` **est** le
+chemin clavier, pas un supplément.
 
 ### 5.3 Infrastructure
 
@@ -338,8 +345,12 @@ ou pull request**, jamais une par dépendance. Il couvre les dépendances
 Composer, l'image de base, les actions d'intégration continue, et signale les
 avis de sécurité.
 
-L'outil reste à choisir (ADR-08), en alignement avec les autres dépôts du même
-auteur. À cadrer dans tous les cas : regrouper les mises à jour correctives,
+**Aucun outil externe** (ADR-08) : `composer audit`, `composer outdated --direct`,
+`npm audit` si une dépendance front existe, et la comparaison de l'étiquette de
+l'image Docker. S'y ajoute une analyse de compatibilité et de criticité, pour que
+la mise à jour puisse être lancée dans la foulée plutôt que d'ouvrir une enquête.
+Renovate reste un bon candidat pour l'architecture définitive, pas pour le
+prototype. À cadrer dans tous les cas : regrouper les mises à jour correctives,
 mais sortir les montées majeures en PR distinctes — une montée majeure de
 Symfony ou d'API Platform ne se relit pas au milieu d'une dizaine d'autres.
 
@@ -365,9 +376,8 @@ Aucune cible de disponibilité n'est inscrite : `docs/` n'en donne aucune.
 
 | Sujet | État | Échéance souhaitable |
 | --- | --- | --- |
-| ADR-06, bibliothèque de graphiques | **Aucune décision** | Pendant le lot 1, avant de construire les dashboards |
+| Accessibilité du `<canvas>` de Chart.js (ADR-06) | À vérifier au lecteur d'écran | Pendant le lot 1, avant de construire les dashboards |
 | ADR-03, calcul à la lecture | Accepté sous réserve de mesure | Mesure dès le lot 1 |
-| ADR-08, outil de suivi des versions | Proposé | À aligner sur les autres dépôts |
 | Xdebug stable pour PHP 8.6 | À vérifier | Avant de figer la stratégie de couverture |
 | FrankenPHP sur Railway | À vérifier | Avant PT-06 |
 | Extensions PHP 8.6 sous FrankenPHP | À vérifier | Au démarrage |
