@@ -1,19 +1,46 @@
 {% extends 'acces/layout.html.twig' %}
 
+{% set project = sheet.project %}
+
 {% block title %}{{ project.nom }} – Pilotage de projets{% endblock %}
 
+{# Every figure arrives calculated and formatted by ProjectSheetService: this template only lays it out (US-010). #}
 {% block body %}
 <p><a href="{{ path('app_home') }}">← Retour à l'accueil</a></p>
-<h1>{{ project.nom }}</h1>
-<section class="card" aria-labelledby="fiche">
-    <h2 id="fiche">Fiche du projet</h2>
-    <dl class="facts">
-        <dt>Client</dt><dd>{{ project.client }}</dd>
-        <dt>Type</dt><dd>{{ project.type }}</dd>
-        <dt>Statut</dt><dd>{{ project.statut }}</dd>
-        <dt>Jours vendus</dt><dd>{{ project.joursVendus is null ? 'Non renseignés' : project.joursVendus|number_format(0, ',', ' ') }}</dd>
-        <dt>Montant du contrat</dt><dd>{{ project.montantContrat|number_format(0, ',', ' ') }} €</dd>
-        <dt>Prochain jalon</dt><dd>{{ project.prochainJalon }} ({{ project.dateJalon }})</dd>
-    </dl>
+
+<div class="page-head">
+    <div>
+        <h1>{{ project.nom }}{% if sheet.needsAttention %} <span class="pill pill-warning">À surveiller</span>{% endif %}</h1>
+        <p class="muted">{{ project.client }} · {{ project.type }} · prochain jalon : {{ project.prochainJalon }}, {{ project.dateJalon|date('d/m/Y') }}</p>
+    </div>
+    <p class="muted" data-freshness>
+        {% if sheet.lastImportAt %}Dernier import : {{ sheet.lastImportAt|date('d/m/Y à H:i') }}{% else %}Aucun import enregistré : la fraîcheur des données est inconnue.{% endif %}
+    </p>
+</div>
+
+{% if sheet.notices is not empty %}
+<section class="card notices" aria-labelledby="a-completer" data-notices>
+    <h2 id="a-completer">Données à compléter</h2>
+    <ul class="plain">
+        {% for notice in sheet.notices %}
+            <li><span class="chip">{{ notice.requiresAction ? 'Demande' : 'Information' }}</span> {{ notice.text }}</li>
+        {% endfor %}
+    </ul>
 </section>
+{% endif %}
+
+<div class="figures">
+    {% for figure in sheet.figures %}
+    <section class="card figure" aria-labelledby="figure-{{ figure.key }}" data-figure="{{ figure.key }}">
+        <h2 class="figure-label" id="figure-{{ figure.key }}">{{ figure.label }}</h2>
+        {% if figure.value is null %}
+            <p class="figure-value figure-value-missing" data-figure-value aria-hidden="true">—</p>
+        {% else %}
+            <p class="figure-value" data-figure-value>{{ figure.value }}</p>
+        {% endif %}
+        {% if figure.badge %}<p><span class="chip"><span class="sr-only">Dérive par rapport au vendu : </span>{{ figure.badge }}</span></p>{% endif %}
+        <p class="figure-hint">{{ figure.hint }}</p>
+    </section>
+    {% endfor %}
+</div>
 {% endblock %}
