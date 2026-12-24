@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace App\Web\Shell;
 
 use App\Shared\ReferenceDate;
+use App\Web\Http\CspNonce;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Extension\AbstractExtension;
 use Twig\Extension\GlobalsInterface;
 use Twig\TwigFilter;
@@ -12,12 +15,18 @@ use Twig\TwigFilter;
 /** What the shared chrome of docs/04 needs on every screen: the reference date and a person's initials. */
 final class ShellExtension extends AbstractExtension implements GlobalsInterface
 {
-    public function __construct(private readonly ReferenceDate $referenceDate) {}
+    public function __construct(
+        private readonly ReferenceDate $referenceDate,
+        private readonly RequestStack $requests,
+    ) {}
 
     /** @return array<string, mixed> */
     public function getGlobals(): array
     {
-        return ['reference_date' => $this->referenceDate->value];
+        return [
+            'reference_date' => $this->referenceDate->value,
+            'csp_nonce' => CspNonce::of($this->requests->getCurrentRequest() ?? new Request()),
+        ];
     }
 
     /** @return list<TwigFilter> */

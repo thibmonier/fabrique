@@ -20,7 +20,7 @@
 
     <section class="card" aria-labelledby="depot">
         <h2 id="depot">Déposer un fichier</h2>
-        <form method="post" action="{{ path('integration_imports_submit', {theme: theme == 'dark' ? 'sombre' : null}) }}" enctype="multipart/form-data">
+        <form method="post" action="{{ path('integration_imports_submit') }}" enctype="multipart/form-data">
             <div class="field">
                 <label for="type">Nature du fichier</label>
                 <select id="type" name="type" required {% if violations.type is defined %}aria-invalid="true" aria-describedby="type-aide"{% else %}aria-describedby="type-aide"{% endif %}>
@@ -60,7 +60,7 @@
                     <tbody>
                         {% for row in recent %}
                             <tr>
-                                <th scope="row"><a href="{{ path('integration_import', {reference: row.import.reference, theme: theme == 'dark' ? 'sombre' : null}) }}">{{ row.import.reference }}</a></th>
+                                <th scope="row"><a href="{{ path('integration_import', {reference: row.import.reference}) }}">{{ row.import.reference }}</a></th>
                                 <td>{{ row.import.fileName }}</td>
                                 <td>{{ row.label }}</td>
                                 <td>{{ row.import.authorId }}</td>

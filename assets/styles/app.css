@@ -104,3 +104,6 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 @media (max-width: 720px) { .nav { flex-basis: 100%; padding: 12px 16px; } main { padding: 20px 16px; } .search input { min-width: 0; } }
 .chip-warning { background: var(--color-warning-soft); color: var(--color-warning); border-color: var(--color-warning); }
 .chip-critical { background: var(--color-critical-soft); color: var(--color-critical); border-color: var(--color-critical); }
+.icone { flex: none; }
+.theme button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--color-text-muted); font: 600 13px var(--font-sans); cursor: pointer; }
+.theme button[aria-current='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: 0 0 0 1px var(--color-border); }

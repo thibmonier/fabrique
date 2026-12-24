@@ -2,21 +2,17 @@
 
 {% block nav_entries %}
     <a href="{{ path('app_home') }}"{% if app.current_route == 'app_home' %} aria-current="page"{% endif %}>
-        {% include '_icone.html.twig' with {nom: 'accueil'} only %}Accueil
+        {{ ux_icon('lucide:house', {class: 'icone'}) }}Accueil
     </a>
     {# Entries the profile may not use are absent, not disabled (US-008). #}
     {% if is_granted('cost.daily.view') %}
         <a href="{{ path('app_cost_rates') }}"{% if app.current_route == 'app_cost_rates' %} aria-current="page"{% endif %}>
-            {% include '_icone.html.twig' with {nom: 'couts'} only %}Coût journalier par profil
+            {{ ux_icon('lucide:banknote', {class: 'icone'}) }}Coût journalier par profil
         </a>
     {% endif %}
     <a href="{{ path('integration_imports') }}"{% if app.current_route starts with 'integration_' %} aria-current="page"{% endif %}>
-        {% include '_icone.html.twig' with {nom: 'imports'} only %}Imports
+        {{ ux_icon('lucide:upload', {class: 'icone'}) }}Imports
     </a>
-{% endblock %}
-
-{% block theme_control %}
-    <button type="button" class="btn btn-secondary" data-theme-toggle aria-pressed="false">Thème sombre</button>
 {% endblock %}
 
 {% block identity_actions %}
@@ -26,4 +22,3 @@
     </form>
 {% endblock %}
 
-{% block head_extra %}<script src="/js/theme.js" defer></script>{% endblock %}

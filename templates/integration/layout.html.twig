@@ -3,20 +3,12 @@
 {# The import screens used to carry their own shell and their own inline stylesheet, a copy of the
    other section's. Both now share one frame, so a change to the chrome reaches every screen. #}
 
-{% block theme %}{{ theme }}{% endblock %}
-
 {% block nav_entries %}
     <a href="{{ path('app_home') }}">
-        {% include '_icone.html.twig' with {nom: 'accueil'} only %}Accueil
+        {{ ux_icon('lucide:house', {class: 'icone'}) }}Accueil
     </a>
-    <a href="{{ path('integration_imports', {theme: theme == 'dark' ? 'sombre' : null}) }}" aria-current="page">
-        {% include '_icone.html.twig' with {nom: 'imports'} only %}Imports
+    <a href="{{ path('integration_imports') }}" aria-current="page">
+        {{ ux_icon('lucide:upload', {class: 'icone'}) }}Imports
     </a>
 {% endblock %}
 
-{% block theme_control %}
-    <div class="theme" role="group" aria-label="Thème">
-        <a href="?" {% if theme == 'light' %}aria-current="true"{% endif %}>Clair</a>
-        <a href="?theme=sombre" {% if theme == 'dark' %}aria-current="true"{% endif %}>Sombre</a>
-    </div>
-{% endblock %}

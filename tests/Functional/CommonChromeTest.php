@@ -72,6 +72,21 @@ final class CommonChromeTest extends AccesWebTestCase
         self::assertCount(1, $crawler->filter('main h1'));
     }
 
+    #[DataProvider('connectedScreens')]
+    public function testEveryScreenOffersTheSameTwoChoiceThemeControl(string $path): void
+    {
+        $this->loginAs(self::DIRECTOR);
+
+        $crawler = $this->client->request('GET', $path);
+
+        // The import screens used to carry a different control from the rest: two links driven by
+        // a query string, against a single toggling button elsewhere. One control, one mechanism.
+        $choices = $crawler->filter('header [role="group"][aria-label="Thème"] [data-theme-choice]');
+        self::assertCount(2, $choices);
+        self::assertSame(['light', 'dark'], $choices->extract(['data-theme-choice']));
+        self::assertCount(2, $choices->filter('svg[aria-hidden="true"]'));
+    }
+
     public function testADriftPastTheCriticalThresholdIsShownInItsStatusColour(): void
     {
         $this->loginAs(self::MANAGER_C01);

@@ -51,7 +51,7 @@ final class ImportController extends AbstractController
             return $this->renderForm($request, [$refused->field => $refused->getMessage()], $type);
         }
 
-        return $this->redirectToRoute('integration_import', ['reference' => $import->reference(), 'theme' => $request->query->get('theme')], Response::HTTP_SEE_OTHER);
+        return $this->redirectToRoute('integration_import', ['reference' => $import->reference()], Response::HTTP_SEE_OTHER);
     }
 
     #[Route('/imports/{reference}', name: 'integration_import', requirements: ['reference' => 'IMP-\d+'], methods: ['GET'])]
@@ -63,7 +63,6 @@ final class ImportController extends AbstractController
         }
 
         return $this->render('integration/report.html.twig', [
-            'theme' => $this->theme($request),
             'import' => $import,
             'imported_at' => $this->label($import),
             'type_label' => self::TYPE_LABELS[$import->type] ?? $import->type,
@@ -74,7 +73,6 @@ final class ImportController extends AbstractController
     private function renderForm(Request $request, array $violations, ?string $selectedType): Response
     {
         return $this->render('integration/form.html.twig', [
-            'theme' => $this->theme($request),
             'types' => array_intersect_key(self::TYPE_LABELS, array_flip($this->importers->types())),
             'selected_type' => $selectedType,
             'violations' => $violations,
@@ -82,10 +80,6 @@ final class ImportController extends AbstractController
         ], new Response(status: $violations === [] ? Response::HTTP_OK : Response::HTTP_UNPROCESSABLE_ENTITY));
     }
 
-    private function theme(Request $request): string
-    {
-        return $request->query->get('theme') === 'sombre' ? 'dark' : 'light';
-    }
 
     private function label(Import $import): string
     {

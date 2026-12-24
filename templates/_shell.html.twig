@@ -6,13 +6,15 @@
   redefining the frame.
 #}
 <!DOCTYPE html>
-<html lang="fr" data-theme="{% block theme %}light{% endblock %}">
+<html lang="fr" data-theme="light">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Pilotage de projets{% endblock %}</title>
-    <link rel="stylesheet" href="/theme.css">
-    <link rel="stylesheet" href="/css/app.css">
+    {# design/theme.css is the design source of truth (docs/04); app.css lays out what it colours. #}
+    <link rel="stylesheet" href="{{ asset('theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {{ importmap('app', {nonce: csp_nonce}) }}
     {% block head_extra %}{% endblock %}
 </head>
 <body>
@@ -33,7 +35,17 @@
                        placeholder="Projet ou client" autocomplete="off">
             </form>
             <p class="origin">Données fictives · données au {{ reference_date|date('d/m/Y') }}</p>
-            {% block theme_control %}{% endblock %}
+            {# One control, one mechanism, on every screen: the import pages used to carry their own. #}
+            <div class="theme" role="group" aria-label="Thème" {{ stimulus_controller('theme') }}>
+                <button type="button" data-theme-choice="light" aria-current="false"
+                        {{ stimulus_target('theme', 'choice') }} {{ stimulus_action('theme', 'choose') }}>
+                    {{ ux_icon('lucide:sun', {class: 'icone'}) }}Clair
+                </button>
+                <button type="button" data-theme-choice="dark" aria-current="false"
+                        {{ stimulus_target('theme', 'choice') }} {{ stimulus_action('theme', 'choose') }}>
+                    {{ ux_icon('lucide:moon', {class: 'icone'}) }}Sombre
+                </button>
+            </div>
             {% if app.user %}
                 <div class="identity">
                     <span class="avatar" data-avatar aria-hidden="true">{{ app.user.nom|initials }}</span>

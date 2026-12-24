@@ -121,11 +121,13 @@ final class ImportTest extends AccesWebTestCase
         self::assertResponseStatusCodeSame(404);
     }
 
-    public function testDarkThemeIsAvailable(): void
+    public function testTheThemeControlIsTheOneEveryScreenCarries(): void
     {
-        $this->client->request('GET', '/imports?theme=sombre');
+        $this->client->request('GET', '/imports');
 
-        self::assertSelectorExists('html[data-theme="dark"]');
+        // The theme itself is chosen in the browser and kept in localStorage, so whether a click
+        // applies it is checked where that can be observed: tests/Panther/ThemeChoiceTest.
+        self::assertSelectorExists('[role="group"][aria-label="Thème"] [data-theme-choice="dark"]');
     }
 
     private function submit(string $type, string $path): void

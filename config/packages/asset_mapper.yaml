@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../schema.json
+asset_mapper:
+    # The paths to make available to the asset mapper.
+    paths:
+        - assets/
+        # design/theme.css is the design source of truth (docs/04): it is mapped where it lives
+        # rather than copied, so the stylesheet and the mockups can never drift apart.
+        - design/
+    # The import-map polyfill loads a "data:" script, which the Content Security Policy of rule 11
+    # forbids. Every browser the project targets supports import maps natively, so the polyfill is
+    # dropped rather than the policy loosened.
+    importmap_polyfill: false
+    metadata_dir: '%kernel.project_dir%/var/assets'
+    minimum_release_age: 604800

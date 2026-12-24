@@ -63,10 +63,11 @@ final class LoginTest extends AccesWebTestCase
         self::assertCount(1, $crawler->filter('#motdepasse[autocomplete=current-password]'));
         self::assertCount(0, $crawler->filter('[tabindex]:not([tabindex="-1"])'), 'No positive tabindex');
         $order = $crawler->filter('input:not([type=hidden]), button')->each(static fn($n): string => (string) ($n->attr('id') ?? $n->attr('type')));
-        self::assertSame(['email', 'motdepasse', 'submit', 'button'], $order);
+        // Two more buttons: the theme control now offers both options instead of toggling one.
+        self::assertSame(['email', 'motdepasse', 'submit', 'button', 'button'], $order);
         // Both themes: the page ships the theme switch and the attribute the stylesheet keys on.
         self::assertSelectorExists('html[data-theme]');
-        self::assertSelectorExists('button[data-theme-toggle]');
+        self::assertSelectorExists('[role="group"][aria-label="Thème"] [data-theme-choice]');
     }
 
     public function testOpenApiContractDescribesLoginAndTheRightsGatedOperations(): void
