@@ -1,0 +1,19 @@
+{% extends 'acces/layout.html.twig' %}
+
+{% block title %}Accueil du directeur – Pilotage de projets{% endblock %}
+
+{% block body %}
+<h1>Accueil du directeur</h1>
+<p class="muted">Tous les projets de l'entité.</p>
+
+{{ include('acces/_projets.html.twig') }}
+
+<section class="card" aria-labelledby="analyses">
+    <h2 id="analyses">Analyses</h2>
+    <ul class="plain">
+        {# docs/01: the links stay visible but disabled, labelled "Bientôt disponible". #}
+        <li><span aria-disabled="true" class="disabled">Analyser le staffing</span> <span class="chip">Bientôt disponible</span></li>
+        <li><span aria-disabled="true" class="disabled">Analyser la finance</span> <span class="chip">Bientôt disponible</span></li>
+    </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+<section class="card" aria-labelledby="projets">
+    <h2 id="projets">Projets ({{ projects|length }})</h2>
+    {% if projects is empty %}
+        <p class="muted">Aucun projet ne vous est attribué pour le moment.</p>
+    {% else %}
+        <div class="table-scroll">
+        <table>
+            <caption class="sr-only">Liste des projets visibles</caption>
+            <thead>
+                <tr><th scope="col">Projet</th><th scope="col">Client</th><th scope="col">Type</th><th scope="col" class="num">Jours vendus</th><th scope="col" class="num">Montant du contrat</th><th scope="col">Prochain jalon</th></tr>
+            </thead>
+            <tbody>
+            {% for p in projects %}
+                <tr>
+                    <th scope="row"><a href="{{ path('app_project', {id: p.id}) }}">{{ p.nom }}</a></th>
+                    <td>{{ p.client }}</td>
+                    <td>{{ p.type }}</td>
+                    <td class="num">{{ p.joursVendus|number_format(0, ',', ' ') }}</td>
+                    <td class="num">{{ p.montantContrat|number_format(0, ',', ' ') }} €</td>
+                    <td>{{ p.prochainJalon }} ({{ p.dateJalon }})</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr><th scope="row" colspan="3">Total</th><td class="num">{{ sold_days|number_format(0, ',', ' ') }}</td><td class="num">{{ contract_amount|number_format(0, ',', ' ') }} €</td><td></td></tr>
+            </tfoot>
+        </table>
+        </div>
+    {% endif %}
+</section>

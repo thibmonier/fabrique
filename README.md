@@ -48,6 +48,16 @@ docker compose exec app php bin/console app:dataset:load                        
 
 `app:dataset:load` remplace le contenu des 13 tables par celui des fichiers de `data/` (28 collaborateurs, 12 projets, 526 temps…) et affiche le nombre de lignes par table. Elle est relançable sans doublons. Limite (`shortcut:` dans `DatasetLoader`) : elle écrit directement dans les tables de tous les modules ; les interfaces d'écriture par module arrivent avec les vrais imports (US-003).
 
+### Comptes et droits (US-008)
+
+Deux profils : chef de projet (ses projets) et directeur (tous). Les droits sont décidés à un seul endroit, `App\Acces\Domain\AccessPolicy`, que l'écran, l'API et le futur export appellent par `App\Acces\Http\AccessGate`. Aucun mot de passe n'est versionné : la commande suivante crée les comptes fictifs (chefs de projet C01 à C04 et un directeur) avec des mots de passe générés, affichés une seule fois.
+
+```bash
+docker compose exec app php bin/console app:acces:seed-demo-users
+```
+
+Connexion : <http://localhost:8080/connexion> ou `POST /api/login` (`{"email", "password"}`). Session expirée après 20 minutes d'inactivité ; 5 échecs de connexion en 15 minutes bloquent la connexion (429).
+
 ## Configuration
 
 Variables d'environnement lues par `compose.yaml` (liste et valeurs par défaut dans `.env.example`) :

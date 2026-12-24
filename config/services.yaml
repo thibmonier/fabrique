@@ -7,6 +7,8 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    # Inactivity after which a session expires (rule 11: 15 to 30 minutes).
+    acces.idle_timeout: 1200
     # Reference date of the fictional dataset (ISO). Override with the REFERENCE_DATE env var.
     env(REFERENCE_DATE): '2027-01-18'
 
@@ -31,3 +33,12 @@ services:
     App\Integration\Dataset\DatasetLoader:
         arguments:
             $dataDirectory: '%kernel.project_dir%/data'
+
+    # --- US-008 (module Accès) ---
+    App\Acces\Journal\AccessJournal:
+        arguments:
+            $secret: '%kernel.secret%'
+
+    App\Acces\Security\IdleSessionListener:
+        arguments:
+            $idleSeconds: '%acces.idle_timeout%'

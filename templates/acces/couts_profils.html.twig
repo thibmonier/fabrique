@@ -1,0 +1,23 @@
+{% extends 'acces/layout.html.twig' %}
+
+{% block title %}Coût journalier par profil – Pilotage de projets{% endblock %}
+
+{% block body %}
+<h1>Coût journalier par profil</h1>
+<section class="card" aria-labelledby="couts">
+    <h2 id="couts">Barème en vigueur</h2>
+    {% if rates is empty %}
+        <p class="muted">Aucun coût n'est renseigné.</p>
+    {% else %}
+        <table>
+            <caption class="sr-only">Coût journalier par profil</caption>
+            <thead><tr><th scope="col">Profil</th><th scope="col" class="num">Coût journalier</th><th scope="col">Valable à partir du</th></tr></thead>
+            <tbody>
+            {% for r in rates %}
+                <tr><th scope="row">{{ r.profil }}</th><td class="num">{{ r.cout_journalier|number_format(2, ',', ' ') }} €</td><td>{{ r.valable_a_partir_du }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+</section>
+{% endblock %}
