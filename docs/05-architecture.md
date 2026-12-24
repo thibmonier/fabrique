@@ -53,7 +53,15 @@ Règles :
 | Affichage d'un écran | Moins de 2 secondes pour 95 % des requêtes |
 | Volume de référence | 50 personnes, 100 projets, 5 ans d'historique |
 | Tests | Toutes les règles de calcul et tous les droits |
-| Couverture de tests | 90 % des lignes |
+| Couverture de tests | 90 % des branches sur le code de calcul, 90 % des lignes ailleurs |
+
+La couverture de branches mesure si chaque comparaison a été éprouvée dans les deux
+sens. C'est la seule métrique qui dit quelque chose d'utile sur des règles à seuils :
+une règle à trois paliers peut afficher 100 % des lignes en n'ayant jamais franchi un
+seul seuil. Elle n'est produite que par Xdebug en mode `coverage`, avec
+`pathCoverage="true"` dans `phpunit.xml` ; PCOV ne mesure que les lignes et reste
+bien plus rapide. D'où le partage : branches sur le code de calcul, qui est du PHP
+pur et s'exécute en quelques millisecondes, lignes sur le reste.
 
 ## Sécurité
 

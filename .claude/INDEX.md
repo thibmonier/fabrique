@@ -46,7 +46,9 @@ src/
 
 **Quality gate**: PHPStan at its maximum level, no baseline | module dependency check
 
-**Coverage target**: 90% of lines; every calculation rule and every permission covered
+**Coverage target**: 90% of branches on calculation code (Xdebug, `pathCoverage="true"`),
+90% of lines elsewhere (PCOV). Every calculation rule and every permission is covered,
+whatever the percentage says.
 
 ## Security Essentials
 
