@@ -1,3 +1,18 @@
+/*
+ * Plus Jakarta Sans, the typeface of the validated mockups (docs/04). Served by the project and
+ * not by a third party: one fewer outside request, a demonstration that works offline, and no
+ * visitor's address handed to anyone. Variable weight, so 400 to 700 come from a single file.
+ *
+ * SIL Open Font License 1.1 -- the text is beside the file, as the licence requires.
+ */
+@font-face {
+    font-family: 'Plus Jakarta Sans';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('../fonts/plus-jakarta-sans-latin.woff2') format('woff2');
+}
+
 /* Layout and components of the application. Colours come from design/theme.css only (docs/04). */
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-sans); font-size: 14px; line-height: 1.5; }

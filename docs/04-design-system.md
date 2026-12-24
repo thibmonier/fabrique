@@ -56,6 +56,13 @@ libellé ou une forme.
 
 ## Typographie et espacements
 
+La police est **Plus Jakarta Sans**, celle des maquettes, hébergée par le projet
+dans `assets/fonts/` et jamais chargée depuis un tiers : une requête extérieure de
+moins, une démonstration utilisable hors ligne, et aucune adresse d'utilisateur
+remise à un service tiers. Fichier variable, licence SIL Open Font 1.1, dont le
+texte accompagne le fichier.
+
+
 | Élément | Valeur |
 | --- | --- |
 | Police | Plus Jakarta Sans, graisses 400, 500, 600, 700 (licence OFL, à héberger avec l'application) |
