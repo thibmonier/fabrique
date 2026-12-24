@@ -3,7 +3,7 @@
 project: fabrique
 track: enterprise
 initialized_at: 2026-12-24T08:27:14Z
-current_phase: analysis
+current_phase: planning
 
 # Track imposé par l'option --enterprise, et confirmé par le score de
 # complexité calculé sur docs/ : 16 points (seuil Enterprise : 15).
@@ -18,15 +18,27 @@ complexity_score:
 
 phases:
   analysis:
-    status: pending
+    status: done
+    completed_at: 2026-12-24T08:31:53Z
     artifacts:
-      research: pending
+      research: done
+      constraints: done
+      risks_opportunities: done
+      technical_options: done
+    note: >-
+      Pas d'étude de marché : docs/01 la réserve à la branche Arrêter de la
+      décision de fin de prototype. Voir research-summary.md.
   planning:
-    status: pending
+    status: in_progress
     artifacts:
-      prd: pending
-      personas: pending
+      prd: done
+      personas: done
       backlog: pending
+    prd_gate:
+      run_at: 2026-12-24T08:41:15Z
+      score: "100/100"
+      threshold: "80%"
+      verdict: passed
   design:
     status: pending
     artifacts:
@@ -44,5 +56,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Phase d'analyse : recherche et exploration"
-next_command: "/bear-workflow:plan --research"
+next_action: "Phase de conception : spécification technique et rédaction des ADR"
+next_command: "/bear-workflow:design"

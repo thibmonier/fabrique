@@ -63,6 +63,14 @@ seul seuil. Elle n'est produite que par Xdebug en mode `coverage`, avec
 bien plus rapide. D'où le partage : branches sur le code de calcul, qui est du PHP
 pur et s'exécute en quelques millisecondes, lignes sur le reste.
 
+Dans les deux cas, la couverture se collecte **hors de FrankenPHP**, par le SAPI
+CLI. La documentation officielle de FrankenPHP range pcov parmi les extensions
+non supportées, « non thread-safe, SIGSEGV en mode classique », et renvoie
+explicitement à l'exécution de PHPUnit hors de FrankenPHP. Les tests des règles
+de calcul ne s'en trouvent pas gênés : ils sont du PHP pur, sans serveur. Reste
+à vérifier au démarrage qu'un Xdebug stable existe pour PHP 8.6 : au 8 septembre
+2026, seule une préversion était publiée.
+
 ## Sécurité
 
 - Mots de passe hachés par le composant Security de Symfony, limitation des tentatives de connexion.
