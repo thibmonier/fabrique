@@ -86,6 +86,17 @@ c'est exactement la confusion que cet outil existe pour supprimer. Chaque valeur
 non calculable porte le motif qui l'explique, affiché comme une demande de
 correction.
 
+**Un coût journalier manquant est une alerte, pas une panne.** Si un temps est
+saisi pour un profil dont le coût journalier est absent, le calcul ne lève pas
+d'erreur et ne valorise pas à zéro : il rend « non calculable » et demande la
+correction du référentiel des coûts. L'écran et l'API répondent normalement et
+montrent la demande. Seules les trois marges sont touchées, car elles seules
+valorisent des jours ; l'atterrissage, la dérive, l'avancement et le CA produit
+se calculent en jours et gardent leur valeur.
+
+Un trou dans les données est une information à faire remonter, pas un incident
+technique à infliger à l'utilisateur.
+
 Trois formules ont besoin des jours vendus : la dérive, la marge vendue et la
 marge perdue. La marge vendue divise par le montant du contrat, et la marge
 perdue ne divise pas, mais toutes trois valorisent les jours vendus ; aucune
@@ -98,6 +109,7 @@ n'a de sens quand ce nombre est inconnu, nul ou négatif.
 | Dérive de 10 % exactement | Orange |
 | Jours vendus à zéro, absents ou négatifs | Dérive, marge vendue et marge perdue « non calculables », orange, demande de correction |
 | Aucun temps saisi sur le projet | Marges « non calculables », faute de coût moyen ; le projet ne devient pas orange pour autant |
+| Un temps saisi dont le profil n'a pas de coût journalier | Les trois marges « non calculables », **orange, demande de correction** ; jamais d'erreur technique |
 | Aucun reste à faire saisi | Atterrissage « non calculable », orange, demande de saisie |
 | Consommé nul et reste à faire nul | Avancement de 0 %, sans division par zéro |
 | Consommé supérieur au vendu | Rouge, même si le reste à faire est nul |

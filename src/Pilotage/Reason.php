@@ -11,6 +11,7 @@ enum Reason: string
     case RemainingMissing = 'reste_a_faire_absent';
     case ContractAmountMissing = 'montant_contrat_absent';
     case CostBasisMissing = 'cout_moyen_indeterminable';
+    case DailyRateMissing = 'cout_journalier_absent';
 
     public function message(): string
     {
@@ -19,6 +20,7 @@ enum Reason: string
             self::RemainingMissing => 'Non calculable : aucun reste à faire saisi.',
             self::ContractAmountMissing => 'Non calculable : le montant du contrat est absent ou nul.',
             self::CostBasisMissing => 'Non calculable : aucun temps saisi, le coût journalier moyen est indéterminé.',
+            self::DailyRateMissing => 'Non calculable : un profil ayant du temps saisi n\'a pas de coût journalier.',
         };
     }
 
@@ -30,6 +32,7 @@ enum Reason: string
             self::RemainingMissing => 'Saisir le reste à faire du projet.',
             self::ContractAmountMissing => 'Corriger le montant du contrat du projet.',
             self::CostBasisMissing => null,
+            self::DailyRateMissing => 'Corriger le coût journalier du profil concerné dans le référentiel.',
         };
     }
 
