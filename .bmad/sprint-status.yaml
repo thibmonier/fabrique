@@ -1,0 +1,14 @@
+version: "1.0"
+metadata:
+  sprint_id: "sprint-0"
+  name: "Non démarré"
+  start_date: ""
+  end_date: ""
+  goal: ""
+stories: {}
+routing:
+  auto_transitions:
+    enabled: true
+    run_on_session_start: false
+    run_on_task_complete: true
+    rules: []

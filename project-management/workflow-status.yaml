@@ -1,0 +1,48 @@
+# Suivi du workflow de développement
+# Généré par /bear-workflow:init --enterprise
+project: fabrique
+track: enterprise
+initialized_at: 2026-12-24T08:27:14Z
+current_phase: analysis
+
+# Track imposé par l'option --enterprise, et confirmé par le score de
+# complexité calculé sur docs/ : 16 points (seuil Enterprise : 15).
+complexity_score:
+  files_to_change: 3      # application neuve, 7 modules
+  new_entities: 3         # ~29 objets métier dans docs/03-donnees.md
+  integrations: 3         # imports de fichiers, fournisseur d'IA
+  estimated_stories: 3    # 40 exigences référencées dans docs/
+  teams: 1                # une seule
+  security: 3             # droits vérifiés côté serveur, journal, données nominatives
+  total: 16
+
+phases:
+  analysis:
+    status: pending
+    artifacts:
+      research: pending
+  planning:
+    status: pending
+    artifacts:
+      prd: pending
+      personas: pending
+      backlog: pending
+  design:
+    status: pending
+    artifacts:
+      tech_spec: pending
+      architecture: pending
+  implementation:
+    status: pending
+
+# La spécification de ce projet existe déjà et fait autorité : docs/01 à 06.
+# Les artefacts ci-dessus la reprennent, ils ne la remplacent pas.
+sources_of_truth:
+  - docs/01-specification-prototype.md
+  - docs/02-regles-de-calcul.md
+  - docs/03-donnees.md
+  - docs/04-design-system.md
+  - docs/05-architecture.md
+
+next_action: "Phase d'analyse : recherche et exploration"
+next_command: "/bear-workflow:plan --research"
