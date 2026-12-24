@@ -48,6 +48,10 @@ docker compose exec app php bin/console app:dataset:load                        
 
 `app:dataset:load` remplace le contenu des 13 tables par celui des fichiers de `data/` (28 collaborateurs, 12 projets, 526 temps…) et affiche le nombre de lignes par table. Elle est relançable sans doublons. Limite (`shortcut:` dans `DatasetLoader`) : elle écrit directement dans les tables de tous les modules ; les interfaces d'écriture par module arrivent avec les vrais imports (US-003).
 
+### Import de fichiers CSV (US-003)
+
+Écran : <http://localhost:8080/imports> (dépôt, compte rendu, rejets par numéro de ligne). API : `POST /api/imports` (multipart : `fichier` + `type` parmi `collaborateurs`, `projets`, `temps`) et `GET /api/imports/{id}`, décrites dans le contrat OpenAPI. Un fichier rejoué met à jour sans doublon (clés d'unicité en base) ; une ligne en erreur est rejetée avec son numéro ; rien n'est supprimé. L'import écrit par les interfaces d'écriture des modules (`src/Projet/Write`, `src/Temps/Write`), pas dans leurs tables. Limites (`shortcut:` dans le code) : aucune authentification avant US-008, trois types de fichiers sur treize.
+
 ## Configuration
 
 Variables d'environnement lues par `compose.yaml` (liste et valeurs par défaut dans `.env.example`) :

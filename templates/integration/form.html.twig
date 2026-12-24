@@ -1,0 +1,81 @@
+{% extends 'integration/layout.html.twig' %}
+
+{% block title %}Importer un fichier{% endblock %}
+
+{% block body %}
+    <h1>Importer un fichier CSV</h1>
+
+    {% if violations %}
+        <div class="message error" role="alert">
+            <div>
+                <strong>Le fichier n'a pas été importé.</strong>
+                <ul>
+                    {% for field, message in violations %}
+                        <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    {% endif %}
+
+    <section class="card" aria-labelledby="depot">
+        <h2 id="depot">Déposer un fichier</h2>
+        <form method="post" action="{{ path('integration_imports_submit', {theme: theme == 'dark' ? 'sombre' : null}) }}" enctype="multipart/form-data">
+            <div class="field">
+                <label for="type">Nature du fichier</label>
+                <select id="type" name="type" required {% if violations.type is defined %}aria-invalid="true" aria-describedby="type-aide"{% else %}aria-describedby="type-aide"{% endif %}>
+                    <option value="">Choisir…</option>
+                    {% for value, label in types %}
+                        <option value="{{ value }}" {{ selected_type == value ? 'selected' }}>{{ label }}</option>
+                    {% endfor %}
+                </select>
+                <p id="type-aide" class="hint">Détermine les colonnes attendues et la clé qui reconnaît une ligne déjà importée.</p>
+            </div>
+            <div class="field">
+                <label for="fichier">Fichier CSV</label>
+                <input id="fichier" type="file" name="fichier" accept=".csv,text/csv" required {% if violations.fichier is defined %}aria-invalid="true"{% endif %} aria-describedby="fichier-aide">
+                <p id="fichier-aide" class="hint">UTF-8, séparateur « ; », première ligne d'en-têtes, 5 Mo au plus. Rejouer un fichier met à jour sans créer de doublon ; rien n'est jamais supprimé.</p>
+            </div>
+            <button type="submit">Importer</button>
+        </form>
+    </section>
+
+    <section class="card" aria-labelledby="historique">
+        {% if recent %}
+            <div class="table-scroll">
+                <table>
+                    <caption id="historique">Derniers imports</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Import</th>
+                            <th scope="col">Fichier</th>
+                            <th scope="col">Date</th>
+                            <th scope="col">Auteur</th>
+                            <th scope="col" class="num">Lues</th>
+                            <th scope="col" class="num">Créées</th>
+                            <th scope="col" class="num">Mises à jour</th>
+                            <th scope="col" class="num">Rejetées</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in recent %}
+                            <tr>
+                                <th scope="row"><a href="{{ path('integration_import', {reference: row.import.reference, theme: theme == 'dark' ? 'sombre' : null}) }}">{{ row.import.reference }}</a></th>
+                                <td>{{ row.import.fileName }}</td>
+                                <td>{{ row.label }}</td>
+                                <td>{{ row.import.authorId }}</td>
+                                <td class="num">{{ row.import.linesRead }}</td>
+                                <td class="num">{{ row.import.linesCreated }}</td>
+                                <td class="num">{{ row.import.linesUpdated }}</td>
+                                <td class="num">{{ row.import.linesRejected }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <h2 id="historique">Derniers imports</h2>
+            <p class="empty">Aucun import pour l'instant. Déposez un premier fichier CSV ci-dessus : le compte rendu, ligne par ligne, s'affichera ici.</p>
+        {% endif %}
+    </section>
+{% endblock %}

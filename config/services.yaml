@@ -31,3 +31,10 @@ services:
     App\Integration\Dataset\DatasetLoader:
         arguments:
             $dataDirectory: '%kernel.project_dir%/data'
+
+when@test:
+    services:
+        # Integration tests fetch the import service from the container.
+        App\Integration\Import\ImportService:
+            autowire: true
+            public: true

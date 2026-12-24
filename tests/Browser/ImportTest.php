@@ -1,0 +1,139 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Tests\Browser;
+
+use Doctrine\DBAL\Connection;
+use Symfony\Bundle\FrameworkBundle\KernelBrowser;
+use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
+
+/**
+ * US-003, FR-024 / FR-026: the journey "drop a file, read the report" through the rendered pages.
+ *
+ * shortcut: drives the HTML with Symfony's BrowserKit, not a real browser (no JavaScript is used by
+ * the screen); a Panther/Playwright run is worth adding when the screens gain Stimulus behaviour.
+ */
+final class ImportTest extends WebTestCase
+{
+    private KernelBrowser $client;
+    private string $directory;
+
+    protected function setUp(): void
+    {
+        $this->client = self::createClient();
+        self::getContainer()->get(Connection::class)->executeStatement('TRUNCATE anomalies, import_findings, imports, temps, projets, collaborateurs RESTART IDENTITY CASCADE');
+        $this->directory = sys_get_temp_dir() . '/import-browser-' . bin2hex(random_bytes(4));
+        mkdir($this->directory);
+    }
+
+    protected function tearDown(): void
+    {
+        array_map(unlink(...), glob($this->directory . '/*') ?: []);
+        rmdir($this->directory);
+        parent::tearDown();
+    }
+
+    public function testEmptyStateIsExplicitAndTheFormIsLabelled(): void
+    {
+        $crawler = $this->client->request('GET', '/imports');
+
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('main', 'Aucun import pour l\'instant');
+        self::assertCount(1, $crawler->filter('label[for="type"]'));
+        self::assertCount(1, $crawler->filter('label[for="fichier"]'));
+        self::assertCount(1, $crawler->selectButton('Importer'));
+    }
+
+    public function testConformingFileLeadsToAReportWithoutRejection(): void
+    {
+        $this->submit('collaborateurs', $this->root('data/collaborateurs.csv'));
+        $this->submit('projets', $this->root('data/projets.csv'));
+
+        $this->submit('temps', $this->root('data/temps.csv'));
+        self::assertResponseRedirects('/imports/IMP-0003');
+        $this->client->followRedirect();
+
+        self::assertSelectorTextContains('h1', 'Import IMP-0003 · temps.csv');
+        self::assertSelectorTextContains('main', 'Les 526 lignes du fichier ont été importées.');
+        self::assertSelectorTextContains('main', 'Aucune ligne rejetée.');
+    }
+
+    public function testRejectedLinesAreListedByLineNumberWithTheirReason(): void
+    {
+        $this->submit('collaborateurs', $this->root('data/collaborateurs.csv'));
+        $this->submit('projets', $this->root('data/projets.csv'));
+        $file = $this->directory . '/temps.csv';
+        file_put_contents($file, "id;collaborateur_id;projet_id;semaine_du;jours;valide\nT1;C09;P003;2026-07-20;5;oui\nT2;C10;P003;2026-13-45;5;oui\nT3;C10;P999;2026-07-20;5;oui\n");
+
+        $this->submit('temps', $file);
+        $crawler = $this->client->followRedirect();
+
+        self::assertSelectorTextContains('main', '2 lignes ont été rejetées sur 3');
+        $rows = $crawler->filter('table:contains("Lignes rejetées") tbody tr')->each(static fn($row): string => trim($row->filter('th')->text()) . ' | ' . trim($row->filter('td')->text()));
+        self::assertSame([
+            '3 | Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu).',
+            '4 | Projet inconnu : P999. Anomalie créée, aucun objet créé.',
+        ], $rows);
+    }
+
+    public function testMissingFileShowsAnErrorMessageAndKeepsTheForm(): void
+    {
+        $this->client->request('GET', '/imports');
+        $this->client->submitForm('Importer', ['type' => 'temps']);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('[role="alert"]', 'Le fichier est obligatoire.');
+        self::assertSelectorExists('form select[name="type"]');
+    }
+
+    public function testFileWithMissingColumnsShowsTheRefusal(): void
+    {
+        $file = $this->directory . '/temps.csv';
+        file_put_contents($file, "id;jours\nT1;5\n");
+
+        $this->submit('temps', $file);
+
+        self::assertResponseStatusCodeSame(422);
+        self::assertSelectorTextContains('[role="alert"]', 'Colonnes manquantes');
+    }
+
+    public function testReportListsLinesMissingFromTheNewFile(): void
+    {
+        $this->submit('collaborateurs', $this->root('data/collaborateurs.csv'));
+        $short = $this->directory . '/collaborateurs.csv';
+        $lines = explode("\n", trim((string) file_get_contents($this->root('data/collaborateurs.csv'))));
+        file_put_contents($short, implode("\n", array_slice($lines, 0, 27)) . "\n"); // header + C01..C26
+
+        $this->submit('collaborateurs', $short);
+        $this->client->followRedirect();
+
+        self::assertSelectorTextContains('main', 'Ces lignes restent en base');
+        self::assertSelectorTextContains('main', 'C27');
+    }
+
+    public function testUnknownReportIs404(): void
+    {
+        $this->client->request('GET', '/imports/IMP-4040');
+
+        self::assertResponseStatusCodeSame(404);
+    }
+
+    public function testDarkThemeIsAvailable(): void
+    {
+        $this->client->request('GET', '/imports?theme=sombre');
+
+        self::assertSelectorExists('html[data-theme="dark"]');
+    }
+
+    private function submit(string $type, string $path): void
+    {
+        $this->client->request('GET', '/imports');
+        $this->client->submitForm('Importer', ['type' => $type, 'fichier' => $path]);
+    }
+
+    private function root(string $relative): string
+    {
+        return dirname(__DIR__, 2) . '/' . $relative;
+    }
+}

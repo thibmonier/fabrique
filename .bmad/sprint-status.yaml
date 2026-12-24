@@ -81,12 +81,12 @@ stories:
         note: "Story created"
   US-003:
     title: "Import CSV rejouable, erreurs ligne par ligne"
-    status: in-progress
+    status: review
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list:
         - TASK-009
         - TASK-010
@@ -97,14 +97,14 @@ stories:
         - TASK-015
         - TASK-016
       status:
-        TASK-009: to-do
-        TASK-010: to-do
-        TASK-011: to-do
-        TASK-012: to-do
-        TASK-013: to-do
-        TASK-014: to-do
-        TASK-015: to-do
-        TASK-016: to-do
+        TASK-009: done
+        TASK-010: done
+        TASK-011: done
+        TASK-012: done
+        TASK-013: done
+        TASK-014: done
+        TASK-015: done
+        TASK-016: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -123,6 +123,10 @@ stories:
         to: "in-progress"
         at: "2026-12-24T10:48:26Z"
         note: "wave 2 dispatched to an isolated worker"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-24T11:07:02Z"
+        note: "8/8 tasks done; claims verified by the lead on the up-to-date tree. Import authorization deferred to US-008."
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"

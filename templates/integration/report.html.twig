@@ -1,0 +1,76 @@
+{% extends 'integration/layout.html.twig' %}
+
+{% block title %}Import {{ import.reference }}{% endblock %}
+
+{% block body %}
+    {% set rejections = import.rejections %}
+    {% set absences = import.absences %}
+
+    <h1>Import {{ import.reference }} · {{ import.fileName }}</h1>
+    <p class="muted">{{ type_label }} · importé le {{ imported_at }} par {{ import.authorId }}</p>
+
+    {% if rejections %}
+        <div class="message warning" role="status">
+            <span aria-hidden="true">▲</span>
+            <span>{{ rejections|length }} {{ rejections|length > 1 ? 'lignes ont été rejetées' : 'ligne a été rejetée' }} sur {{ import.linesRead }}. Les autres ont été importées. Corrigez le fichier puis importez-le de nouveau : les lignes déjà importées seront mises à jour, pas dupliquées.</span>
+        </div>
+    {% else %}
+        <div class="message ok" role="status">
+            <span aria-hidden="true">●</span>
+            <span>Les {{ import.linesRead }} lignes du fichier ont été importées.</span>
+        </div>
+    {% endif %}
+
+    <div class="kpis">
+        <div class="card"><div class="muted">Lignes lues</div><div class="kpi-value">{{ import.linesRead }}</div></div>
+        <div class="card"><div class="muted">Créées</div><div class="kpi-value">{{ import.linesCreated }}</div></div>
+        <div class="card"><div class="muted">Mises à jour</div><div class="kpi-value">{{ import.linesUpdated }}</div></div>
+        <div class="card"><div class="muted">Rejetées</div><div class="kpi-value">{{ import.linesRejected }}</div></div>
+    </div>
+
+    <section class="card" aria-labelledby="rejets">
+        {% if rejections %}
+            <div class="table-scroll">
+                <table>
+                    <caption id="rejets">Lignes rejetées, par numéro de ligne</caption>
+                    <thead>
+                        <tr><th scope="col" class="num">Ligne</th><th scope="col">Motif</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for rejection in rejections %}
+                            <tr><th scope="row" class="num">{{ rejection.line }}</th><td>{{ rejection.reason }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">L'en-tête du fichier est la ligne 1.</p>
+        {% else %}
+            <h2 id="rejets">Lignes rejetées</h2>
+            <p class="empty">Aucune ligne rejetée.</p>
+        {% endif %}
+    </section>
+
+    <section class="card" aria-labelledby="absentes">
+        {% if absences %}
+            <div class="table-scroll">
+                <table>
+                    <caption id="absentes">Lignes absentes de ce fichier</caption>
+                    <thead>
+                        <tr><th scope="col">Clé</th><th scope="col">Motif</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for absence in absences %}
+                            <tr><th scope="row">{{ absence.rowKey }}</th><td>{{ absence.reason }}</td></tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            <p class="hint">Ces lignes restent en base : un import ne supprime rien.</p>
+        {% else %}
+            <h2 id="absentes">Lignes absentes de ce fichier</h2>
+            <p class="empty">Aucune ligne du précédent import n'a disparu.</p>
+        {% endif %}
+    </section>
+
+    <p><a href="{{ path('integration_imports', {theme: theme == 'dark' ? 'sombre' : null}) }}">Importer un autre fichier</a></p>
+{% endblock %}
