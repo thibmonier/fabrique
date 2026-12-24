@@ -4,6 +4,39 @@ L'interface est un outil de gestion : navigation latérale sombre, barre supéri
 
 Les couleurs actuelles viennent des maquettes validées. Elles doivent pouvoir changer en modifiant seulement le fichier de thème.
 
+## Cadre commun
+
+Tous les écrans connectés partagent une coquille unique. Un écran qui la redéfinit
+dérive de la maquette au premier changement : le cadre se décrit ici, et les gabarits
+en héritent.
+
+| Zone | Contenu |
+| --- | --- |
+| Navigation latérale | Nom du produit, puis les entrées autorisées, **chacune précédée d'une icône** de 18 px, décorative (`aria-hidden`). Une entrée que le profil ne peut pas utiliser est absente, jamais désactivée. |
+| Barre supérieure, à gauche | Champ de recherche d'un projet ou d'un client, qui filtre le portefeuille déjà restreint aux droits de la personne. |
+| Barre supérieure, au centre | Rappel de l'origine des données : « Données fictives », suivi de la date de référence du jeu, celle que l'application considère comme aujourd'hui. |
+| Barre supérieure, à droite | Bascule clair / sombre, puis la personne connectée : **avatar à initiales, nom, profil**. |
+| Contenu | Un titre de page unique, et un fil d'Ariane dès qu'un écran est atteint depuis un autre. |
+
+## Chiffres et couleur
+
+Un chiffre porte la couleur de ce qu'il signifie, jamais de sa seule apparence.
+
+| Cas | Traitement |
+| --- | --- |
+| Seuil franchi (`docs/02`) | La couleur du statut atteint, avec sa forme et son libellé. |
+| Perte : marge négative, résultat négatif | `--color-critical`, le signe restant écrit. |
+| Écart favorable, même négatif | Aucune couleur d'alerte. |
+| Valeur non calculable | Pas de couleur de statut : un motif et la correction à faire. |
+
+**Un signe ne dit pas si la nouvelle est bonne.** Une dérive de −8 % signifie que le
+projet consomme moins qu'il n'a vendu : la peindre en rouge dirait l'inverse de ce
+qu'elle vaut. C'est le sens du chiffre qui décide de sa couleur, jamais son signe.
+
+Une valeur neutre ne reçoit aucune couleur. Colorer tous les chiffres revient à n'en
+signaler aucun, et la couleur n'est jamais le seul signal : elle accompagne un
+libellé ou une forme.
+
 ## Principes
 
 - Un écran répond à une question principale, visible sans défilement à 1 440 px de large.

@@ -149,7 +149,9 @@ final class ProjectSheetTest extends AccesWebTestCase
         foreach ($crawler->filter('section[aria-labelledby]')->each(static fn(Crawler $n): string => (string) $n->attr('aria-labelledby')) as $headingId) {
             self::assertCount(1, $crawler->filter('#' . $headingId), 'every labelled region points to a heading');
         }
-        self::assertCount(0, $crawler->filter('svg, canvas, img'), 'no chart in this lot');
+        // "No chart" is the point, not "no SVG": the navigation icons docs/04 asks for are SVG too,
+        // and they are decorative, so they carry aria-hidden. A chart would be labelled instead.
+        self::assertCount(0, $crawler->filter('canvas, img, svg:not([aria-hidden="true"])'), 'no chart in this lot');
         self::assertCount(0, $crawler->filter('[style]'), 'colours and sizes come from theme.css and app.css only');
     }
 

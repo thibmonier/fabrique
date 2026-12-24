@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Web\Portfolio;
 
 use App\Pilotage\Computed;
+use App\Pilotage\DriftThreshold;
 use App\Pilotage\ProjectIndicators;
 use App\Pilotage\Ratio;
 use App\Pilotage\Reason;
@@ -72,10 +73,12 @@ final class ProjectSheetBuilder
             return new SheetFigure('atterrissage', 'Atterrissage', null, $landing->reason()?->message() ?? '');
         }
         $drift = $indicators->drift;
-        $badge = $drift instanceof Computed ? NumberFormat::signedPercent($drift->value->percent()) : null;
+        $driftPercent = $drift instanceof Computed ? $drift->value->percent() : null;
+        $badge = null === $driftPercent ? null : NumberFormat::signedPercent($driftPercent);
+        $badgeStatus = null === $driftPercent ? null : DriftThreshold::of($driftPercent);
         $hint = NumberFormat::days($indicators->consumedDays) . ' consommés + ' . NumberFormat::days($remaining) . ' restants';
 
-        return new SheetFigure('atterrissage', 'Atterrissage', NumberFormat::days($landing->value) . ' j', null === $sold ? $hint : $hint . ', pour ' . NumberFormat::days($sold) . ' vendus', $badge);
+        return new SheetFigure('atterrissage', 'Atterrissage', NumberFormat::days($landing->value) . ' j', null === $sold ? $hint : $hint . ', pour ' . NumberFormat::days($sold) . ' vendus', $badge, $badgeStatus);
     }
 
     /**

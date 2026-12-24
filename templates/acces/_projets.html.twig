@@ -1,7 +1,13 @@
 <section class="card" aria-labelledby="projets">
     <h2 id="projets">Projets ({{ projects|length }})</h2>
     {% if projects is empty %}
-        <p class="muted">Aucun projet ne vous est attribué pour le moment.</p>
+        {# An empty search and an empty portfolio are two different situations: saying "none assigned"
+           to someone who just searched would read as if their projects had disappeared. #}
+        {% if search|default('') is not empty %}
+            <p class="muted">Aucun projet ne correspond à « {{ search }} ».</p>
+        {% else %}
+            <p class="muted">Aucun projet ne vous est attribué pour le moment.</p>
+        {% endif %}
     {% else %}
         <div class="table-scroll">
         <table>
