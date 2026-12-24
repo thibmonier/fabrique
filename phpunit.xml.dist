@@ -18,6 +18,10 @@
         <!-- The runtime loads no dotenv file, so the kernel class is declared here. -->
         <server name="KERNEL_CLASS" value="App\Kernel" />
         <server name="SHELL_VERBOSITY" value="-1" />
+        <!-- Panther starts its own web server as a child process. Without this it inherits
+             APP_ENV=dev from the container and the browser then talks to the dev database,
+             where the test's fixtures do not exist. -->
+        <server name="PANTHER_APP_ENV" value="test" force="true" />
         <!-- Deliberately not the 2027-01-18 default: a hard-coded date would fail HealthTest. -->
         <env name="REFERENCE_DATE" value="2031-03-05" force="true" />
     </php>

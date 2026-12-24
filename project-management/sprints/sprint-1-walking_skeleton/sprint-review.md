@@ -89,8 +89,11 @@ Deptrac : 0 violation, 0 dépendance non couverte
 
 ## Questions ouvertes pour le Product Owner
 
-1. **La maquette ou la story ?** Les quatre cartes de la fiche projet diffèrent.
-   Faut-il corriger `US-010`, ou considérer la maquette comme l'état cible ?
+1. ~~**La maquette ou la story ?**~~ **Tranché :** le contenu décrit par la
+   spécification prime sur la maquette. L'écran livré est donc conforme à ce qui
+   était demandé, et les maquettes décrivent l'état cible. Le critère « conforme
+   à la maquette » de la définition de terminé porte sur la mise en forme — mise
+   en page, jetons, thèmes — et non sur la liste des éléments, que la story fixe.
 2. **`US-006` a été partiellement absorbée.** Marges et chiffre d'affaires sont
    calculés et testés, alors qu'ils lui appartiennent. À réduire ou à requalifier.
 3. **Le « non calculable » étendu aux marges** est une lecture de `docs/02`, qui

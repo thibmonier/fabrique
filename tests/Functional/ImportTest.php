@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace App\Tests\Browser;
+namespace App\Tests\Functional;
 
 use Doctrine\DBAL\Connection;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;

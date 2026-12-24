@@ -14,7 +14,7 @@ Une application unique découpée en modules, exposée par une API, déployée d
 | Interface | Twig, Stimulus, Live Components | Voir ADR-02 |
 | Graphiques | Une seule bibliothèque | Voir ADR-06 |
 | Traitements asynchrones | Messenger et Scheduler | Transport en base au départ |
-| Tests | PHPUnit, tests de navigateur sur les parcours principaux | |
+| Tests | PHPUnit ; Panther pilote un vrai navigateur sur les parcours principaux | Chromium dans l'image de développement seulement |
 | Qualité | PHPStan au niveau maximal, style PER-CS 3.0, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf |
 | Démonstration | Railway ou équivalent | Données fictives seulement |
 

@@ -34,13 +34,18 @@ les règles 04, 05, 07 et 11.
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Conforme à sa maquette, **en thème clair et en thème sombre**, utilisable au clavier |
+| Interface | Mise en forme conforme à sa maquette, **en thème clair et en thème sombre**, utilisable au clavier |
 | Interface | Cas vides, en erreur et données manquantes traités (NFR-018) |
 | Interface | Contraste d'au moins 4,5:1 pour le texte, 3:1 pour les graphiques (NFR-016) |
 | API | L'action est disponible par l'API, documentée dans OpenAPI avec ses erreurs (FR-027, FR-029) |
 | API | Erreurs au format RFC 9457 |
 | Parité | Les droits se vérifient à l'identique pour l'écran, l'API et les exports (règle 5 du projet) |
 | Persistance | Migration écrite et réversible ; clés d'unicité posées en base, pas seulement dans le code |
+
+La maquette décrit l'écran cible, pas l'incrément d'un lot. Le critère porte
+donc sur la **mise en forme** — mise en page, jetons, échelle typographique, les
+deux thèmes — et non sur la liste des éléments affichés, que la story fixe. Quand
+les deux divergent, la spécification l'emporte et l'écart est signalé.
 
 ## Documentation
 

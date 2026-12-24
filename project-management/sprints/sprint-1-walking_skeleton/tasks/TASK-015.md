@@ -13,7 +13,7 @@ Parcours principal de l'import, de bout en bout.
 
 ## Fichiers à créer ou modifier
 
-- `tests/Browser/ImportTest.php`
+- `tests/Functional/ImportTest.php`
 
 ## Critères de validation
 

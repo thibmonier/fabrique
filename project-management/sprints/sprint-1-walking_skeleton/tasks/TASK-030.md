@@ -13,7 +13,7 @@ Parcours de connexion pour le chef de projet et pour le directeur.
 
 ## Fichiers à créer ou modifier
 
-- `tests/Browser/LoginTest.php`
+- `tests/Functional/LoginTest.php`
 
 ## Critères de validation
 
