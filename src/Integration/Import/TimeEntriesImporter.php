@@ -5,20 +5,14 @@ declare(strict_types=1);
 namespace App\Integration\Import;
 
 use App\Integration\Csv\RowReader;
-use App\Projet\Write\ProjectWriter;
 use App\Projet\Write\WriteOutcome;
-use App\Temps\Write\CollaboratorWriter;
 use App\Temps\Write\TimeEntryRecord;
 use App\Temps\Write\TimeEntryWriter;
 
 /** temps.csv: the days of one person on one project for one week, key `id`. */
 final readonly class TimeEntriesImporter implements RowImporter
 {
-    public function __construct(
-        private TimeEntryWriter $entries,
-        private CollaboratorWriter $collaborators,
-        private ProjectWriter $projects,
-    ) {}
+    public function __construct(private TimeEntryWriter $entries) {}
 
     public function type(): string
     {
@@ -35,6 +29,11 @@ final readonly class TimeEntriesImporter implements RowImporter
         return ['id'];
     }
 
+    public function references(): array
+    {
+        return ['collaborateur_id' => 'collaborateur', 'projet_id' => 'projet'];
+    }
+
     public function import(array $cells): WriteOutcome
     {
         $row = new RowReader($cells);
@@ -46,18 +45,7 @@ final readonly class TimeEntriesImporter implements RowImporter
             $row->decimal('jours', 4),
             $row->flag('valide'),
         );
-        $this->assertKnown($record);
 
         return $this->entries->upsert($record);
-    }
-
-    private function assertKnown(TimeEntryRecord $record): void
-    {
-        if (!$this->projects->exists($record->projectId)) {
-            throw new UnknownReference('projet', $record->projectId);
-        }
-        if (!$this->collaborators->exists($record->collaboratorId)) {
-            throw new UnknownReference('collaborateur', $record->collaboratorId);
-        }
     }
 }

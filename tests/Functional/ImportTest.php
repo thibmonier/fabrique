@@ -58,7 +58,7 @@ final class ImportTest extends AccesWebTestCase
 
         self::assertSelectorTextContains('h1', 'Import IMP-0003 · temps.csv');
         self::assertSelectorTextContains('main', 'Les 526 lignes du fichier ont été importées.');
-        self::assertSelectorTextContains('main', 'Aucune ligne rejetée.');
+        self::assertSelectorTextContains('main', 'Aucune anomalie.');
     }
 
     public function testRejectedLinesAreListedByLineNumberWithTheirReason(): void
@@ -72,10 +72,11 @@ final class ImportTest extends AccesWebTestCase
         $crawler = $this->client->followRedirect();
 
         self::assertSelectorTextContains('main', '2 lignes ont été rejetées sur 3');
-        $rows = $crawler->filter('table:contains("Lignes rejetées") tbody tr')->each(static fn($row): string => trim($row->filter('th')->text()) . ' | ' . trim($row->filter('td')->text()));
+        // Grouped by type, in the order of docs/03: the unknown identifier comes before the invalid line.
+        $rows = $crawler->filter('[data-anomaly-group] tbody tr')->each(static fn($row): string => trim($row->filter('th')->text()) . ' | ' . trim($row->filter('td')->text()));
         self::assertSame([
-            '3 | Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu).',
             '4 | Projet inconnu : P999. Anomalie créée, aucun objet créé.',
+            '3 | Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu).',
         ], $rows);
     }
 
@@ -110,7 +111,7 @@ final class ImportTest extends AccesWebTestCase
         $this->submit('collaborateurs', $short);
         $this->client->followRedirect();
 
-        self::assertSelectorTextContains('main', 'Ces lignes restent en base');
+        self::assertSelectorTextContains('main', 'Elle reste en base');
         self::assertSelectorTextContains('main', 'C27');
     }
 

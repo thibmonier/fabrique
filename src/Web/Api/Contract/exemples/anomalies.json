@@ -1,0 +1,71 @@
+{
+    "import": "IMP-0001",
+    "fichier": "temps.csv",
+    "type": "temps",
+    "total": 5,
+    "bloquantes": 2,
+    "tolerees": 3,
+    "par_type": [
+        {
+            "type": "identifiant_inconnu",
+            "libelle": "Identifiant inconnu",
+            "niveau": "bloquante",
+            "nombre": 1
+        },
+        {
+            "type": "ligne_invalide",
+            "libelle": "Ligne invalide",
+            "niveau": "bloquante",
+            "nombre": 1
+        },
+        {
+            "type": "doublon_exact",
+            "libelle": "Doublon exact",
+            "niveau": "toleree",
+            "nombre": 1
+        },
+        {
+            "type": "identifiant_rapproche",
+            "libelle": "Identifiant rapproché",
+            "niveau": "toleree",
+            "nombre": 2
+        }
+    ],
+    "membres": [
+        {
+            "type": "identifiant_inconnu",
+            "niveau": "bloquante",
+            "ligne": 3,
+            "cle": null,
+            "message": "Projet inconnu : P099. Anomalie créée, aucun objet créé."
+        },
+        {
+            "type": "doublon_exact",
+            "niveau": "toleree",
+            "ligne": 4,
+            "cle": null,
+            "message": "Doublon exact, ligne ignorée (déjà lue ligne 2)."
+        },
+        {
+            "type": "identifiant_rapproche",
+            "niveau": "toleree",
+            "ligne": 5,
+            "cle": null,
+            "message": "Collaborateur « c11 » rapproché de C11 (espaces et casse ignorés)."
+        },
+        {
+            "type": "identifiant_rapproche",
+            "niveau": "toleree",
+            "ligne": 5,
+            "cle": null,
+            "message": "Projet « p003 » rapproché de P003 (espaces et casse ignorés)."
+        },
+        {
+            "type": "ligne_invalide",
+            "niveau": "bloquante",
+            "ligne": 6,
+            "cle": null,
+            "message": "Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu)."
+        }
+    ]
+}

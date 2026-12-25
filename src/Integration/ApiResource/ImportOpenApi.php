@@ -98,7 +98,7 @@ final readonly class ImportOpenApi implements OpenApiFactoryInterface
                 ['ligne' => 118, 'motif' => 'Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu).'],
                 ['ligne' => 204, 'motif' => 'Projet inconnu : P099. Anomalie créée, aucun objet créé.'],
             ],
-            'lignes_absentes_signalees' => [['cle' => 'T-0311', 'motif' => 'Présente au précédent import, absente de celui-ci.']],
+            'lignes_absentes_signalees' => [['cle' => 'T-0311', 'motif' => 'La ligne « T-0311 » figurait au précédent import et manque à celui-ci. Elle reste en base : un import ne supprime rien.']],
         ];
     }
 }

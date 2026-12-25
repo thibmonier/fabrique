@@ -142,25 +142,26 @@ stories:
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
-    status: in-progress
+    status: review
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
       total: 6
-      completed: 0
+      completed: 6
       list: ["TASK-048", "TASK-049", "TASK-050", "TASK-051", "TASK-052", "TASK-053"]
       status:
-        TASK-048: to-do
-        TASK-049: to-do
-        TASK-050: to-do
-        TASK-051: to-do
-        TASK-052: to-do
-        TASK-053: to-do
+        TASK-048: done
+        TASK-049: done
+        TASK-050: done
+        TASK-051: done
+        TASK-052: done
+        TASK-053: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T23:56:00Z", note: "6 taches livrees ; la table de correspondance des AC n'est couverte par aucune fiche" }
       - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T20:31:00Z", note: "Vague 3 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"

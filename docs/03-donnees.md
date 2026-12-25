@@ -44,6 +44,31 @@ Format commun : CSV, UTF-8, séparateur `;`, décimales avec un point, dates `AA
 - Un import ne supprime rien. Une ligne absente du nouveau fichier est signalée.
 - Chaque import garde sa date, son auteur, son nombre de lignes et ses rejets.
 
+## Rapprochement des identifiants
+
+Un fichier désigne un projet ou un collaborateur par son identifiant (`projet_id`, `collaborateur_id`). Le rapprochement avec le référentiel suit toujours le même ordre, et rien d'autre :
+
+1. L'identifiant tel qu'il est écrit existe : il est retenu.
+2. Sinon, on le retaille et on le met en majuscules — espaces, espaces insécables et tabulations aux deux extrémités retirés, casse ignorée — et le résultat existe : il est retenu, et **le rapprochement est signalé** (anomalie tolérée « identifiant rapproché »).
+3. Sinon, l'identifiant est inconnu : la ligne est rejetée, une anomalie est créée sur l'identifiant normalisé, **aucun objet n'est créé**.
+
+Rien n'est deviné au-delà : `P 003` (espace à l'intérieur) et `P03` (zéro manquant) sont inconnus. Une cellule vide n'est pas un identifiant inconnu : c'est une ligne invalide. Seuls les identifiants de référence sont rapprochés ; la clé de la ligne (`id`) est prise telle qu'elle est écrite.
+
+## Anomalies d'un import
+
+Une anomalie a un type, un niveau, un numéro de ligne (l'en-tête est la ligne 1) ou une clé, et un message en français qui nomme la donnée à corriger. Le niveau dit si la ligne passe.
+
+| Type | Niveau | Quand | Message type |
+| --- | --- | --- | --- |
+| `identifiant_inconnu` | Bloquante | Projet ou collaborateur absent du référentiel | Projet inconnu : P099. Anomalie créée, aucun objet créé. |
+| `ligne_invalide` | Bloquante | Cellule illisible, colonne en trop ou en moins, date hors format | Colonne « semaine_du » : date invalide « 2026-13-45 » |
+| `cle_en_conflit` | Bloquante | Même clé deux fois dans le fichier, contenu différent | Clé « T1 » déjà présente ligne 2 avec un contenu différent. |
+| `doublon_exact` | Tolérée | Même clé et même contenu deux fois dans le fichier | Doublon exact, ligne ignorée (déjà lue ligne 5). |
+| `identifiant_rapproche` | Tolérée | Rapprochement de l'étape 2 | Projet « p003 » rapproché de P003 (espaces et casse ignorés). |
+| `ligne_absente` | Tolérée | Clé du précédent import, absente de celui-ci | La ligne « T2 » figurait au précédent import et manque à celui-ci. |
+
+Une anomalie bloquante empêche la ligne d'entrer dans les totaux ; une anomalie tolérée la laisse passer (ou, pour un doublon, n'en importe qu'un exemplaire) avec une réserve visible. Un fichier dont les colonnes manquent ou qui est vide est refusé en bloc : aucun import n'est enregistré. Rejouer un fichier redonne les mêmes anomalies, et le nombre d'anomalies sur identifiant inconnu ne change pas.
+
 ## Jeu fictif
 
 Les fichiers décrivent 12 projets, 28 personnes et 26 semaines de temps, du 20 juillet 2026 au 17 janvier 2027. Le staffing couvre 8 semaines à partir du 18 janvier 2027.

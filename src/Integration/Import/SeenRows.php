@@ -14,7 +14,7 @@ final class SeenRows
 
     /**
      * @param array<string, string> $cells
-     * @throws InvalidRow when the key was already met
+     * @throws DuplicateRow when the key was already met
      */
     public function register(string $key, int $line, array $cells): void
     {
@@ -25,9 +25,11 @@ final class SeenRows
             return;
         }
 
-        throw new InvalidRow($first['cells'] === $cells
+        $exact = $first['cells'] === $cells;
+
+        throw new DuplicateRow($exact
             ? sprintf('Doublon exact, ligne ignorée (déjà lue ligne %d).', $first['line'])
-            : sprintf('Clé « %s » déjà présente ligne %d avec un contenu différent.', $key, $first['line']));
+            : sprintf('Clé « %s » déjà présente ligne %d avec un contenu différent.', $key, $first['line']), $exact);
     }
 
     /** @return list<string> */

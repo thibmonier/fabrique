@@ -30,6 +30,8 @@ final class ChannelParityTest extends AccesWebTestCase
             ['daily cost by profile', '/couts-profils', '/api/couts-profils', [401, 403, 403, 200]],
             // US-034 / TASK-054: the anomaly report of an import. Reading it is the director's right (ImportData).
             ['report of an import that does not exist', '/imports/IMP-9999', '/api/imports/IMP-9999', [401, 403, 403, 404]],
+            // US-004 / TASK-051, TASK-052: the anomaly report is read from the same import, by the same right.
+            ['anomaly report of an import that does not exist', '/imports/IMP-9999', '/api/anomalies?import=IMP-9999', [401, 403, 403, 404]],
         ];
         $actors = ['anonymous' => self::ANONYMOUS, 'C01' => self::MANAGER_C01, 'C02' => self::MANAGER_C02, 'director' => self::DIRECTOR];
         foreach ($operations as [$name, $screen, $api, $expected]) {

@@ -17,8 +17,7 @@ final readonly class ImportProvider implements ProviderInterface
     {
         $id = $uriVariables['id'] ?? '';
         $reference = is_string($id) ? $id : '';
-        $number = preg_match('/^IMP-(\d+)$/', $reference, $parts) === 1 ? (int) $parts[1] : null;
-        $import = $number === null ? null : $this->history->find($number);
+        $import = $this->history->findByReference($reference);
 
         return $import === null ? throw ProblemException::notFound('Import introuvable : ' . $reference . '.') : ImportResource::fromImport($import);
     }

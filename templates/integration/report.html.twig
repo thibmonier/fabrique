@@ -4,7 +4,6 @@
 
 {% block body %}
     {% set rejections = import.rejections %}
-    {% set absences = import.absences %}
 
     <h1>Import {{ import.reference }} · {{ import.fileName }}</h1>
     <p class="muted">{{ type_label }} · importé le {{ imported_at }} par {{ import.authorId }}</p>
@@ -28,49 +27,41 @@
         <div class="card"><div class="muted">Rejetées</div><div class="kpi-value">{{ import.linesRejected }}</div></div>
     </div>
 
-    <section class="card" aria-labelledby="rejets">
-        {% if rejections %}
-            <div class="table-scroll">
-                <table>
-                    <caption id="rejets">Lignes rejetées, par numéro de ligne</caption>
-                    <thead>
-                        <tr><th scope="col" class="num">Ligne</th><th scope="col">Motif</th></tr>
-                    </thead>
-                    <tbody>
-                        {% for rejection in rejections %}
-                            <tr><th scope="row" class="num">{{ rejection.line }}</th><td>{{ rejection.reason }}</td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <p class="hint">L'en-tête du fichier est la ligne 1.</p>
-        {% else %}
-            <h2 id="rejets">Lignes rejetées</h2>
-            <p class="empty">Aucune ligne rejetée.</p>
-        {% endif %}
-    </section>
+    {% if report.total == 0 %}
+        <section class="card" data-anomaly-empty>
+            <h2>Anomalies</h2>
+            <p class="empty">Aucune anomalie. Les {{ import.linesRead }} lignes du fichier ont été importées sans réserve.</p>
+        </section>
+    {% else %}
+        <nav aria-label="Types d'anomalies">
+            <ul>
+                {% for group in report.groups %}
+                    <li><a href="#anomalie-{{ group.type.value }}">{{ group.type.label }} ({{ group.count }})</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
 
-    <section class="card" aria-labelledby="absentes">
-        {% if absences %}
-            <div class="table-scroll">
-                <table>
-                    <caption id="absentes">Lignes absentes de ce fichier</caption>
-                    <thead>
-                        <tr><th scope="col">Clé</th><th scope="col">Motif</th></tr>
-                    </thead>
-                    <tbody>
-                        {% for absence in absences %}
-                            <tr><th scope="row">{{ absence.rowKey }}</th><td>{{ absence.reason }}</td></tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <p class="hint">Ces lignes restent en base : un import ne supprime rien.</p>
-        {% else %}
-            <h2 id="absentes">Lignes absentes de ce fichier</h2>
-            <p class="empty">Aucune ligne du précédent import n'a disparu.</p>
-        {% endif %}
-    </section>
+        {% for group in report.groups %}
+            {% set level = group.type.level %}
+            <section class="card" id="anomalie-{{ group.type.value }}" data-anomaly-group="{{ group.type.value }}" aria-labelledby="titre-{{ group.type.value }}">
+                <h2 id="titre-{{ group.type.value }}"><span class="label">{{ group.type.label }}</span> <span class="count">{{ group.count }}</span></h2>
+                <p class="level"><span aria-hidden="true">{{ level.value == 'bloquante' ? '▲' : '●' }}</span> {{ level.label }} : {{ level.explanation }}</p>
+                <div class="table-scroll" tabindex="0" role="region" aria-labelledby="titre-{{ group.type.value }}">
+                    <table>
+                        <thead>
+                            <tr><th scope="col">{{ group.findings[0].line is null ? 'Clé' : 'Ligne' }}</th><th scope="col">Message</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for finding in group.findings %}
+                                <tr><th scope="row" class="num">{{ finding.line ?? finding.key }}</th><td>{{ finding.message }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        {% endfor %}
+        <p class="hint">L'en-tête du fichier est la ligne 1. Un import ne supprime rien.</p>
+    {% endif %}
 
     <p><a href="{{ path('integration_imports') }}">Importer un autre fichier</a></p>
 {% endblock %}

@@ -53,6 +53,15 @@ final class OperationCatalog
                 'Somme des jours par le coût du profil sur les projets visibles, restreinte par les filtres. Si le total permettrait de déduire le coût d\'une personne, `montant` vaut null, `masque` vaut true et `motif` dit pourquoi : ce n\'est pas une erreur. Un filtre `projet` sur un projet invisible répond 404.',
                 'couts-total',
             ),
+            new OperationContract(
+                'get',
+                '/api/anomalies',
+                Access::Director,
+                [400 => null, 401 => null, 403 => null, 404 => null],
+                'Anomalies d\'un import.',
+                'Rapport d\'un import, lu par le directeur comme l\'import lui-même : chaque anomalie a un type, un niveau (`bloquante` : la ligne n\'entre dans aucun total ; `toleree` : elle passe avec une réserve), sa ligne ou sa clé, et un message qui nomme la donnée à corriger. `par_type` compte les anomalies par type. Un import sans anomalie répond 200 avec des listes vides ; un import inexistant répond 404, jamais une liste vide ; sans `import`, 400.',
+                'anomalies',
+            ),
             new OperationContract('post', '/api/imports', Access::Director, [400 => null, 401 => null, 403 => null, 422 => null]),
             new OperationContract('get', '/api/imports/{id}', Access::Director, [401 => null, 403 => null, 404 => null], idDescription: 'Référence de l\'import, par exemple `IMP-0042`.'),
         ];

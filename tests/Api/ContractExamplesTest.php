@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Tests\Api;
 
+use App\Integration\Import\ImportService;
+use App\Integration\Import\ImportSubmission;
 use App\Tests\Acces\AccesWebTestCase;
 use PHPUnit\Framework\Attributes\DataProvider;
 
@@ -54,6 +56,18 @@ final class ContractExamplesTest extends AccesWebTestCase
         self::assertSame(self::example($file), $this->json(), "exemples/$file.json differs from the live answer of $url");
     }
 
+    /** US-004 / TASK-051: the report of an import, on a file whose anomalies are known: one of each kind that a director meets first. */
+    public function testTheAnomalyReportExampleIsWhatTheApiAnswers(): void
+    {
+        $this->importOneFileWithAnomalies();
+        $this->loginAs(self::DIRECTOR);
+
+        $this->client->request('GET', '/api/anomalies?import=IMP-0001');
+
+        self::assertSame(self::example('anomalies'), $this->json(), 'exemples/anomalies.json differs from the live answer of /api/anomalies?import=IMP-0001');
+        $this->clearImports();
+    }
+
     public function testTheLoginExampleIsARequestTheApiReadsAndItsAnswerIsTheMeExample(): void
     {
         $request = self::arrayAt($this->operation('/api/login', 'post'), 'requestBody', 'content', 'application/json', 'example');
@@ -76,6 +90,9 @@ final class ContractExamplesTest extends AccesWebTestCase
         yield '403 import' => [self::MANAGER_C01, 'GET', '/api/imports/IMP-0001', '/api/imports/{id}', 'get', 403];
         yield '404 project' => [self::MANAGER_C01, 'GET', '/api/projets/P005', '/api/projets/{id}', 'get', 404];
         yield '404 cost total' => [self::MANAGER_C01, 'GET', '/api/couts/total?projet=P005', '/api/couts/total', 'get', 404];
+        yield '403 anomalies' => [self::MANAGER_C01, 'GET', '/api/anomalies?import=IMP-0001', '/api/anomalies', 'get', 403];
+        yield '404 anomalies' => [self::DIRECTOR, 'GET', '/api/anomalies?import=IMP-9999', '/api/anomalies', 'get', 404];
+        yield '400 anomalies' => [self::DIRECTOR, 'GET', '/api/anomalies', '/api/anomalies', 'get', 400];
         yield '404 import' => [self::DIRECTOR, 'GET', '/api/imports/IMP-9999', '/api/imports/{id}', 'get', 404];
         yield '400 login' => [null, 'POST', '/api/login', '/api/login', 'post', 400];
     }
@@ -86,7 +103,7 @@ final class ContractExamplesTest extends AccesWebTestCase
         if (null !== $email) {
             $this->loginAs($email);
         }
-        $body = 400 === $status ? '{bad' : ('/api/login' === $url ? '{"email":"inconnu@example.invalid","password":"mot-de-passe-fictif-0123"}' : '');
+        $body = 400 === $status && 'post' === $verb ? '{bad' : ('/api/login' === $url ? '{"email":"inconnu@example.invalid","password":"mot-de-passe-fictif-0123"}' : '');
         $this->client->request($method, $url, [], [], ['CONTENT_TYPE' => 'application/json'], $body);
         self::assertResponseStatusCodeSame($status);
         $live = $this->json();
@@ -173,6 +190,21 @@ final class ContractExamplesTest extends AccesWebTestCase
         if (isset($response['content'])) {
             self::assertArrayHasKey('example', self::arrayAt($response, 'content', 'application/json'), "$name: response example");
         }
+    }
+
+    private function importOneFileWithAnomalies(): void
+    {
+        $this->clearImports();
+        $path = tempnam(sys_get_temp_dir(), 'anomalies-') ?: throw new \RuntimeException('no temporary file');
+        file_put_contents($path, "id;collaborateur_id;projet_id;semaine_du;jours;valide\nZA1;C09;P003;2026-07-20;5;oui\nZA2;C10;P099;2026-07-20;5;oui\nZA1;C09;P003;2026-07-20;5;oui\nZA3; c11 ;p003;2026-07-20;5;oui\nZA4;C12;P003;2026-13-45;5;oui\n");
+        self::getContainer()->get(ImportService::class)->import(new ImportSubmission('temps', $path, 'temps.csv', 'U09', new \DateTimeImmutable()));
+        unlink($path);
+    }
+
+    private function clearImports(): void
+    {
+        $this->connection()->executeStatement("DELETE FROM temps WHERE id LIKE 'ZA%'");
+        $this->connection()->executeStatement('TRUNCATE anomalies, import_findings, imports RESTART IDENTITY CASCADE');
     }
 
     /** @return array<mixed> */

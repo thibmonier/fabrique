@@ -14,7 +14,7 @@ use Symfony\Component\HttpKernel\Event\RequestEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
- * Puts the import screen (`/import`) and the import API (`/api/imports…`) behind the access gate,
+ * Puts the import screen (`/import…`) and the import API (`/api/imports…`, `/api/anomalies`) behind the access gate,
  * with the same rule for both: Action::ImportData. It sits here, not in src/Integration, so the
  * rights stay decided in one place (CLAUDE.md rule 5) and the import code carries no check of its own.
  *
@@ -44,7 +44,7 @@ final readonly class ImportAccessListener
 
     public static function isImportPath(string $path): bool
     {
-        return str_starts_with($path, '/import') || str_starts_with($path, '/api/imports');
+        return str_starts_with($path, '/import') || str_starts_with($path, '/api/imports') || str_starts_with($path, '/api/anomalies');
     }
 
     private static function isSameOrigin(Request $request): bool
