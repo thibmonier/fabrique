@@ -16,6 +16,7 @@ use App\Pilotage\CriterionKey;
 use App\Pilotage\Indicator;
 use App\Pilotage\NotComputable;
 use App\Pilotage\ProjectCalculator;
+use App\Pilotage\MarginTerms;
 use App\Pilotage\ProjectIndicators;
 use App\Pilotage\ProjectStatusCalculator;
 use App\Pilotage\Ratio;
@@ -419,6 +420,7 @@ final class StatusCriteriaTest extends TestCase
             $zero,
             0,
             $sold ?? new Computed(Ratio::fromInt(100)),
+            new MarginTerms($zero, Ratio::fromInt(0), $zero, $zero, $zero, $zero),
         );
     }
 }

@@ -24,6 +24,8 @@ final readonly class ProjectIndicators
         public int $invoicedCents,
         /** The sold days as a divisor: not computable when absent, zero or negative (docs/02). */
         public Indicator $sold,
+        /** What the margins are made of, for the calculation shown to the project manager (US-006). */
+        public MarginTerms $marginTerms,
     ) {}
 
     /** @return list<Reason> each reason once, in order of first appearance */

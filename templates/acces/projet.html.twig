@@ -70,18 +70,34 @@
 {% endif %}
 
 <div class="figures">
-    {% for figure in sheet.figures %}
+    {% for figure in sheet.figures|merge(sheet.margins) %}
     <section class="card figure" aria-labelledby="figure-{{ figure.key }}" data-figure="{{ figure.key }}">
         <h2 class="figure-label" id="figure-{{ figure.key }}">{{ figure.label }}</h2>
         {% if figure.value is null %}
             <p class="figure-value figure-value-missing" data-figure-value aria-hidden="true">—</p>
+        {% elseif figure.calculation %}
+            {# The figure itself opens its calculation: the summary is a native control, so Enter and Space work with no script (US-006). #}
+            <details class="calculation" data-calculation>
+                <summary>
+                    <span class="figure-value{{ figure.loss ? ' num-negative' }}" data-figure-value>{{ figure.value }}</span>
+                    <span class="calculation-toggle">Voir le calcul<span class="sr-only"> de la {{ figure.label|lower }}</span></span>
+                </summary>
+                <p class="calculation-note" data-formula>{{ figure.calculation.formula }}</p>
+                <dl class="terms">
+                    {% for term in figure.calculation.terms %}
+                    <div data-term="{{ term.key }}"><dt>{{ term.label }}</dt><dd>{{ term.value }}</dd></div>
+                    {% endfor %}
+                </dl>
+                {% if figure.calculation.maskedReason %}<p class="calculation-note" data-masked>{{ figure.calculation.maskedReason }}</p>{% endif %}
+            </details>
         {% else %}
             <p class="figure-value" data-figure-value>{{ figure.value }}</p>
         {% endif %}
+        {% if figure.loss %}<p><span class="chip chip-critical">Perte</span></p>{% endif %}
         {% if figure.badge %}
             {% set statut = {'rouge': {'classe': 'chip-critical', 'mot': 'Critique'}, 'orange': {'classe': 'chip-warning', 'mot': 'À surveiller'}}[figure.badgeStatus.value|default('vert')]|default(null) %}
             <p><span class="chip{% if statut %} {{ statut.classe }}{% endif %}">
-                <span class="sr-only">Dérive par rapport au vendu : </span>{{ figure.badge }}{% if statut %} · {{ statut.mot }}{% endif %}
+                {% if figure.badgeCaption %}<span class="sr-only">{{ figure.badgeCaption }}</span>{% endif %}{{ figure.badge }}{% if statut %} · {{ statut.mot }}{% endif %}
             </span></p>
         {% endif %}
         <p class="figure-hint">{{ figure.hint }}</p>

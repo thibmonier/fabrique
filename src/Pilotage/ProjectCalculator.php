@@ -22,6 +22,7 @@ final class ProjectCalculator
     {
         $in = Inputs::from($facts);
         $progress = $this->progress($in);
+        $terms = $this->terms($in);
 
         return new ProjectIndicators(
             $facts->projectId,
@@ -31,11 +32,12 @@ final class ProjectCalculator
             $this->drift($in),
             $progress,
             $this->combine(static fn(Ratio $contract, Ratio $progress): Ratio => $contract->mul($progress), $in->contract, $progress),
-            $this->soldMargin($in),
-            $this->completionMargin($in),
+            $this->margin($terms->soldAmount, $in->contract),
+            $this->margin($terms->completionAmount, $in->contract),
             $this->lostMargin($in),
             $facts->invoicedCents,
             $in->sold,
+            $terms,
         );
     }
 
@@ -49,19 +51,25 @@ final class ProjectCalculator
         return $this->combine(static fn(Ratio $landing, Ratio $sold): Ratio => $landing->div($sold)->sub(Ratio::fromInt(1)), $in->landing, $in->sold);
     }
 
-    private function soldMargin(Inputs $in): Indicator
+    private function terms(Inputs $in): MarginTerms
     {
-        return $this->combine(static fn(Ratio $contract, Ratio $sold, Ratio $cost): Ratio => $contract->sub($sold->mul($cost))->div($contract), $in->contract, $in->sold, $in->cost);
+        $remainingCost = $this->combine(static fn(Ratio $remaining, Ratio $cost): Ratio => $remaining->mul($cost), $in->remaining, $in->cost);
+        $soldCost = $this->combine(static fn(Ratio $sold, Ratio $cost): Ratio => $sold->mul($cost), $in->sold, $in->cost);
+
+        return new MarginTerms(
+            $in->contract,
+            $in->consumedCost,
+            $remainingCost,
+            $soldCost,
+            $this->combine(static fn(Ratio $contract, Ratio $cost): Ratio => $contract->sub($cost), $in->contract, $soldCost),
+            $this->combine(static fn(Ratio $contract, Ratio $remaining): Ratio => $contract->sub($in->consumedCost)->sub($remaining), $in->contract, $remainingCost),
+        );
     }
 
-    private function completionMargin(Inputs $in): Indicator
+    /** A margin is the amount left of the contract, as a share of the contract (docs/02). */
+    private function margin(Indicator $amount, Indicator $contract): Indicator
     {
-        return $this->combine(
-            static fn(Ratio $contract, Ratio $remaining, Ratio $cost): Ratio => $contract->sub($in->consumedCost)->sub($remaining->mul($cost))->div($contract),
-            $in->contract,
-            $in->remaining,
-            $in->cost,
-        );
+        return $this->combine(static fn(Ratio $amount, Ratio $contract): Ratio => $amount->div($contract), $amount, $contract);
     }
 
     private function lostMargin(Inputs $in): Indicator

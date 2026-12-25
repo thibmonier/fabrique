@@ -17,5 +17,10 @@ final readonly class SheetFigure
         public ?string $badge = null,
         /** The status the badge signals, so the view picks a colour instead of deciding one. */
         public ?Status $badgeStatus = null,
+        /** Spoken before the badge, for who does not see what it is the badge of. */
+        public ?string $badgeCaption = null,
+        /** A negative result: red, with its sign written and a word beside it (docs/04). */
+        public bool $loss = false,
+        public ?MarginCalculation $calculation = null,
     ) {}
 }

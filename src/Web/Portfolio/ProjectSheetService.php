@@ -18,6 +18,7 @@ final readonly class ProjectSheetService
         private ProjectStatusService $statuses,
         private ImportHistory $imports,
         private ReferenceDate $referenceDate,
+        private ProjectCostVisibility $costs,
         private ProjectSheetBuilder $builder,
     ) {}
 
@@ -26,6 +27,6 @@ final readonly class ProjectSheetService
         $project = $this->portfolio->project($id);
         $lastImport = $this->imports->latest(1)[0] ?? null;
 
-        return $this->builder->build($project, $this->statuses->forProject($id), $lastImport?->importedAt, $this->referenceDate->value);
+        return $this->builder->build($project, $this->statuses->forProject($id), $this->costs->consumedCost($id, $project->chefDeProjetId), $lastImport?->importedAt, $this->referenceDate->value);
     }
 }

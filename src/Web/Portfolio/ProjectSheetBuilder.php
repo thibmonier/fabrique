@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Web\Portfolio;
 
+use App\Acces\Masking\MaskedTotal;
 use App\Pilotage\Computed;
 use App\Pilotage\CriterionKey;
 use App\Pilotage\ProjectIndicators;
@@ -18,9 +19,9 @@ use App\Projet\Repository\ProjectSummary;
  */
 final class ProjectSheetBuilder
 {
-    public function __construct(private StatusPresenter $statuses = new StatusPresenter()) {}
+    public function __construct(private StatusPresenter $statuses = new StatusPresenter(), private MarginFigures $margins = new MarginFigures()) {}
 
-    public function build(ProjectSummary $project, ProjectHealth $health, ?\DateTimeImmutable $lastImportAt, \DateTimeImmutable $referenceDate): ProjectSheet
+    public function build(ProjectSummary $project, ProjectHealth $health, MaskedTotal $consumedCost, ?\DateTimeImmutable $lastImportAt, \DateTimeImmutable $referenceDate): ProjectSheet
     {
         $indicators = $health->indicators;
         $sold = $this->soldDays($project);
@@ -35,6 +36,7 @@ final class ProjectSheetBuilder
                 $this->remaining($indicators),
                 $this->landing($indicators, $sold, $health->status->result(CriterionKey::Drift)->status),
             ],
+            $this->margins->build($health, $consumedCost),
             array_map(static fn(Reason $r): SheetNotice => new SheetNotice($r->request() ?? $r->message(), $r->requestsCorrection()), $reasons),
             $this->statuses->present($health),
             $lastImportAt,
@@ -80,7 +82,7 @@ final class ProjectSheetBuilder
         $badge = null === $driftPercent ? null : NumberFormat::signedPercent($driftPercent);
         $hint = NumberFormat::days($indicators->consumedDays) . ' consommés + ' . NumberFormat::days($remaining) . ' restants';
 
-        return new SheetFigure('atterrissage', 'Atterrissage', NumberFormat::days($landing->value) . ' j', null === $sold ? $hint : $hint . ', pour ' . NumberFormat::days($sold) . ' vendus', $badge, $driftStatus);
+        return new SheetFigure('atterrissage', 'Atterrissage', NumberFormat::days($landing->value) . ' j', null === $sold ? $hint : $hint . ', pour ' . NumberFormat::days($sold) . ' vendus', $badge, $driftStatus, 'Dérive par rapport au vendu : ');
     }
 
     /**

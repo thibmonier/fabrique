@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Web\Portfolio;
 
+use App\Acces\Masking\CostContribution;
 use App\Pilotage\ConsumedLine;
 use App\Pilotage\ProjectFacts;
 use App\Pilotage\Ratio;
@@ -22,7 +23,7 @@ use Doctrine\DBAL\Connection;
 final readonly class ProjectFactsRepository
 {
     private const CONSUMED = <<<'SQL'
-        SELECT t.jours AS days,
+        SELECT t.jours AS days, c.id AS person, c.profil AS profile,
                ROUND((SELECT cp.cout_journalier FROM couts_profils cp
                       WHERE cp.profil = c.profil AND cp.valable_a_partir_du <= t.semaine_du
                       ORDER BY cp.valable_a_partir_du DESC LIMIT 1) * 100) AS cost_cents
@@ -92,15 +93,36 @@ final readonly class ProjectFactsRepository
     /** @return list<ConsumedLine> */
     private function consumed(string $projectId): array
     {
-        $rows = $this->connection->fetchAllAssociative(self::CONSUMED, [$projectId, $this->referenceDate->value->format('Y-m-d')]);
-
         return array_map(fn(array $row): ConsumedLine => new ConsumedLine(
             Ratio::fromDecimal($this->text($row['days'])),
             // A time entry whose profile has no rate yet is a hole in the reference data. It is
             // reported as "not computable" and turns the project orange (docs/02): neither a cost
             // of zero, which would overstate every margin, nor a 500, which would hide the hole.
             null === ($row['cost_cents'] ?? null) ? null : (int) $this->text($row['cost_cents']),
-        ), $rows);
+        ), $this->consumedRows($projectId));
+    }
+
+    /**
+     * Who worked, and on which profile, over the very rows the calculation consumes: the masking of a
+     * cost total (NFR-006) judges the same people and profiles the figures are built from.
+     *
+     * @return list<CostContribution>
+     */
+    public function costContributions(string $projectId): array
+    {
+        // A missing rate counts as zero here: the margins are then not computable and no cost is shown.
+        return array_map(fn(array $row): CostContribution => new CostContribution(
+            $this->text($row['person']),
+            $this->text($row['profile']),
+            (float) $this->text($row['days']),
+            (int) $this->text($row['cost_cents'] ?? '0'),
+        ), $this->consumedRows($projectId));
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function consumedRows(string $projectId): array
+    {
+        return $this->connection->fetchAllAssociative(self::CONSUMED, [$projectId, $this->referenceDate->value->format('Y-m-d')]);
     }
 
     private function remaining(string $projectId): ?Ratio

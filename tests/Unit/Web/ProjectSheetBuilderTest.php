@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Web;
 
+use App\Acces\Masking\MaskedTotal;
 use App\Pilotage\ConsumedLine;
 use App\Pilotage\ProjectCalculator;
 use App\Pilotage\ProjectFacts;
@@ -107,7 +108,7 @@ final class ProjectSheetBuilderTest extends TestCase
         // Thresholds from the reference file, never rewritten here; the dates are those of a project in order.
         $status = (new ProjectStatusCalculator(ReferenceResults::thresholds()))->calculate($indicators, new StatusFacts($today, [], $today, $today, null));
 
-        return (new ProjectSheetBuilder())->build($project, new ProjectHealth($indicators, $status, $today), $import, $today);
+        return (new ProjectSheetBuilder())->build($project, new ProjectHealth($indicators, $status, $today), MaskedTotal::visible(0), $import, $today);
     }
 
     private function facts(?string $sold, ?string $remaining, int $contractCents = 20480000): ProjectFacts

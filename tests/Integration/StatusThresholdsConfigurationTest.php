@@ -6,6 +6,7 @@ namespace App\Tests\Integration;
 
 use App\Kernel;
 use App\Pilotage\Computed;
+use App\Pilotage\MarginTerms;
 use App\Pilotage\ProjectIndicators;
 use App\Pilotage\ProjectStatusCalculator;
 use App\Pilotage\Ratio;
@@ -63,7 +64,7 @@ final class StatusThresholdsConfigurationTest extends TestCase
         $zero = new Computed(Ratio::fromInt(0));
         $margin = new Computed(Ratio::fromDecimal('0.3'));
 
-        return new ProjectIndicators('T001', Ratio::fromInt(10), Ratio::fromInt(10), $zero, new Computed(Ratio::fromDecimal($fraction)), $zero, $zero, $margin, $margin, $zero, 0, new Computed(Ratio::fromInt(100)));
+        return new ProjectIndicators('T001', Ratio::fromInt(10), Ratio::fromInt(10), $zero, new Computed(Ratio::fromDecimal($fraction)), $zero, $zero, $margin, $margin, $zero, 0, new Computed(Ratio::fromInt(100)), new MarginTerms($zero, Ratio::fromInt(0), $zero, $zero, $zero, $zero));
     }
 }
 
