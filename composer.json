@@ -12,6 +12,7 @@
         "doctrine/doctrine-bundle": "^3.4",
         "doctrine/doctrine-migrations-bundle": "^4.0",
         "doctrine/orm": "^3.8",
+        "symfony/asset-mapper": "8.2.*",
         "symfony/console": "8.2.*",
         "symfony/dotenv": "8.2.*",
         "symfony/flex": "^2",
@@ -19,7 +20,9 @@
         "symfony/rate-limiter": "8.2.*",
         "symfony/runtime": "8.2.*",
         "symfony/security-bundle": "8.2.*",
+        "symfony/stimulus-bundle": "^3.9",
         "symfony/twig-bundle": "8.2.*",
+        "symfony/ux-icons": "^3.9",
         "symfony/yaml": "8.2.*"
     },
     "require-dev": {
@@ -70,7 +73,8 @@
     "scripts": {
         "auto-scripts": {
             "cache:clear": "symfony-cmd",
-            "assets:install %PUBLIC_DIR%": "symfony-cmd"
+            "assets:install %PUBLIC_DIR%": "symfony-cmd",
+            "importmap:install": "symfony-cmd"
         },
         "post-install-cmd": [
             "@auto-scripts"

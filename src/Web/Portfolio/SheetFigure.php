@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Web\Portfolio;
 
+use App\Pilotage\Status;
+
 /** One of the four figures of the project sheet, ready to display. A null value is a missing figure, never a zero. */
 final readonly class SheetFigure
 {
@@ -13,5 +15,7 @@ final readonly class SheetFigure
         public ?string $value,
         public string $hint,
         public ?string $badge = null,
+        /** The status the badge signals, so the view picks a colour instead of deciding one. */
+        public ?Status $badgeStatus = null,
     ) {}
 }

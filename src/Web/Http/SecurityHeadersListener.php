@@ -15,7 +15,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 final class SecurityHeadersListener
 {
-    private const STRICT_CSP = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
+    private const STRICT_CSP = "default-src 'none'; script-src 'self'%s; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'";
 
     /**
      * Swagger UI of API Platform needs inline script and style: only the HTML documentation page
@@ -31,7 +31,9 @@ final class SecurityHeadersListener
         $headers = $event->getResponse()->headers;
         $isDocs = str_starts_with($request->getPathInfo(), '/api/docs');
 
-        $headers->set('Content-Security-Policy', $isDocs ? self::DOCS_CSP : self::STRICT_CSP);
+        $nonce = CspNonce::of($request);
+        $strict = sprintf(self::STRICT_CSP, null === $nonce ? '' : sprintf(" 'nonce-%s'", $nonce));
+        $headers->set('Content-Security-Policy', $isDocs ? self::DOCS_CSP : $strict);
         $headers->set('X-Content-Type-Options', 'nosniff');
         $headers->set('X-Frame-Options', 'DENY');
         $headers->set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains');

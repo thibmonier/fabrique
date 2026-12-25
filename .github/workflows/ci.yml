@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Lets anyone re-run the checks on a branch without pushing an empty commit, which
+  # GitHub otherwise makes the only way to ask for a run again.
+  workflow_dispatch:
 
 permissions:
   contents: read

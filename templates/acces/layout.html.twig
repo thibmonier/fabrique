@@ -1,39 +1,24 @@
-<!DOCTYPE html>
-<html lang="fr" data-theme="light">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}Pilotage de projets{% endblock %}</title>
-    <link rel="stylesheet" href="/theme.css">
-    <link rel="stylesheet" href="/css/app.css">
-    <script src="/js/theme.js" defer></script>
-</head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-{% block shell %}
-<div class="shell">
-    <nav class="nav" aria-label="Navigation principale">
-        <p class="brand">Pilotage de projets</p>
-        <a href="{{ path('app_home') }}"{% if app.current_route == 'app_home' %} aria-current="page"{% endif %}>Accueil</a>
-        {# Entries the profile may not use are absent, not disabled (US-008). #}
-        {% if is_granted('cost.daily.view') %}
-            <a href="{{ path('app_cost_rates') }}"{% if app.current_route == 'app_cost_rates' %} aria-current="page"{% endif %}>Coût journalier par profil</a>
-        {% endif %}
-    </nav>
-    <div class="main-col">
-        <header class="topbar">
-            <p class="who">{{ app.user.nom }} · {{ app.user.role.label }}</p>
-            <button type="button" class="btn btn-secondary" data-theme-toggle aria-pressed="false">Thème sombre</button>
-            <form method="post" action="{{ logout_path() }}">
-                <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
-                <button type="submit" class="btn btn-secondary">Se déconnecter</button>
-            </form>
-        </header>
-        <main id="contenu" tabindex="-1">
-            {% block body %}{% endblock %}
-        </main>
-    </div>
-</div>
+{% extends '_shell.html.twig' %}
+
+{% block nav_entries %}
+    <a href="{{ path('app_home') }}"{% if app.current_route == 'app_home' %} aria-current="page"{% endif %}>
+        {{ ux_icon('lucide:house', {class: 'icone'}) }}Accueil
+    </a>
+    {# Entries the profile may not use are absent, not disabled (US-008). #}
+    {% if is_granted('cost.daily.view') %}
+        <a href="{{ path('app_cost_rates') }}"{% if app.current_route == 'app_cost_rates' %} aria-current="page"{% endif %}>
+            {{ ux_icon('lucide:banknote', {class: 'icone'}) }}Coût journalier par profil
+        </a>
+    {% endif %}
+    <a href="{{ path('integration_imports') }}"{% if app.current_route starts with 'integration_' %} aria-current="page"{% endif %}>
+        {{ ux_icon('lucide:upload', {class: 'icone'}) }}Imports
+    </a>
 {% endblock %}
-</body>
-</html>
+
+{% block identity_actions %}
+    <form method="post" action="{{ logout_path() }}">
+        <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+        <button type="submit" class="btn btn-secondary">Se déconnecter</button>
+    </form>
+{% endblock %}
+

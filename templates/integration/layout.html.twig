@@ -1,76 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr" data-theme="{{ theme }}">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{% endblock %} – Pilotage de projets</title>
-    <link rel="stylesheet" href="/theme.css">
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; font: 400 14px/1.5 var(--font-sans); background: var(--color-bg); color: var(--color-text); }
-        a { color: var(--color-accent-text); }
-        :focus-visible { outline: 2px solid var(--color-accent-text); outline-offset: 2px; }
-        .skip { position: absolute; left: -999px; }
-        .skip:focus { left: 8px; top: 8px; z-index: 2; padding: 10px 14px; background: var(--color-surface); border-radius: var(--radius-control); }
-        .shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-        nav.side { background: var(--color-nav); color: var(--color-nav-text); padding: 24px 16px; border-right: 1px solid var(--color-nav-border); }
-        nav.side strong { display: block; color: #fff; font-size: 16px; margin-bottom: 24px; }
-        nav.side a { display: flex; align-items: center; min-height: var(--target-min); padding: 0 12px; border-radius: var(--radius-control); color: var(--color-nav-text); text-decoration: none; font-weight: 600; }
-        nav.side a[aria-current='page'] { background: var(--color-accent-soft); color: var(--color-accent-text); }
-        nav.side a:hover { color: #fff; }
-        header.top { display: flex; flex-wrap: wrap; gap: 10px 18px; justify-content: flex-end; align-items: center; padding: 12px 32px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
-        header.top .muted { margin-right: auto; }
-        .muted { color: var(--color-text-muted); font-size: 12.5px; }
-        .theme { display: inline-flex; gap: 2px; padding: 3px; border-radius: 9px; background: var(--color-bg); border: 1px solid var(--color-border); }
-        .theme a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: var(--radius-chip); font-weight: 600; font-size: 13px; text-decoration: none; color: var(--color-text-muted); }
-        .theme a[aria-current='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: 0 0 0 1px var(--color-border); }
-        main { padding: 28px 32px; max-width: 1100px; }
-        h1 { font-size: 26px; font-weight: 700; margin: 0 0 20px; }
-        h2 { font-size: 16px; font-weight: 700; margin: 0 0 14px; }
-        .card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: var(--padding-card); margin-bottom: var(--gap-cards); }
-        .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--gap-cards); margin-bottom: var(--gap-cards); }
-        .kpis .card { margin: 0; }
-        .kpi-value { font-size: 28px; font-weight: 700; }
-        label { display: block; font-weight: 600; margin-bottom: 6px; }
-        select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--target-min); padding: 8px 12px; border: 1px solid var(--color-border); border-radius: var(--radius-control); background: var(--color-surface-alt); color: var(--color-text); font: inherit; }
-        .field { margin-bottom: 18px; }
-        .hint { color: var(--color-text-muted); font-size: 12.5px; margin: 4px 0 0; }
-        button { min-height: var(--target-min); padding: 0 22px; border: 0; border-radius: var(--radius-control); background: var(--color-accent); color: var(--color-on-accent); font: 700 14px var(--font-sans); cursor: pointer; }
-        table { width: 100%; border-collapse: collapse; }
-        caption { text-align: left; font-size: 16px; font-weight: 700; padding-bottom: 12px; }
-        th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--color-border); vertical-align: top; }
-        th { color: var(--color-text-muted); font-size: 12.5px; font-weight: 600; }
-        td.num, th.num { text-align: right; white-space: nowrap; }
-        .table-scroll { overflow-x: auto; }
-        .message { display: flex; gap: 10px; padding: 12px 16px; border-radius: var(--radius-control); margin-bottom: var(--gap-cards); font-weight: 500; }
-        .message.error { background: var(--color-critical-soft); color: var(--color-critical); border: 1px solid var(--color-critical); }
-        .message.warning { background: var(--color-warning-soft); color: var(--color-warning); border: 1px solid var(--color-warning); }
-        .message.ok { background: var(--color-good-soft); color: var(--color-good); border: 1px solid var(--color-good); }
-        .message ul { margin: 0; padding-left: 18px; }
-        .empty { color: var(--color-text-muted); margin: 0; }
-        @media (max-width: 720px) { .shell { grid-template-columns: 1fr; } nav.side { padding: 12px 16px; } main { padding: 20px 16px; } }
-        @media (prefers-reduced-motion: no-preference) { button { transition: filter .15s; } button:hover { filter: brightness(1.08); } }
-    </style>
-</head>
-<body>
-<a class="skip" href="#contenu">Aller au contenu</a>
-<div class="shell">
-    <nav class="side" aria-label="Navigation principale">
-        <strong>Pilotage de projets</strong>
-        <a href="{{ path('integration_imports', {theme: theme == 'dark' ? 'sombre' : null}) }}" aria-current="page">Imports</a>
-    </nav>
-    <div>
-        <header class="top">
-            <span class="muted">Données fictives</span>
-            <div class="theme" role="group" aria-label="Thème">
-                <a href="?" {% if theme == 'light' %}aria-current="true"{% endif %}>Clair</a>
-                <a href="?theme=sombre" {% if theme == 'dark' %}aria-current="true"{% endif %}>Sombre</a>
-            </div>
-        </header>
-        <main id="contenu">
-            {% block body %}{% endblock %}
-        </main>
-    </div>
-</div>
-</body>
-</html>
+{% extends '_shell.html.twig' %}
+
+{# The import screens used to carry their own shell and their own inline stylesheet, a copy of the
+   other section's. Both now share one frame, so a change to the chrome reaches every screen. #}
+
+{% block nav_entries %}
+    <a href="{{ path('app_home') }}">
+        {{ ux_icon('lucide:house', {class: 'icone'}) }}Accueil
+    </a>
+    <a href="{{ path('integration_imports') }}" aria-current="page">
+        {{ ux_icon('lucide:upload', {class: 'icone'}) }}Imports
+    </a>
+{% endblock %}
+

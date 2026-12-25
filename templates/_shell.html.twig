@@ -1,0 +1,69 @@
+{#
+  The single chrome of every connected screen (docs/04, "Cadre commun").
+
+  Each section used to carry its own shell, so the mockup's icons, search field and avatar were
+  missing and the two had already begun to diverge. A screen now fills blocks instead of
+  redefining the frame.
+#}
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Pilotage de projets{% endblock %}</title>
+    {# design/theme.css is the design source of truth (docs/04); app.css lays out what it colours. #}
+    <link rel="stylesheet" href="{{ asset('theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
+    {{ importmap('app', {nonce: csp_nonce}) }}
+    {% block head_extra %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+{# A screen reached before signing in has no chrome to show: it replaces the whole frame. #}
+{% block shell %}
+<div class="shell">
+    <nav class="nav" aria-label="Navigation principale">
+        <p class="brand">Pilotage de projets</p>
+        <p class="nav-section">Projets et activité</p>
+        {% block nav_entries %}{% endblock %}
+    </nav>
+    <div class="main-col">
+        <header class="topbar">
+            <form class="search" method="get" action="{{ path('app_home') }}" role="search">
+                <label class="sr-only" for="recherche">Rechercher un projet ou un client</label>
+                <input type="search" id="recherche" name="q" value="{{ app.request.query.get('q') }}"
+                       placeholder="Projet ou client" autocomplete="off">
+            </form>
+            <p class="origin">Données fictives · données au {{ reference_date|date('d/m/Y') }}</p>
+            {# One control, one mechanism, on every screen: the import pages used to carry their own. #}
+            <div class="theme" role="group" aria-label="Thème" {{ stimulus_controller('theme') }}>
+                <button type="button" data-theme-choice="light" aria-current="false"
+                        {{ stimulus_target('theme', 'choice') }} {{ stimulus_action('theme', 'choose') }}>
+                    {{ ux_icon('lucide:sun', {class: 'icone'}) }}Clair
+                </button>
+                <button type="button" data-theme-choice="dark" aria-current="false"
+                        {{ stimulus_target('theme', 'choice') }} {{ stimulus_action('theme', 'choose') }}>
+                    {{ ux_icon('lucide:moon', {class: 'icone'}) }}Sombre
+                </button>
+            </div>
+            {% if app.user %}
+                <div class="identity">
+                    <span class="avatar" data-avatar aria-hidden="true">{{ app.user.nom|initials }}</span>
+                    <span class="identity-text">
+                        <span class="identity-name">{{ app.user.nom }}</span>
+                        <span class="identity-role">{{ app.user.role.label }}</span>
+                    </span>
+                </div>
+                {% block identity_actions %}{% endblock %}
+            {% endif %}
+        </header>
+        <main id="contenu" tabindex="-1">
+            {% block breadcrumb %}{% endblock %}
+            {% block body %}{% endblock %}
+        </main>
+    </div>
+</div>
+{% endblock %}
+{% block javascripts %}{% endblock %}
+</body>
+</html>

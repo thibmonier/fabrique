@@ -61,4 +61,26 @@ final class SecurityHeadersTest extends AccesWebTestCase
         }
         self::assertCount(0, $crawler->filter('[style]'), 'Inline styles would be blocked by the CSP');
     }
+
+    public function testScreensCarryANoncePerRequestInsteadOfAllowingInlineScript(): void
+    {
+        $this->client->request('GET', '/connexion');
+        $first = $this->nonceOf((string) $this->client->getResponse()->headers->get('Content-Security-Policy'));
+        $html = (string) $this->client->getResponse()->getContent();
+
+        // AssetMapper writes the importmap as an inline script. A nonce lets that one script run
+        // without opening the door to every inline script, which 'unsafe-inline' would do.
+        self::assertNotNull($first);
+        self::assertStringContainsString('nonce="' . $first . '"', $html);
+
+        $this->client->request('GET', '/connexion');
+        $second = $this->nonceOf((string) $this->client->getResponse()->headers->get('Content-Security-Policy'));
+
+        self::assertNotSame($first, $second, 'A nonce reused across requests protects nothing.');
+    }
+
+    private function nonceOf(string $policy): ?string
+    {
+        return 1 === preg_match("/'nonce-([A-Za-z0-9+\\/=_-]+)'/", $policy, $match) ? $match[1] : null;
+    }
 }

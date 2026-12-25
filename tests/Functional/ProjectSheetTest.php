@@ -48,7 +48,9 @@ final class ProjectSheetTest extends AccesWebTestCase
         $unknown = (string) $this->client->getResponse()->getContent();
 
         self::assertResponseStatusCodeSame(404);
-        self::assertSame($unknown, $hidden, 'a hidden project and an unknown one are indistinguishable');
+        // The CSP nonce is new on every request by design: blanked out, so the comparison stays
+        // about what the page says and not about what makes each response unique.
+        self::assertSame(self::withoutNonces($unknown), self::withoutNonces($hidden), 'a hidden project and an unknown one are indistinguishable');
         self::assertStringNotContainsString('Mutuelle', $hidden);
         self::assertStringNotContainsString('360', $hidden);
     }
@@ -144,12 +146,14 @@ final class ProjectSheetTest extends AccesWebTestCase
         self::assertCount(0, $crawler->filter('[tabindex]:not([tabindex="-1"])'), 'No positive tabindex: the order of the page is the order of the keyboard');
         self::assertCount(1, $crawler->filter('a.skip[href="#contenu"]'));
         self::assertCount(1, $crawler->filter('main#contenu'));
-        self::assertSelectorExists('button[data-theme-toggle]');
+        self::assertSelectorExists('[role="group"][aria-label="Thème"] [data-theme-choice]');
         self::assertSelectorExists('html[data-theme]');
         foreach ($crawler->filter('section[aria-labelledby]')->each(static fn(Crawler $n): string => (string) $n->attr('aria-labelledby')) as $headingId) {
             self::assertCount(1, $crawler->filter('#' . $headingId), 'every labelled region points to a heading');
         }
-        self::assertCount(0, $crawler->filter('svg, canvas, img'), 'no chart in this lot');
+        // "No chart" is the point, not "no SVG": the navigation icons docs/04 asks for are SVG too,
+        // and they are decorative, so they carry aria-hidden. A chart would be labelled instead.
+        self::assertCount(0, $crawler->filter('canvas, img, svg:not([aria-hidden="true"])'), 'no chart in this lot');
         self::assertCount(0, $crawler->filter('[style]'), 'colours and sizes come from theme.css and app.css only');
     }
 
@@ -198,5 +202,10 @@ final class ProjectSheetTest extends AccesWebTestCase
             $db->delete('reste_a_faire', ['projet_id' => $id]);
             $db->delete('projets', ['id' => $id]);
         }
+    }
+
+    private static function withoutNonces(string $html): string
+    {
+        return (string) preg_replace('/ nonce="[^"]*"/', '', $html);
     }
 }

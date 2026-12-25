@@ -12,6 +12,8 @@ Une application unique découpée en modules, exposée par une API, déployée d
 | API | API Platform 5 | Compatibilité avec PHP 8.6 |
 | Base de données | PostgreSQL | Sert aussi aux files et au cache |
 | Interface | Twig, Stimulus, Live Components | Voir ADR-02 |
+| Assets | AssetMapper, sans Node ni étape de construction | Importmap servie avec un nonce ; polyfill désactivé, la CSP l'interdit |
+| Icônes | Symfony UX Icons, jeu Lucide (ISC) importé dans `assets/icons/` | Jamais de tracé écrit à la main |
 | Graphiques | Une seule bibliothèque | Voir ADR-06 |
 | Traitements asynchrones | Messenger et Scheduler | Transport en base au départ |
 | Tests | PHPUnit ; Panther pilote un vrai navigateur sur les parcours principaux | Chromium dans l'image de développement seulement |
@@ -114,6 +116,7 @@ de calcul ne s'en trouvent pas gênés : ils sont du PHP pur, sans serveur. Rest
 | ADR-03 | Calculer à la lecture ou stocker les résultats ? | Calcul à la lecture ; seuls les statuts sont historisés |
 | ADR-04 | Format commun des connecteurs ? | Le format CSV de `docs/03-donnees.md` |
 | ADR-05 | Où déployer la démonstration ? | Railway |
+| ADR-10 | Comment les assets arrivent-ils au navigateur ? | AssetMapper sans Node, Stimulus, UX Icons (Lucide) |
 | ADR-06 | Quelle bibliothèque de graphiques ? | Les composants Symfony en priorité : Symfony UX Chart.js. À éprouver sur : barres empilées, nuage de points, accessibilité, poids |
 | ADR-07 | Quel fournisseur d'IA ? | Un seul au départ, derrière une interface |
 | ADR-09 | Framework CSS ou CSS natif ? | CSS natif et `design/theme.css`, comme les maquettes ; les bibliothèques CSS restent à comparer pour la v0 |

@@ -5,8 +5,17 @@
 {% block title %}{{ project.nom }} – Pilotage de projets{% endblock %}
 
 {# Every figure arrives calculated and formatted by ProjectSheetService: this template only lays it out (US-010). #}
+{# The breadcrumb replaces the lone back link: it says where the screen sits, not just how to leave. #}
+{% block breadcrumb %}
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol>
+        <li><a href="{{ path('app_home') }}">Accueil</a></li>
+        <li aria-current="page">{{ project.nom }}</li>
+    </ol>
+</nav>
+{% endblock %}
+
 {% block body %}
-<p><a href="{{ path('app_home') }}">← Retour à l'accueil</a></p>
 
 <div class="page-head">
     <div>
@@ -38,7 +47,12 @@
         {% else %}
             <p class="figure-value" data-figure-value>{{ figure.value }}</p>
         {% endif %}
-        {% if figure.badge %}<p><span class="chip"><span class="sr-only">Dérive par rapport au vendu : </span>{{ figure.badge }}</span></p>{% endif %}
+        {% if figure.badge %}
+            {% set statut = {'rouge': {'classe': 'chip-critical', 'mot': 'Critique'}, 'orange': {'classe': 'chip-warning', 'mot': 'À surveiller'}}[figure.badgeStatus.value|default('vert')]|default(null) %}
+            <p><span class="chip{% if statut %} {{ statut.classe }}{% endif %}">
+                <span class="sr-only">Dérive par rapport au vendu : </span>{{ figure.badge }}{% if statut %} · {{ statut.mot }}{% endif %}
+            </span></p>
+        {% endif %}
         <p class="figure-hint">{{ figure.hint }}</p>
     </section>
     {% endfor %}

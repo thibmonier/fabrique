@@ -61,8 +61,10 @@ final readonly class ProjectFactsRepository
 
         return array_map(fn(array $row): ConsumedLine => new ConsumedLine(
             Ratio::fromDecimal($this->text($row['days'])),
-            // A time entry whose profile has no rate yet is a hole in the data: refusing is better than a cost of zero.
-            (int) $this->text($row['cost_cents'] ?? throw new \UnexpectedValueException('Un temps saisi n\'a aucun coût journalier pour son profil.')),
+            // A time entry whose profile has no rate yet is a hole in the reference data. It is
+            // reported as "not computable" and turns the project orange (docs/02): neither a cost
+            // of zero, which would overstate every margin, nor a 500, which would hide the hole.
+            null === ($row['cost_cents'] ?? null) ? null : (int) $this->text($row['cost_cents']),
         ), $rows);
     }
 
