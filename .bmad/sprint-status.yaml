@@ -208,24 +208,26 @@ stories:
 
   US-006:
     title: "Marges vendue et à terminaison, avec détail du calcul"
-    status: ready-for-dev
+    status: review
     story_points: 3
     epic_id: "EPIC-001"
     tasks:
       total: 5
-      completed: 0
+      completed: 5
       list: ["TASK-066", "TASK-067", "TASK-068", "TASK-069", "TASK-070"]
       status:
-        TASK-066: to-do
-        TASK-067: to-do
-        TASK-068: to-do
-        TASK-069: to-do
-        TASK-070: to-do
+        TASK-066: done
+        TASK-067: done
+        TASK-068: done
+        TASK-069: done
+        TASK-070: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T20:00:35Z", note: "5 taches livrees ; fuite de cout journalier signalee, non tranchee" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -765,7 +767,7 @@ stories:
         note: "Story created"
   US-034:
     title: "Parité écran / API et contrat OpenAPI à jour"
-    status: ready-for-dev
+    status: in-progress
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
@@ -785,6 +787,7 @@ stories:
       validated: 0
     blocked_reason: null
     history:
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"

@@ -9,6 +9,7 @@ use ApiPlatform\State\ProviderInterface;
 use App\Acces\Domain\AccessPolicy;
 use App\Acces\Http\AccessGate;
 use App\Finance\Cost\CostFilter;
+use App\Projet\Repository\ProjectSummary;
 use App\Web\Portfolio\PortfolioService;
 use App\Web\Portfolio\ProjectStatusService;
 use Symfony\Component\HttpFoundation\Request;
@@ -39,7 +40,7 @@ final readonly class PortfolioProvider implements ProviderInterface
 
         return match ($operation->getClass()) {
             Me::class => Me::fromActor($this->gate->authorizeAuthenticated(), $this->policy),
-            ProjectList::class => $this->projectList((int) ($request?->query->get('page') ?? 1), (int) ($request?->query->get('par_page') ?? self::DEFAULT_PAGE_SIZE)),
+            ProjectList::class => $this->projectList((int) ($request?->query->get('page') ?? 1), (int) ($request?->query->get('par_page') ?? self::DEFAULT_PAGE_SIZE), $this->param($request?->query->get('q')) ?? ''),
             ProjectView::class => $this->projectView($this->identifier($uriVariables)),
             ProfileCostRates::class => new ProfileCostRates($this->portfolio->dailyCostRates()),
             CostTotal::class => $this->costTotal($request),
@@ -56,15 +57,15 @@ final readonly class PortfolioProvider implements ProviderInterface
         return ProjectView::fromSummary($project, IndicatorsPayload::from($health->indicators) + ['statut_calcule' => $this->statusPayload->from($health)]);
     }
 
-    private function projectList(int $page, int $perPage): ProjectList
+    private function projectList(int $page, int $perPage, string $search): ProjectList
     {
         $page = max(1, $page);
         $perPage = min(self::MAX_PAGE_SIZE, max(1, $perPage));
-        $visible = $this->portfolio->visibleProjects();
+        $visible = $this->portfolio->visibleProjects()->matching($search);
         $slice = array_slice($visible->projects, ($page - 1) * $perPage, $perPage);
 
         return new ProjectList(
-            array_map(ProjectView::fromSummary(...), $slice),
+            array_map(fn(ProjectSummary $p): ProjectView => ProjectView::fromSummary($p, ['statut_calcule' => $this->statusPayload->from($this->statuses->forProject($p->id))]), $slice),
             count($visible->projects),
             $page,
             $perPage,

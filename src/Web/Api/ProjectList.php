@@ -20,6 +20,7 @@ use ApiPlatform\Metadata\QueryParameter;
             description: 'Les projets visibles : les siens pour un chef de projet, tous pour le directeur.',
             parameters: [
                 'page' => new QueryParameter(description: 'Numéro de page, à partir de 1.', schema: ['type' => 'integer', 'minimum' => 1, 'default' => 1]),
+                'q' => new QueryParameter(description: 'Recherche par nom de projet ou client, comme le champ de la barre du haut. Elle restreint la liste visible, jamais ne l\'élargit ; `total` et `totaux` suivent les lignes retournées.', schema: ['type' => 'string']),
                 'par_page' => new QueryParameter(description: 'Taille de page (25 par défaut, 100 au plus).', schema: ['type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 25]),
             ],
         ),

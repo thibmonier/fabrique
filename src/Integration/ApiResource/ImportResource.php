@@ -45,6 +45,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
                                     'type' => ['type' => 'string', 'enum' => ['collaborateurs', 'projets', 'temps'], 'description' => 'Nature du fichier, qui détermine ses colonnes et sa clé d\'unicité (docs/03).'],
                                 ],
                             ],
+                            'example' => ['fichier' => '(contenu de temps.csv)', 'type' => 'temps'],
                         ],
                     ]),
                 ),

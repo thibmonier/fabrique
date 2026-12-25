@@ -1,0 +1,55 @@
+{
+    "membres": [
+        {
+            "id": "P002",
+            "nom": "Refonte intranet",
+            "client": "Groupe Valmer",
+            "type": "Forfait",
+            "chef_de_projet_id": "C01",
+            "jours_vendus": 180.0,
+            "montant_contrat": 113400.0,
+            "statut": "actif",
+            "prochain_jalon": {
+                "libelle": "Version bêta",
+                "date": "2027-01-29"
+            },
+            "indicateurs": {
+                "statut_calcule": {
+                    "statut": "orange",
+                    "libelle": "À surveiller",
+                    "depuis": "2027-01-18",
+                    "critere_declencheur": "derive",
+                    "motifs": [
+                        {
+                            "critere": "derive",
+                            "libelle": "Dérive",
+                            "statut": "orange",
+                            "valeur": 5.56,
+                            "seuil": 5.0,
+                            "unite": "%",
+                            "texte": "Dérive : +5,6 % pour un seuil à surveiller de 5 %."
+                        },
+                        {
+                            "critere": "ecart_marge",
+                            "libelle": "Écart entre marge vendue et marge à terminaison",
+                            "statut": "orange",
+                            "valeur": 3.62,
+                            "seuil": 3.0,
+                            "unite": "points",
+                            "texte": "Écart entre marge vendue et marge à terminaison : 3,62 points pour un seuil à surveiller de 3 points."
+                        }
+                    ],
+                    "relances": [],
+                    "non_evaluables": []
+                }
+            }
+        }
+    ],
+    "total": 1,
+    "page": 1,
+    "par_page": 25,
+    "totaux": {
+        "jours_vendus": 180.0,
+        "montant_contrat": 113400.0
+    }
+}

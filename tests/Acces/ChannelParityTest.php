@@ -28,6 +28,8 @@ final class ChannelParityTest extends AccesWebTestCase
             ['project P005 of another manager', '/projets/P005', '/api/projets/P005', [401, 404, 200, 200]],
             ['project that does not exist', '/projets/P999', '/api/projets/P999', [401, 404, 404, 404]],
             ['daily cost by profile', '/couts-profils', '/api/couts-profils', [401, 403, 403, 200]],
+            // US-034 / TASK-054: the anomaly report of an import. Reading it is the director's right (ImportData).
+            ['report of an import that does not exist', '/imports/IMP-9999', '/api/imports/IMP-9999', [401, 403, 403, 404]],
         ];
         $actors = ['anonymous' => self::ANONYMOUS, 'C01' => self::MANAGER_C01, 'C02' => self::MANAGER_C02, 'director' => self::DIRECTOR];
         foreach ($operations as [$name, $screen, $api, $expected]) {
@@ -52,6 +54,117 @@ final class ChannelParityTest extends AccesWebTestCase
 
         self::assertSame($expected, $apiStatus, "API, $name");
         self::assertSame($expected, $screenStatus, "Screen, $name");
+    }
+
+    /** @return iterable<string, array{?string, string}> */
+    public static function statusReaders(): iterable
+    {
+        $actors = ['anonymous' => self::ANONYMOUS, 'C01' => self::MANAGER_C01, 'C02' => self::MANAGER_C02, 'director' => self::DIRECTOR];
+        foreach ($actors as $label => $email) {
+            foreach (['P001', 'P004', 'P005', 'P006', 'P009', 'P999'] as $id) {
+                yield sprintf('%s / %s', $label, $id) => [$email, $id];
+            }
+        }
+    }
+
+    /**
+     * US-034 / TASK-054, FR-027: the status of a project, for every actor and not only the director.
+     * Where an actor may read it, both channels say the same thing; where they may not, both refuse alike.
+     */
+    #[DataProvider('statusReaders')]
+    public function testStatusIsTheSameOnBothChannelsForEveryActor(?string $email, string $id): void
+    {
+        if (null !== $email) {
+            $this->loginAs($email);
+        }
+        $this->client->request('GET', '/api/projets/' . $id);
+        $apiStatus = $this->client->getResponse()->getStatusCode();
+        $status = 200 === $apiStatus ? $this->statusPayload() : [];
+        $crawler = $this->client->request('GET', '/projets/' . $id);
+        $screenStatus = $this->screenStatus();
+
+        self::assertSame($apiStatus, $screenStatus, "Status of $id: both channels answer alike");
+        if (200 === $apiStatus) {
+            self::assertSame($crawler->filter('h1 [data-status]')->attr('data-status'), $status['statut']);
+            self::assertSame(
+                $crawler->filter('[data-reasons] [data-criterion]')->each(static fn($n): string => (string) $n->attr('data-criterion')),
+                self::reasonField($status, 'motifs', 'critere'),
+            );
+        }
+    }
+
+    /**
+     * The operations the sprint adds, as the API names them in docs (api.md). One that has no route
+     * yet is a gap and is reported as skipped, naming the task that closes it, so that it neither
+     * hides nor blocks the stories delivered in parallel; the day the route exists the test runs.
+     *
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function sprintTwoOperations(): iterable
+    {
+        yield 'project and its calculated status' => ['/api/projets/{id}', 'US-007', ''];
+        yield 'report of an import' => ['/api/imports/{id}', 'US-004', ''];
+        yield 'list of anomalies' => ['/api/anomalies', 'US-004', 'TASK-051'];
+        yield 'detail of a calculation' => ['/api/projets/{id}/calculs/{indicateur}', 'US-006', 'TASK-068'];
+    }
+
+    #[DataProvider('sprintTwoOperations')]
+    public function testEverySprintTwoOperationHasItsApiRoute(string $path, string $story, string $closingTask): void
+    {
+        $paths = array_map(static fn($route): string => $route->getPath(), self::getContainer()->get('router')->getRouteCollection()->all());
+
+        if ('' !== $closingTask && !in_array($path, $paths, true)) {
+            self::markTestSkipped(sprintf('Gap: %s is not exposed yet (%s, closed by %s).', $path, $story, $closingTask));
+        }
+        self::assertContains($path, $paths, sprintf('%s has no API operation (%s).', $path, $story));
+    }
+
+    /** @return iterable<string, array{string, string, list<string>}> */
+    public static function searches(): iterable
+    {
+        yield 'C01 by name' => [self::MANAGER_C01, 'intranet', ['P002']];
+        yield 'C01 by client' => [self::MANAGER_C01, 'armor', ['P001']];
+        yield 'C01 cannot reach a project of C02' => [self::MANAGER_C01, 'logistique', []];
+        yield 'director reaches it' => [self::DIRECTOR, 'logistique', ['P005']];
+    }
+
+    /**
+     * US-034 / TASK-058: the only filter a screen offers is the search `q` of the top bar. The API
+     * offers it too, with the same rights and the same totals: it narrows the visible list, never widens it.
+     *
+     * @param list<string> $expectedIds
+     */
+    #[DataProvider('searches')]
+    public function testTheSearchOfTheScreenNarrowsTheApiListTheSameWay(string $email, string $query, array $expectedIds): void
+    {
+        $this->loginAs($email);
+        $this->client->request('GET', '/api/projets?q=' . $query);
+        $body = $this->json();
+        $members = $body['membres'];
+        self::assertIsArray($members);
+        $apiIds = array_map(static fn(mixed $p): mixed => is_array($p) ? $p['id'] : null, $members);
+        $crawler = $this->client->request('GET', '/accueil?q=' . $query);
+        $screenIds = $crawler->filter('tbody a[href^="/projets/"]')->each(static fn($a): string => substr((string) $a->attr('href'), strlen('/projets/')));
+
+        self::assertSame($screenIds, $apiIds);
+        self::assertSame($expectedIds, $apiIds);
+        self::assertSame(count($expectedIds), $body['total']);
+    }
+
+    /** US-007 criterion: the status and its criterion figure in GET /api/projets, and are the ones of the sheet. */
+    public function testEveryProjectOfTheApiListCarriesItsCalculatedStatus(): void
+    {
+        $this->loginAs(self::DIRECTOR);
+        $this->client->request('GET', '/api/projets');
+        $members = $this->json()['membres'];
+        self::assertIsArray($members);
+
+        foreach ($members as $member) {
+            self::assertIsArray($member);
+            $fromList = $this->statusOf($member);
+            $this->client->request('GET', '/api/projets/' . self::text($member['id']));
+            self::assertSame($this->statusPayload()['statut'], $fromList['statut'], self::text($member['id']));
+        }
     }
 
     public function testApiRefusalOfAnotherManagersProjectIs404AndNotForbidden(): void
@@ -187,6 +300,20 @@ final class ChannelParityTest extends AccesWebTestCase
 
         $details = $this->connection()->fetchFirstColumn("SELECT detail FROM journal_acces WHERE evenement = 'acces_refuse' ORDER BY id");
         self::assertSame(['cost.daily.view: 403', 'project.view: 404'], $details);
+    }
+
+    /**
+     * @param array<mixed> $member
+     *
+     * @return array<string, mixed>
+     */
+    private function statusOf(array $member): array
+    {
+        $indicators = $member['indicateurs'] ?? null;
+        $status = \is_array($indicators) ? ($indicators['statut_calcule'] ?? null) : null;
+        self::assertIsArray($status, 'a project of the list carries no calculated status');
+
+        return array_filter($status, \is_string(...), ARRAY_FILTER_USE_KEY);
     }
 
     private function screenStatus(): int

@@ -1,0 +1,60 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Web\Api\Contract;
+
+/** Every operation of the API, in one list: a new operation without an entry here fails ContractTest. */
+final class OperationCatalog
+{
+    /** @return list<OperationContract> */
+    public static function all(): array
+    {
+        return [
+            new OperationContract(
+                'post',
+                '/api/login',
+                Access::Public,
+                [400 => null, 401 => 'Identifiants invalides', 429 => null],
+                'Ouvre une session.',
+                'Vérifie l\'adresse et le mot de passe d\'un compte local et ouvre une session, portée par un cookie HttpOnly que les autres opérations réutilisent. Au-delà de cinq échecs, la connexion est refusée pendant un temps (NFR-008). Répond le profil et les droits effectifs.',
+                'me',
+                ['email' => 'camille.roux@example.invalid', 'password' => 'mot-de-passe-fictif'],
+            ),
+            new OperationContract('post', '/api/logout', Access::Session, [401 => null], 'Ferme la session.', 'Invalide la session côté serveur. Répond 204, sans corps.'),
+            new OperationContract('get', '/api/me', Access::Session, [401 => null], 'Profil courant et droits effectifs.', 'Les droits viennent de la table de droits (docs/01), jamais d\'une copie : ils disent ce que les autres opérations accepteront.', 'me'),
+            new OperationContract(
+                'get',
+                '/api/projets',
+                Access::Session,
+                [401 => null],
+                'Liste les projets visibles.',
+                'Un chef de projet reçoit les siens, le directeur tous les projets. Chaque projet porte son statut calculé et ses motifs (`indicateurs.statut_calcule`), les mêmes que sur sa fiche. `q` restreint la liste par nom ou client, comme la recherche de l\'écran : il ne peut jamais élargir la liste visible, et `total` et `totaux` portent sur les lignes retournées.',
+                'projets',
+            ),
+            new OperationContract(
+                'get',
+                '/api/projets/{id}',
+                Access::Session,
+                [401 => null, 404 => null],
+                'Détail d\'un projet et de ses indicateurs.',
+                'Vendu, consommé, reste à faire, atterrissage, marges, et statut calculé avec ses motifs. Un chiffre qui ne peut pas être calculé vaut `calculable: false` avec son motif, jamais zéro. Un projet inexistant et un projet d\'un autre chef de projet répondent le même 404.',
+                'projet',
+                null,
+                'Identifiant du projet, par exemple `P001`.',
+            ),
+            new OperationContract('get', '/api/couts-profils', Access::Director, [401 => null, 403 => null], 'Coût journalier par profil.', 'La donnée la plus sensible du prototype : réservée au directeur.', 'couts-profils'),
+            new OperationContract(
+                'get',
+                '/api/couts/total',
+                Access::Session,
+                [401 => null, 404 => null],
+                'Total du coût des jours passés.',
+                'Somme des jours par le coût du profil sur les projets visibles, restreinte par les filtres. Si le total permettrait de déduire le coût d\'une personne, `montant` vaut null, `masque` vaut true et `motif` dit pourquoi : ce n\'est pas une erreur. Un filtre `projet` sur un projet invisible répond 404.',
+                'couts-total',
+            ),
+            new OperationContract('post', '/api/imports', Access::Director, [400 => null, 401 => null, 403 => null, 422 => null]),
+            new OperationContract('get', '/api/imports/{id}', Access::Director, [401 => null, 403 => null, 404 => null], idDescription: 'Référence de l\'import, par exemple `IMP-0042`.'),
+        ];
+    }
+}

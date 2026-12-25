@@ -1,0 +1,10 @@
+{
+    "id": "U01",
+    "role": "chef_de_projet",
+    "collaborateur_id": "C01",
+    "droits": {
+        "projets_visibles": "les_siens",
+        "cout_journalier": false,
+        "finances_entite": false
+    }
+}

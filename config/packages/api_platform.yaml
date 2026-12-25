@@ -1,5 +1,5 @@
 api_platform:
-    # JSON in, JSON out; errors as RFC 7807 problem documents (docs/05, api.md).
+    # JSON in, JSON out; errors as RFC 9457 problem documents (docs/05, api.md).
     formats:
         # json first: it is the default; jsonld only serves the API entry point.
         json: ['application/json']

@@ -40,7 +40,7 @@ final readonly class ImportOpenApi implements OpenApiFactoryInterface
             $paths->addPath('/api/imports/{id}', $import->withGet($import->getGet()->withResponses([
                 '200' => $this->ok('Compte rendu d\'un import déjà effectué (date, auteur, lignes, rejets).', $this->example()),
                 '404' => $this->problem('Aucun import ne porte cet identifiant.', 404, '/erreurs/introuvable', 'Introuvable'),
-            ])->withDescription('Relit le compte rendu d\'un import. L\'identifiant est celui renvoyé par `POST /api/imports`, par exemple `IMP-0042`. ' . $this->authentication())));
+            ])->withDescription('Relit le compte rendu d\'un import. L\'identifiant est celui renvoyé par `POST /api/imports`, par exemple `IMP-0042`.')));
         }
 
         return $openApi->withPaths($paths);
@@ -49,14 +49,7 @@ final readonly class ImportOpenApi implements OpenApiFactoryInterface
     private function description(): string
     {
         return 'Dépose un CSV au format de docs/03-donnees.md (UTF-8, séparateur « ; », décimales avec un point, dates AAAA-MM-JJ, semaine désignée par son lundi). '
-            . 'Une ligne déjà connue est mise à jour, jamais dupliquée ; une ligne en erreur est rejetée et listée, les autres sont importées ; un identifiant inconnu crée une anomalie, pas un objet ; rien n\'est supprimé. '
-            . $this->authentication();
-    }
-
-    private function authentication(): string
-    {
-        // shortcut: the connection arrives with US-008; until then the operations are open and the author is a placeholder.
-        return 'Authentification : aucune pour l\'instant (connexion prévue par US-008) ; l\'auteur enregistré est « U00 ».';
+            . 'Une ligne déjà connue est mise à jour, jamais dupliquée ; une ligne en erreur est rejetée et listée, les autres sont importées ; un identifiant inconnu crée une anomalie, pas un objet ; rien n\'est supprimé.';
     }
 
     /** @param array<string, mixed> $example */
