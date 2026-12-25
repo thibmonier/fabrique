@@ -72,6 +72,23 @@ réétablir de zéro.
 
 ## Commencer
 
+> **Suivi au 25/12/2026.** Les quatre actions sont traitées. Panther est installé et
+> trois tests pilotent un vrai navigateur (`2ce88cc`). Les PR #2 et #3 ont été relues
+> par une personne avant leur fusion. Le trou de données ne répond plus 500 : un coût
+> journalier manquant est une alerte (`a6fb1ce`, `docs/02`). L'index de lecture sur
+> `temps` existe, et sa mesure au volume de référence est ci-dessous.
+>
+> | Mesure ADR-03 | Sans index | Avec index |
+> | --- | --- | --- |
+> | `GET /api/projets/{id}` p50 | 7,4 ms | 5,5 ms |
+> | p95 | 12,0 ms | 9,1 ms |
+> | Faits + calcul, p50 | 2,8 ms | 1,7 ms |
+> | 100 projets à la suite | 277,3 ms | 184,0 ms |
+>
+> Mesures uniques, sur une seule machine : à lire comme un ordre de grandeur, pas
+> comme une métrologie. Sur le jeu fictif, PostgreSQL balaie la table et n'utilise
+> aucun index : c'est son choix correct au vu du volume.
+
 - **Installer Panther**, ou renoncer à écrire « tests de navigateur ». Aujourd'hui
   ces tests utilisent BrowserKit : ils ne rendent pas le CSS, n'exécutent aucun
   JavaScript et ne pressent aucune touche. L'accessibilité au clavier, exigée par

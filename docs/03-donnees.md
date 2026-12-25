@@ -64,6 +64,24 @@ Limites du jeu :
 - Le nombre de notes sans réponse et la liste des actions échues sont aussi illustratifs.
 - Les 9 points hebdomadaires de la semaine 2 laissent 3 projets sans point : P006, P007 et P011.
 
+## Index
+
+Les index suivent les lectures réelles, pas les clés étrangères par principe.
+
+| Table | Index | Lecture servie |
+| --- | --- | --- |
+| `temps` | `(projet_id, semaine_du)` | Le temps consommé d'un projet jusqu'à une date, lu par le calcul comme par le coût |
+
+Chaque lecture de `temps` filtre sur `projet_id` : la fiche projet, le portefeuille et
+le coût par profil. C'est le premier point de rupture connu de l'architecture de
+lecture d'ADR-03, qui calcule à chaque affichage au lieu de stocker des agrégats.
+
+Un index ne se pose pas sans mesure. Au volume de référence d'ADR-03 — 50 personnes,
+100 projets, 5 ans, soit 26 000 lignes — son effet se lit dans
+`tests/Performance/ReadTimeMeasurementTest.php`. Sur le jeu fictif, qui tient en
+quelques centaines de lignes, PostgreSQL balaie la table et n'utilise aucun index :
+c'est son choix correct, pas un défaut.
+
 ## Cas limites
 
 | Fichier | Contenu | Résultat attendu |
