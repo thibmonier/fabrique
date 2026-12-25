@@ -142,7 +142,7 @@ stories:
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
-    status: ready-for-dev
+    status: in-progress
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
@@ -161,6 +161,7 @@ stories:
       validated: 0
     blocked_reason: null
     history:
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T20:31:00Z", note: "Vague 3 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -767,26 +768,27 @@ stories:
         note: "Story created"
   US-034:
     title: "Parité écran / API et contrat OpenAPI à jour"
-    status: in-progress
+    status: review
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
       total: 7
-      completed: 0
+      completed: 7
       list: ["TASK-054", "TASK-055", "TASK-056", "TASK-057", "TASK-058", "TASK-059", "TASK-060"]
       status:
-        TASK-054: to-do
-        TASK-055: to-do
-        TASK-056: to-do
-        TASK-057: to-do
-        TASK-058: to-do
-        TASK-059: to-do
-        TASK-060: to-do
+        TASK-054: done
+        TASK-055: done
+        TASK-056: done
+        TASK-057: done
+        TASK-058: done
+        TASK-059: done
+        TASK-060: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T20:29:57Z", note: "7 taches ; TASK-059 sans objet (aucun export) ; une mutation survit" }
       - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
