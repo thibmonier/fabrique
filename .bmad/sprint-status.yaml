@@ -1,17 +1,12 @@
 # .bmad/sprint-status.yaml
 version: "1.0"
 metadata:
-  sprint_id: "sprint-1-walking_skeleton"
-  name: "Walking Skeleton"
-  start_date: "2026-12-24"
-  end_date: "2027-01-07"
-  working_days: 9
-  goal: >-
-    Importer un fichier de temps, calculer l'atterrissage d'un projet et
-    l'afficher sur sa fiche, par l'écran et par l'API, avec les droits des deux
-    profils.
-  capacity_points: 31
-  estimated_hours: 125
+  sprint_id: "sprint-2-statuts_et_explication"
+  name: "Les chiffres s'expliquent"
+  start_date: "2026-12-25"
+  end_date: "2027-01-08"
+  goal: "Un chef de projet voit le statut de chacun de ses projets, comprend d'ou vient chaque chiffre, et obtient la meme reponse a l'ecran et par l'API"
+  capacity_points: 24
 stories:
   US-001:
     title: "Socle technique et intégration continue"
@@ -68,12 +63,19 @@ stories:
 
   US-002:
     title: "Veille des versions et des avis de sécurité"
-    status: backlog
+    status: ready-for-dev
     story_points: 3
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 5
       completed: 0
+      list: ["TASK-061", "TASK-062", "TASK-063", "TASK-064", "TASK-065"]
+      status:
+        TASK-061: to-do
+        TASK-062: to-do
+        TASK-063: to-do
+        TASK-064: to-do
+        TASK-065: to-do
     acceptance_criteria:
       total: 5
       validated: 0
@@ -138,12 +140,20 @@ stories:
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 6
       completed: 0
+      list: ["TASK-048", "TASK-049", "TASK-050", "TASK-051", "TASK-052", "TASK-053"]
+      status:
+        TASK-048: to-do
+        TASK-049: to-do
+        TASK-050: to-do
+        TASK-051: to-do
+        TASK-052: to-do
+        TASK-053: to-do
     acceptance_criteria:
       total: 5
       validated: 0
@@ -155,7 +165,7 @@ stories:
         note: "Story created"
   US-005:
     title: "Calculs d'un projet : atterrissage, dérive, avancement"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
@@ -196,12 +206,19 @@ stories:
 
   US-006:
     title: "Marges vendue et à terminaison, avec détail du calcul"
-    status: backlog
-    story_points: 5
+    status: ready-for-dev
+    story_points: 3
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 5
       completed: 0
+      list: ["TASK-066", "TASK-067", "TASK-068", "TASK-069", "TASK-070"]
+      status:
+        TASK-066: to-do
+        TASK-067: to-do
+        TASK-068: to-do
+        TASK-069: to-do
+        TASK-070: to-do
     acceptance_criteria:
       total: 5
       validated: 0
@@ -213,12 +230,24 @@ stories:
         note: "Story created"
   US-007:
     title: "Statut d'un projet : seuils paramétrables et historisation"
-    status: backlog
+    status: ready-for-dev
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 10
       completed: 0
+      list: ["TASK-038", "TASK-039", "TASK-040", "TASK-041", "TASK-042", "TASK-043", "TASK-044", "TASK-045", "TASK-046", "TASK-047"]
+      status:
+        TASK-038: to-do
+        TASK-039: to-do
+        TASK-040: to-do
+        TASK-041: to-do
+        TASK-042: to-do
+        TASK-043: to-do
+        TASK-044: to-do
+        TASK-045: to-do
+        TASK-046: to-do
+        TASK-047: to-do
     acceptance_criteria:
       total: 5
       validated: 0
@@ -300,7 +329,7 @@ stories:
         note: "Story created"
   US-010:
     title: "Fiche projet : vendu, consommé, reste à faire, atterrissage"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
@@ -732,12 +761,21 @@ stories:
         note: "Story created"
   US-034:
     title: "Parité écran / API et contrat OpenAPI à jour"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
-      total: 0
+      total: 7
       completed: 0
+      list: ["TASK-054", "TASK-055", "TASK-056", "TASK-057", "TASK-058", "TASK-059", "TASK-060"]
+      status:
+        TASK-054: to-do
+        TASK-055: to-do
+        TASK-056: to-do
+        TASK-057: to-do
+        TASK-058: to-do
+        TASK-059: to-do
+        TASK-060: to-do
     acceptance_criteria:
       total: 5
       validated: 0
@@ -748,11 +786,24 @@ stories:
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
 cross_cutting_tasks:
+  TASK-071:
+    title: "La CI echoue si le contrat OpenAPI diverge du code"
+    status: to-do
+    sprint_id: "sprint-2-statuts_et_explication"
+    estimated_hours: 3
   TASK-037:
     title: "Vérifier les versions de la pile avant de figer composer.json"
     status: to-do
     sprint_id: "sprint-1-walking_skeleton"
     estimated_hours: 3
+archived_sprints:
+  sprint-1-walking_skeleton:
+    stories:
+      US-001: { status: "done", points: 5 }
+      US-003: { status: "done", points: 8 }
+      US-005: { status: "done", points: 5 }
+      US-008: { status: "done", points: 8 }
+      US-010: { status: "done", points: 5 }
 routing:
   auto_transitions:
     enabled: true

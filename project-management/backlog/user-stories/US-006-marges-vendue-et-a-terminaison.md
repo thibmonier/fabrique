@@ -4,7 +4,7 @@
 | --- | --- |
 | Epic | EPIC-001 |
 | Persona | P-001 Chef de projet |
-| Points | 5 |
+| Points | 3 |
 | MoSCoW | Must |
 | Sprint | sprint-2 |
 
@@ -13,6 +13,23 @@
 > En tant que **chef de projet**,
 > je veux **comparer la marge vendue et la marge à terminaison, et ouvrir le détail du calcul depuis le chiffre**,
 > afin de **comprendre ce que ma dérive coûte, et pouvoir l'expliquer**.
+
+## Requalifiée après le sprint 1
+
+`US-005` a livré **le calcul des deux marges et leur exposition par l'API**
+(`marge_vendue` et `marge_terminaison` dans `IndicatorsPayload`, couverts par
+`CalculationTest` et `ProjectIndicatorsApiTest`). Le masquage du coût journalier
+existe aussi, dans `src/Acces/Masking/CostTotalMasker.php`, livré par `US-008`.
+
+Il reste donc :
+
+- **afficher les deux marges sur la fiche projet**, qui n'en montre aucune
+  aujourd'hui ;
+- **ouvrir le détail du calcul depuis le chiffre** ;
+- **masquer le coût journalier dans ce détail** pour un chef de projet, en appelant
+  le masqueur existant et sans en écrire un second.
+
+Les points passent de 5 à 3 : le calcul, qui en portait l'essentiel, est fait.
 
 ## Conversation
 
