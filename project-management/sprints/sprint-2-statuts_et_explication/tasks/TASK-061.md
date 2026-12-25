@@ -20,7 +20,7 @@ l'issue n'aient pas à réinterpréter du texte.
 ## Fichiers à créer ou modifier
 
 - `Tools/veille/releve.sh`
-- `docs/adr/ADR-08-veille-des-versions.md`
+- `docs/adr/ADR-08-suivi-des-versions.md`
 
 ## Critères de validation
 

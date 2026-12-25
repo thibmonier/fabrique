@@ -16,7 +16,7 @@ l'issue, dans quel ordre traiter, et comment vérifier après coup.
 ## Fichiers à créer ou modifier
 
 - `README.md`
-- `docs/adr/ADR-08-veille-des-versions.md`
+- `docs/adr/ADR-08-suivi-des-versions.md`
 
 ## Critères de validation
 

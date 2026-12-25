@@ -1,0 +1,14 @@
+{
+    "genere_le": "2027-01-04T06:00:00Z",
+    "php_cible": "8.6",
+    "composer": {
+        "outdated": {"locked": []},
+        "audit": {"advisories": [], "abandoned": []},
+        "declare": {},
+        "exigences_php": {}
+    },
+    "importmap": {"outdated": [], "audit": {"packages": [], "summary": {"critical": 0, "high": 0, "medium": 0, "low": 0, "unknown": 0}}},
+    "npm": null,
+    "image": {"nom": "exemple/image", "actuelle": "1.14.3-php8.6.1-trixie", "publiees": ["1.14.3-php8.6.1-trixie", "1.14.2-php8.6.1-trixie"]},
+    "erreurs": []
+}
