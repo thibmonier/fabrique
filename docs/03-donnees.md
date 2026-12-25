@@ -12,7 +12,9 @@
 | Pilotage | Seuil, statut calculé, alerte |
 | Accès | Utilisateur, rôle, journal |
 
-Le statut calculé est historisé à chaque changement, avec le critère qui l'a déclenché. Sans cet historique, la question « depuis quand ce projet est-il rouge ? » n'a pas de réponse.
+Le statut calculé est historisé à chaque changement, avec le critère qui l'a déclenché. Sans cet historique, la question « depuis quand ce projet est-il rouge ? » n'a pas de réponse. La table est décrite dans « Historique des statuts » ci-dessous.
+
+Les seuils de statut sont des paramètres de configuration (`config/packages/pilotage.yaml`), pas une table : ils changent au déploiement, pas à la saisie. Qui peut les modifier, et s'il faut en tracer l'historique, reste une question ouverte de US-007.
 
 ## Fichiers d'import
 
@@ -64,6 +66,30 @@ Limites du jeu :
 - Le nombre de notes sans réponse et la liste des actions échues sont aussi illustratifs.
 - Les 9 points hebdomadaires de la semaine 2 laissent 3 projets sans point : P006, P007 et P011.
 
+## Historique des statuts
+
+Table `historique_statuts`, propriété du module Suivi : seul Suivi y écrit, par son interface d'écriture ; Pilotage, qui reste du PHP pur, n'y touche pas.
+
+Une ligne est ajoutée **quand le statut calculé d'un projet change**, jamais à chaque lecture : une fiche consultée vingt fois ne produit qu'une ligne. La première ligne d'un projet n'a pas d'ancien statut.
+
+| Colonne | Type | Contenu |
+| --- | --- | --- |
+| `id` | `BIGINT`, identité | Ordre d'insertion, qui départage deux changements d'un même jour |
+| `projet_id` | `VARCHAR(8)`, non nul | Le projet |
+| `calcule_le` | `DATE`, non nul | Jour du calcul, au sens de la date de référence de l'application |
+| `ancien_statut` | `VARCHAR(10)`, nul à la première ligne | `vert`, `orange` ou `rouge` |
+| `nouveau_statut` | `VARCHAR(10)`, non nul | `vert`, `orange` ou `rouge` |
+| `critere_declencheur` | `VARCHAR(40)`, nul | Clé du critère qui fixe le statut (`derive`, `ecart_marge`, `echeance_non_facturee`, `reste_a_faire_non_actualise`, `consomme_superieur_vendu`) ; nul au vert, ou quand seule une donnée manquante rend le projet orange |
+| `motifs` | `JSONB`, non nul | Tous les critères franchis, du plus grave au moins grave : critère, statut, valeur mesurée, seuil franchi, unité. Les critères non évaluables y figurent avec leur motif |
+
+Aucune clé étrangère vers `projets` : l'historique d'un projet supprimé est conservé, et l'import réécrit `projets` par mise à jour.
+
+L'historique est en ajout seul : une ligne n'est jamais modifiée ni supprimée, et un retour sous le seuil ajoute une ligne sans toucher aux précédentes.
+
+Mesure sur 20 000 lignes (100 projets, 200 changements chacun, transaction annulée) : la lecture du dernier statut d'un projet touche 3 pages avec l'index et 167 sans, la lecture de l'historique d'un projet passe par le même index. Sur le jeu fictif, PostgreSQL balaie la table, comme pour `temps`.
+
+Le droit de lire l'historique est celui de lire le statut courant du projet : un chef de projet ne voit que ses projets, le directeur les voit tous, et un projet non possédé répond 404.
+
 ## Index
 
 Les index suivent les lectures réelles, pas les clés étrangères par principe.
@@ -71,6 +97,7 @@ Les index suivent les lectures réelles, pas les clés étrangères par principe
 | Table | Index | Lecture servie |
 | --- | --- | --- |
 | `temps` | `(projet_id, semaine_du)` | Le temps consommé d'un projet jusqu'à une date, lu par le calcul comme par le coût |
+| `historique_statuts` | `(projet_id, calcule_le, id)` | Le dernier statut d'un projet, lu à chaque calcul pour décider d'écrire ou non, et son historique dans l'ordre des dates |
 
 Chaque lecture de `temps` filtre sur `projet_id` : la fiche projet, le portefeuille et
 le coût par profil. C'est le premier point de rupture connu de l'architecture de

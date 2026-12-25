@@ -7,6 +7,7 @@ namespace App\Web\Portfolio;
 use App\Pilotage\ConsumedLine;
 use App\Pilotage\ProjectFacts;
 use App\Pilotage\Ratio;
+use App\Pilotage\StatusFacts;
 use App\Shared\ReferenceDate;
 use Doctrine\DBAL\Connection;
 
@@ -52,6 +53,40 @@ final readonly class ProjectFactsRepository
             $this->remaining($projectId),
             $this->invoicedCents($projectId),
         );
+    }
+
+    /** The dates the status criteria read, selected with the same "dated before the reference date" convention as the figures. */
+    public function statusFacts(string $projectId, \DateTimeImmutable $today): StatusFacts
+    {
+        $on = $today->format('Y-m-d');
+        $overdue = $this->connection->fetchFirstColumn('SELECT date_prevue FROM echeances WHERE projet_id = ? AND etat = ? AND date_prevue < ?', [$projectId, 'à facturer', $on]);
+
+        return new StatusFacts(
+            $today,
+            array_map(fn(mixed $date): \DateTimeImmutable => new \DateTimeImmutable($this->text($date)), $overdue),
+            $this->date('SELECT MAX(date_saisie) FROM reste_a_faire WHERE projet_id = ? AND date_saisie <= ?', [$projectId, $on]),
+            $this->lastReportWeek($projectId, $on),
+            $this->date('SELECT MIN(semaine_du) FROM temps WHERE projet_id = ? AND semaine_du < ?', [$projectId, $on]),
+        );
+    }
+
+    /** The weeks of the reports are written "2027-S02" (docs/03): the Monday of that ISO week. */
+    private function lastReportWeek(string $projectId, string $on): ?\DateTimeImmutable
+    {
+        $week = $this->connection->fetchOne('SELECT MAX(semaine) FROM points_hebdomadaires WHERE projet_id = ? AND etat = ?', [$projectId, 'publié']);
+        if (null === $week || false === $week || 1 !== preg_match('/^(\d{4})-S(\d{2})$/', $this->text($week), $m)) {
+            return null;
+        }
+
+        return (new \DateTimeImmutable($on))->setISODate((int) $m[1], (int) $m[2]);
+    }
+
+    /** @param list<string> $parameters */
+    private function date(string $sql, array $parameters): ?\DateTimeImmutable
+    {
+        $date = $this->connection->fetchOne($sql, $parameters);
+
+        return null === $date || false === $date ? null : new \DateTimeImmutable($this->text($date));
     }
 
     /** @return list<ConsumedLine> */

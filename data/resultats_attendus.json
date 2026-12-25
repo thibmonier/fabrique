@@ -263,5 +263,65 @@
       "facture": 0.0,
       "a_facturer": 58000.0
     }
+  },
+  "statut": {
+    "source": "docs/02, section Statut d'un projet : seuils et bornes. Valeurs écrites à la main depuis le tableau, jamais produites par l'application.",
+    "seuils": {
+      "derive": {"orange": 5, "rouge": 10, "unite": "pourcent"},
+      "ecart_marge": {"orange": 3, "rouge": 8, "unite": "points"},
+      "echeance_non_facturee": {"orange": 5, "rouge": 15, "unite": "jours"},
+      "reste_a_faire_non_actualise": {"orange": 2, "rouge": 4, "unite": "semaines"},
+      "point_hebdomadaire_manquant": {"orange": 1, "rouge": 2, "unite": "semaines"}
+    },
+    "criteres": {
+      "derive": {"unite": "pourcent", "cas": [
+        {"valeur": "-8", "attendu": "vert"},
+        {"valeur": "5", "attendu": "vert"},
+        {"valeur": "5.01", "attendu": "orange"},
+        {"valeur": "10", "attendu": "orange"},
+        {"valeur": "10.01", "attendu": "rouge"}
+      ]},
+      "ecart_marge": {"unite": "points", "cas": [
+        {"valeur": "-2", "attendu": "vert"},
+        {"valeur": "3", "attendu": "vert"},
+        {"valeur": "3.01", "attendu": "orange"},
+        {"valeur": "8", "attendu": "orange"},
+        {"valeur": "8.01", "attendu": "rouge"}
+      ]},
+      "echeance_non_facturee": {"unite": "jours", "cas": [
+        {"valeur": "0", "attendu": "vert"},
+        {"valeur": "5", "attendu": "vert"},
+        {"valeur": "6", "attendu": "orange"},
+        {"valeur": "15", "attendu": "orange"},
+        {"valeur": "16", "attendu": "rouge"}
+      ]},
+      "reste_a_faire_non_actualise": {"unite": "jours", "cas": [
+        {"valeur": "0", "attendu": "vert"},
+        {"valeur": "14", "attendu": "vert"},
+        {"valeur": "15", "attendu": "orange"},
+        {"valeur": "28", "attendu": "orange"},
+        {"valeur": "29", "attendu": "rouge"}
+      ]},
+      "consomme_superieur_vendu": {"unite": "jours", "cas": [
+        {"consomme": "99", "vendu": "100", "attendu": "vert"},
+        {"consomme": "100", "vendu": "100", "attendu": "vert"},
+        {"consomme": "100.5", "vendu": "100", "attendu": "rouge"}
+      ]},
+      "point_hebdomadaire_manquant": {"unite": "semaines", "cas": [
+        {"valeur": "0", "attendu": "vert"},
+        {"valeur": "1", "attendu": "orange"},
+        {"valeur": "2", "attendu": "rouge"},
+        {"valeur": "5", "attendu": "rouge"}
+      ]}
+    },
+    "points_hebdomadaires_ne_changent_pas_la_sante": true,
+    "declencheurs_cas_limites": {
+      "L001": "derive",
+      "L002": null,
+      "L003": null,
+      "L004": "consomme_superieur_vendu",
+      "L005": "reste_a_faire_non_actualise",
+      "L006": "reste_a_faire_non_actualise"
+    }
   }
 }

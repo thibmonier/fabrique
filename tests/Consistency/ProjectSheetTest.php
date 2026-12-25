@@ -9,6 +9,7 @@ use App\Tests\Acces\AccesWebTestCase;
 use App\Tests\Pilotage\DatasetFacts;
 use App\Web\Portfolio\ProjectIndicatorsService;
 use App\Web\Portfolio\ProjectSheetService;
+use App\Web\Portfolio\ProjectStatusService;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -85,7 +86,11 @@ final class ProjectSheetTest extends AccesWebTestCase
     {
         $sheetService = new \ReflectionClass(ProjectSheetService::class);
         $dependencies = array_map(static fn(\ReflectionParameter $p): string => (string) $p->getType(), $sheetService->getConstructor()?->getParameters() ?? []);
-        self::assertContains(ProjectIndicatorsService::class, $dependencies);
+        // The sheet reads through ProjectStatusService, which itself goes through the indicators
+        // service the API uses: one chain of rights and figures for both channels.
+        self::assertContains(ProjectStatusService::class, $dependencies);
+        $statusDependencies = array_map(static fn(\ReflectionParameter $p): string => (string) $p->getType(), (new \ReflectionClass(ProjectStatusService::class))->getConstructor()?->getParameters() ?? []);
+        self::assertContains(ProjectIndicatorsService::class, $statusDependencies);
         self::assertNotContains('App\Pilotage\ProjectCalculator', $dependencies, 'the screen never calls a formula itself');
 
         $this->loginAs(self::MANAGER_C01);

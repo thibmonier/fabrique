@@ -35,6 +35,7 @@ final class ProjectCalculator
             $this->completionMargin($in),
             $this->lostMargin($in),
             $facts->invoicedCents,
+            $in->sold,
         );
     }
 

@@ -77,8 +77,17 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .figure-value-missing { color: var(--color-text-muted); }
 .figure-hint { font-size: 12.5px; line-height: 1.45; color: var(--color-text-muted); }
 .pill { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 3px 9px; border-radius: var(--radius-chip); font-size: 12px; font-weight: 600; letter-spacing: 0; vertical-align: 4px; white-space: nowrap; }
-.pill-warning { background: var(--color-warning-soft); color: var(--color-warning); }
-.pill-warning::before { content: ''; width: 10px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/* Status pastille (docs/04, "Statuts"): the word always comes with a shape, so colour is never the only signal. */
+.pill::before { content: ''; flex: none; width: 10px; height: 9px; background: currentColor; }
+.pill-orange { background: var(--color-warning-soft); color: var(--color-warning); }
+.pill-orange::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pill-rouge { background: var(--color-critical-soft); color: var(--color-critical); }
+.pill-rouge::before { width: 9px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.pill-vert { background: var(--color-good-soft); color: var(--color-good); }
+.pill-vert::before { width: 9px; border-radius: 50%; }
+.status-reasons h2 { margin: 0 0 10px; }
+.status-reasons h3 { margin: 14px 0 6px; font-size: 14px; }
+.status-reasons li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .notices { background: var(--color-warning-soft); border-color: var(--color-warning); }
 .notices li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

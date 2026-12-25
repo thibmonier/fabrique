@@ -19,13 +19,44 @@
 
 <div class="page-head">
     <div>
-        <h1>{{ project.nom }}{% if sheet.needsAttention %} <span class="pill pill-warning">À surveiller</span>{% endif %}</h1>
+        <h1>{{ project.nom }} <span class="pill pill-{{ sheet.health.status.value }}" data-status="{{ sheet.health.status.value }}">{{ sheet.health.word }}</span></h1>
         <p class="muted">{{ project.client }} · {{ project.type }} · prochain jalon : {{ project.prochainJalon }}, {{ project.dateJalon|date('d/m/Y') }}</p>
     </div>
     <p class="muted" data-freshness>
         {% if sheet.lastImportAt %}Dernier import : {{ sheet.lastImportAt|date('d/m/Y à H:i') }}{% else %}Aucun import enregistré : la fraîcheur des données est inconnue.{% endif %}
     </p>
 </div>
+
+{# The word of the pastille and the sentences below carry the status: the colour and the shape only add to them (docs/04). #}
+<section class="card status-reasons" aria-labelledby="statut-motifs" data-status-reasons>
+    <h2 id="statut-motifs">Statut : {{ sheet.health.word|lower }} depuis le {{ sheet.health.since }}</h2>
+    {% if sheet.health.reasons is not empty %}
+    <ul class="plain" data-reasons>
+        {% for reason in sheet.health.reasons %}
+            <li data-criterion="{{ reason.criterion }}"><span class="chip {{ reason.status.value == 'rouge' ? 'chip-critical' : 'chip-warning' }}">{{ reason.status.value == 'rouge' ? 'Critique' : 'À surveiller' }}</span> {{ reason.text }}</li>
+        {% endfor %}
+    </ul>
+    {% elseif sheet.health.unknown is empty %}
+    <p class="muted" data-reasons>Aucun seuil n'est franchi.</p>
+    {% endif %}
+    {% if sheet.health.unknown is not empty %}
+    <h3>Critères non évaluables</h3>
+    <ul class="plain" data-unknown>
+        {% for reason in sheet.health.unknown %}
+            <li data-criterion="{{ reason.criterion }}"><span class="chip">Non évaluable</span> {{ reason.text }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+    {% if sheet.health.reminders is not empty %}
+    <h3>Relances</h3>
+    <p class="muted">Elles ne changent pas la santé du projet.</p>
+    <ul class="plain" data-reminders>
+        {% for reason in sheet.health.reminders %}
+            <li data-criterion="{{ reason.criterion }}"><span class="chip">Relance</span> {{ reason.text }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>
 
 {% if sheet.notices is not empty %}
 <section class="card notices" aria-labelledby="a-completer" data-notices>

@@ -10,7 +10,7 @@ use App\Acces\Domain\AccessPolicy;
 use App\Acces\Http\AccessGate;
 use App\Finance\Cost\CostFilter;
 use App\Web\Portfolio\PortfolioService;
-use App\Web\Portfolio\ProjectIndicatorsService;
+use App\Web\Portfolio\ProjectStatusService;
 use Symfony\Component\HttpFoundation\Request;
 
 /**
@@ -26,7 +26,8 @@ final readonly class PortfolioProvider implements ProviderInterface
 
     public function __construct(
         private PortfolioService $portfolio,
-        private ProjectIndicatorsService $indicators,
+        private ProjectStatusService $statuses,
+        private StatusPayload $statusPayload,
         private AccessGate $gate,
         private AccessPolicy $policy,
     ) {}
@@ -50,7 +51,9 @@ final readonly class PortfolioProvider implements ProviderInterface
     {
         $project = $this->portfolio->project($id);
 
-        return ProjectView::fromSummary($project, IndicatorsPayload::from($this->indicators->forProject($id)));
+        $health = $this->statuses->forProject($id);
+
+        return ProjectView::fromSummary($project, IndicatorsPayload::from($health->indicators) + ['statut_calcule' => $this->statusPayload->from($health)]);
     }
 
     private function projectList(int $page, int $perPage): ProjectList

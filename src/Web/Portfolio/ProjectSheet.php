@@ -17,7 +17,7 @@ final readonly class ProjectSheet
         public ProjectSummary $project,
         public array $figures,
         public array $notices,
-        public bool $needsAttention,
+        public SheetHealth $health,
         public ?\DateTimeImmutable $lastImportAt,
         public string $referenceDate,
     ) {}

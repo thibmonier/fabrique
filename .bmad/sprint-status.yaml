@@ -63,24 +63,26 @@ stories:
 
   US-002:
     title: "Veille des versions et des avis de sécurité"
-    status: ready-for-dev
+    status: review
     story_points: 3
     epic_id: "EPIC-001"
     tasks:
       total: 5
-      completed: 0
+      completed: 5
       list: ["TASK-061", "TASK-062", "TASK-063", "TASK-064", "TASK-065"]
       status:
-        TASK-061: to-do
-        TASK-062: to-do
-        TASK-063: to-do
-        TASK-064: to-do
-        TASK-065: to-do
+        TASK-061: done
+        TASK-062: done
+        TASK-063: done
+        TASK-064: done
+        TASK-065: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T19:08:49Z", note: "5 taches livrees, quatre controles verts" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -230,29 +232,31 @@ stories:
         note: "Story created"
   US-007:
     title: "Statut d'un projet : seuils paramétrables et historisation"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
       total: 10
-      completed: 0
+      completed: 10
       list: ["TASK-038", "TASK-039", "TASK-040", "TASK-041", "TASK-042", "TASK-043", "TASK-044", "TASK-045", "TASK-046", "TASK-047"]
       status:
-        TASK-038: to-do
-        TASK-039: to-do
-        TASK-040: to-do
-        TASK-041: to-do
-        TASK-042: to-do
-        TASK-043: to-do
-        TASK-044: to-do
-        TASK-045: to-do
-        TASK-046: to-do
-        TASK-047: to-do
+        TASK-038: done
+        TASK-039: done
+        TASK-040: done
+        TASK-041: done
+        TASK-042: done
+        TASK-043: done
+        TASK-044: done
+        TASK-045: done
+        TASK-046: done
+        TASK-047: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T19:43:43Z", note: "10 taches livrees, 630 tests, 3 seuils tenus" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"

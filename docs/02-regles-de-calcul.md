@@ -77,6 +77,23 @@ Le taux d'intercontrat d'une semaine passe à l'orange au-delà de 10 % et au ro
 
 Les seuils sont des paramètres, pas des constantes dans le code.
 
+### Mesure des critères
+
+Les valeurs ci-dessous précisent comment chaque critère est mesuré. Une limite « plus de » est exclusive : une dérive de 10 % exactement est orange. La limite du point hebdomadaire est atteinte (« 1 semaine », « 2 semaines »).
+
+| Critère | Valeur mesurée |
+| --- | --- |
+| Dérive | Dérive de l'atterrissage, en pourcentage des jours vendus |
+| Écart entre marge vendue et marge à terminaison | Marge vendue moins marge à terminaison, en points de pourcentage |
+| Échéance non facturée | Jours écoulés depuis la plus ancienne échéance dont la date est dépassée et dont l'état est « à facturer » ; zéro s'il n'y en a pas |
+| Reste à faire non actualisé | Jours écoulés depuis la dernière saisie de reste à faire, divisés par sept ; sans saisie, le critère est non évaluable (motif : reste à faire absent) |
+| Consommé supérieur au vendu | Consommé comparé aux jours vendus ; rouge au-delà, sans palier orange ; non évaluable quand les jours vendus manquent |
+| Point hebdomadaire manquant | Semaines entières écoulées sans point publié, la semaine de la date de référence n'étant pas encore échue ; sans aucun point, elles se comptent depuis la première semaine de temps saisi, et un projet sans temps saisi n'attend pas son premier point |
+
+Le statut est le plus grave des critères évaluables, et jamais en dessous de ce que les données manquantes imposent (orange quand une correction est demandée). Un critère non évaluable est signalé avec son motif ; il n'est jamais compté comme vert. Le point hebdomadaire manquant est évalué et affiché comme une relance, mais il ne participe pas au statut.
+
+Les seuils se changent dans `config/packages/pilotage.yaml`. Le module Pilotage les reçoit en argument et ne lit jamais la configuration.
+
 ## Valeurs non calculables
 
 Une règle qui manque de données rend « non calculable » **comme valeur de retour**,

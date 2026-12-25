@@ -75,6 +75,33 @@ final class ChannelParityTest extends AccesWebTestCase
         self::assertStringNotContainsString('P005', $hidden);
     }
 
+    /** @return iterable<string, array{string}> */
+    public static function projectsOfEveryStatus(): iterable
+    {
+        foreach (['P001', 'P004', 'P006', 'P009'] as $id) {
+            yield $id => [$id];
+        }
+    }
+
+    #[DataProvider('projectsOfEveryStatus')]
+    public function testUs007ScreenAndApiCarryTheSameStatusAndTheSameReasons(string $id): void
+    {
+        $this->loginAs(self::DIRECTOR);
+
+        $crawler = $this->client->request('GET', '/projets/' . $id);
+        $screen = [
+            'status' => $crawler->filter('h1 [data-status]')->attr('data-status'),
+            'reasons' => $crawler->filter('[data-reasons] [data-criterion]')->each(static fn($n): string => (string) $n->attr('data-criterion')),
+            'reminders' => $crawler->filter('[data-reminders] [data-criterion]')->each(static fn($n): string => (string) $n->attr('data-criterion')),
+        ];
+        $this->client->request('GET', '/api/projets/' . $id);
+        $status = $this->statusPayload();
+
+        self::assertSame($screen['status'], $status['statut']);
+        self::assertSame($screen['reasons'], self::reasonField($status, 'motifs', 'critere'));
+        self::assertSame($screen['reminders'], self::reasonField($status, 'relances', 'critere'));
+    }
+
     public function testBothChannelsListExactlyTheSameProjects(): void
     {
         foreach ([self::MANAGER_C01 => 4, self::MANAGER_C02 => 3, self::DIRECTOR => 12] as $email => $count) {
