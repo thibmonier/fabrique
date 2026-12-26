@@ -45,16 +45,18 @@ final class AccessPolicy
     /**
      * Owners whose projects the actor may see: null means every project, an empty list none.
      * Repositories receive this list, so a missing value can only ever hide data, never widen it.
+     * The scope is the one the given action grants: staffing follows its own row of docs/01
+     * ("Équipes de ses projets"), not the project list's, even if both read alike today.
      *
      * @return list<string>|null
      */
-    public function visibleOwners(?Actor $actor): ?array
+    public function visibleOwners(?Actor $actor, Action $action = Action::ProjectView): ?array
     {
         if (null === $actor) {
             return [];
         }
 
-        return match ($this->grant($actor->role, Action::ProjectView)) {
+        return match ($this->grant($actor->role, $action)) {
             Grant::All => null,
             Grant::Own => null === $actor->collaboratorId ? [] : [$actor->collaboratorId],
             Grant::None => [],

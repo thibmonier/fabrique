@@ -44,6 +44,7 @@ final class ContractExamplesTest extends AccesWebTestCase
         yield 'list of projects' => ['projets', self::MANAGER_C01, '/api/projets?q=intranet'];
         yield 'project' => ['projet', self::MANAGER_C01, '/api/projets/P001'];
         yield 'billing schedule' => ['echeancier', self::MANAGER_C01, '/api/projets/P004/echeances'];
+        yield 'staffing' => ['staffing', self::MANAGER_C01, '/api/projets/P001/staffing'];
         yield 'daily costs' => ['couts-profils', self::DIRECTOR, '/api/couts-profils'];
         yield 'cost total' => ['couts-total', self::DIRECTOR, '/api/couts/total?projet=P001'];
     }

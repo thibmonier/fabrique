@@ -236,6 +236,239 @@
     "moyenne_4_semaines": {
       "intercontrat_pct": 12.24,
       "besoins_non_couverts_jours": 16.0
+    },
+    "huit_semaines": {
+      "source": "US-013 : staffing prévu sur huit semaines à partir de la date de référence. Valeurs dérivées à la main de data/affectations.csv, besoins.csv, absences.csv et collaborateurs.csv, jamais produites par l'application. Besoin non couvert = Σ par profil de max(0, besoin − affecté), le provisoire comptant comme affecté (docs/02).",
+      "projets": {
+        "P001": {
+          "2027-01-18": {
+            "ferme": 16.0,
+            "provisoire": 0,
+            "besoin": 20.0,
+            "non_couvert": 4.0
+          },
+          "2027-01-25": {
+            "ferme": 16.0,
+            "provisoire": 0,
+            "besoin": 20.0,
+            "non_couvert": 4.0
+          },
+          "2027-02-01": {
+            "ferme": 16.0,
+            "provisoire": 2.0,
+            "besoin": 20.0,
+            "non_couvert": 2.0
+          },
+          "2027-02-08": {
+            "ferme": 14.0,
+            "provisoire": 2.0,
+            "besoin": 20.0,
+            "non_couvert": 4.0
+          },
+          "2027-02-15": {
+            "ferme": 12.0,
+            "provisoire": 4.0,
+            "besoin": 18.0,
+            "non_couvert": 2.0
+          },
+          "2027-02-22": {
+            "ferme": 10.0,
+            "provisoire": 4.0,
+            "besoin": 18.0,
+            "non_couvert": 4.0
+          },
+          "2027-03-01": {
+            "ferme": 8.0,
+            "provisoire": 4.0,
+            "besoin": 16.0,
+            "non_couvert": 4.0
+          },
+          "2027-03-08": {
+            "ferme": 6.0,
+            "provisoire": 2.0,
+            "besoin": 14.0,
+            "non_couvert": 6.0
+          }
+        },
+        "P005": {
+          "2027-01-18": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          },
+          "2027-01-25": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-01": {
+            "ferme": 0,
+            "provisoire": 3.0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-08": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-15": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-22": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          },
+          "2027-03-01": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          },
+          "2027-03-08": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          }
+        }
+      },
+      "totaux": {
+        "chef_C01": {
+          "2027-01-18": {
+            "non_couvert": 4.0,
+            "absences": 5.0
+          },
+          "2027-01-25": {
+            "non_couvert": 4.0,
+            "absences": 5.0
+          },
+          "2027-02-01": {
+            "non_couvert": 2.0,
+            "absences": 5.0
+          },
+          "2027-02-08": {
+            "non_couvert": 4.0,
+            "absences": 10.0
+          },
+          "2027-02-15": {
+            "non_couvert": 2.0,
+            "absences": 25.0
+          },
+          "2027-02-22": {
+            "non_couvert": 4.0,
+            "absences": 15.0
+          },
+          "2027-03-01": {
+            "non_couvert": 4.0,
+            "absences": 10.0
+          },
+          "2027-03-08": {
+            "non_couvert": 6.0,
+            "absences": 5.0
+          }
+        },
+        "chef_C02": {
+          "2027-01-18": {
+            "non_couvert": 0,
+            "absences": 5.0
+          },
+          "2027-01-25": {
+            "non_couvert": 1.0,
+            "absences": 10.0
+          },
+          "2027-02-01": {
+            "non_couvert": 1.0,
+            "absences": 5.0
+          },
+          "2027-02-08": {
+            "non_couvert": 1.0,
+            "absences": 5.0
+          },
+          "2027-02-15": {
+            "non_couvert": 1.0,
+            "absences": 5.0
+          },
+          "2027-02-22": {
+            "non_couvert": 0,
+            "absences": 10.0
+          },
+          "2027-03-01": {
+            "non_couvert": 0,
+            "absences": 5.0
+          },
+          "2027-03-08": {
+            "non_couvert": 0,
+            "absences": 5.0
+          }
+        },
+        "directeur": {
+          "2027-01-18": {
+            "non_couvert": 4.0,
+            "absences": 10.0
+          },
+          "2027-01-25": {
+            "non_couvert": 5.0,
+            "absences": 10.0
+          },
+          "2027-02-01": {
+            "non_couvert": 3.0,
+            "absences": 10.0
+          },
+          "2027-02-08": {
+            "non_couvert": 5.0,
+            "absences": 20.0
+          },
+          "2027-02-15": {
+            "non_couvert": 3.0,
+            "absences": 30.0
+          },
+          "2027-02-22": {
+            "non_couvert": 4.0,
+            "absences": 20.0
+          },
+          "2027-03-01": {
+            "non_couvert": 4.0,
+            "absences": 15.0
+          },
+          "2027-03-08": {
+            "non_couvert": 6.0,
+            "absences": 10.0
+          }
+        }
+      },
+      "absents_hors_perimetre": {
+        "chef_C01": [
+          "Eva Lorient",
+          "Fanny Duthoit",
+          "Hugo Lemaire",
+          "Igor Vasse",
+          "Nora Villard",
+          "Rose Lauzier",
+          "Yanis Morel"
+        ],
+        "chef_C02": [
+          "Camille Roux",
+          "Clara Besnault",
+          "Eva Lorient",
+          "Fanny Duthoit",
+          "Hélène Tardif",
+          "Inès Garnier",
+          "Julie Aubin",
+          "Manon Quillard",
+          "Nora Villard",
+          "Rose Lauzier",
+          "Simon Abgral"
+        ]
+      }
     }
   },
   "facturation": {

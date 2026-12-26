@@ -54,6 +54,17 @@ final class OperationCatalog
                 null,
                 'Identifiant du projet, par exemple `P004`.',
             ),
+            new OperationContract(
+                'get',
+                '/api/projets/{id}/staffing',
+                Access::Session,
+                [401 => null, 404 => null],
+                'Staffing prévu d\'un projet sur huit semaines.',
+                'Huit semaines à partir de la date de référence. Par semaine : jours fermes, jours provisoires, besoin, et besoin non couvert, somme par profil de (besoin − affecté) quand il est positif ; le provisoire compte comme affecté. `equipe` liste les personnes affectées, avec pour chaque semaine leurs jours fermes, provisoires et d\'absence : une absence ne porte que son nombre de jours, aucun motif n\'est lu ni exposé. `vide` vaut true quand aucune affectation n\'existe sur les huit semaines. Un projet inexistant et un projet d\'un autre chef de projet répondent le même 404.',
+                'staffing',
+                null,
+                'Identifiant du projet, par exemple `P001`.',
+            ),
             new OperationContract('get', '/api/couts-profils', Access::Director, [401 => null, 403 => null], 'Coût journalier par profil.', 'La donnée la plus sensible du prototype : réservée au directeur.', 'couts-profils'),
             new OperationContract(
                 'get',

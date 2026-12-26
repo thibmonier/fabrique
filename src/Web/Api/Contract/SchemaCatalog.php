@@ -76,6 +76,27 @@ final class SchemaCatalog
                 'membres' => ['type' => 'array', 'items' => ['$ref' => '#/components/schemas/Projet']],
                 'totaux' => ['type' => 'object', 'properties' => ['jours_vendus' => ['type' => 'number'], 'montant_contrat' => ['type' => 'number']]],
             ],
+            'Staffing' => [
+                'semaines' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                    'semaine_du' => ['type' => 'string', 'format' => 'date', 'description' => 'Lundi de la semaine.'],
+                    'ferme' => ['type' => 'number', 'description' => 'Jours affectés fermes.'],
+                    'provisoire' => ['type' => 'number', 'description' => 'Jours affectés à titre provisoire.'],
+                    'besoin' => ['type' => 'number'],
+                    'non_couvert' => ['type' => 'number', 'description' => 'Somme par profil de (besoin − affecté), si positif ; 0 quand la semaine est couverte.'],
+                    'par_profil' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['profil' => ['type' => 'string'], 'besoin' => ['type' => 'number'], 'affecte' => ['type' => 'number'], 'non_couvert' => ['type' => 'number']]]],
+                ]]],
+                'equipe' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                    'collaborateur_id' => ['type' => 'string'],
+                    'nom' => ['type' => 'string'],
+                    'profil' => ['type' => 'string'],
+                    'semaines' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => [
+                        'semaine_du' => ['type' => 'string', 'format' => 'date'],
+                        'ferme' => ['type' => 'number'],
+                        'provisoire' => ['type' => 'number'],
+                        'absence' => ['type' => 'number', 'description' => 'Jours d\'absence. Aucun motif n\'existe dans la réponse ni dans la base.'],
+                    ]]],
+                ]]],
+            ],
             'CoutsProfils' => ['profils' => ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['profil' => ['type' => 'string'], 'cout_journalier' => ['type' => 'number'], 'valable_a_partir_du' => ['type' => 'string', 'format' => 'date']]]]],
             'Me' => ['droits' => ['type' => 'object', 'properties' => ['projets_visibles' => ['type' => 'string', 'enum' => ['tous', 'les_siens', 'aucun']], 'cout_journalier' => ['type' => 'boolean'], 'finances_entite' => ['type' => 'boolean']]]],
         ];

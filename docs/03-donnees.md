@@ -123,6 +123,7 @@ Les index suivent les lectures réelles, pas les clés étrangères par principe
 | --- | --- | --- |
 | `temps` | `(projet_id, semaine_du)` | Le temps consommé d'un projet jusqu'à une date, lu par le calcul comme par le coût |
 | `historique_statuts` | `(projet_id, calcule_le, id)` | Le dernier statut d'un projet, lu à chaque calcul pour décider d'écrire ou non, et son historique dans l'ordre des dates |
+| `affectations` | `(semaine_du, statut)` | Le staffing d'une fenêtre de huit semaines, ferme et provisoire distingués (US-013). L'index sert la fenêtre de semaines ; le projet se filtre ensuite sur la clé primaire |
 
 Chaque lecture de `temps` filtre sur `projet_id` : la fiche projet, le portefeuille et
 le coût par profil. C'est le premier point de rupture connu de l'architecture de

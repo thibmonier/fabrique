@@ -1,0 +1,697 @@
+{
+    "id": "P001",
+    "projet": "Portail adhérents",
+    "semaines": [
+        {
+            "semaine_du": "2027-01-18",
+            "ferme": 16.0,
+            "provisoire": 0.0,
+            "besoin": 20.0,
+            "non_couvert": 4.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 20.0,
+                    "affecte": 16.0,
+                    "non_couvert": 4.0
+                }
+            ]
+        },
+        {
+            "semaine_du": "2027-01-25",
+            "ferme": 16.0,
+            "provisoire": 0.0,
+            "besoin": 20.0,
+            "non_couvert": 4.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 20.0,
+                    "affecte": 16.0,
+                    "non_couvert": 4.0
+                }
+            ]
+        },
+        {
+            "semaine_du": "2027-02-01",
+            "ferme": 16.0,
+            "provisoire": 2.0,
+            "besoin": 20.0,
+            "non_couvert": 2.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 20.0,
+                    "affecte": 18.0,
+                    "non_couvert": 2.0
+                }
+            ]
+        },
+        {
+            "semaine_du": "2027-02-08",
+            "ferme": 14.0,
+            "provisoire": 2.0,
+            "besoin": 20.0,
+            "non_couvert": 4.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 18.0,
+                    "affecte": 14.0,
+                    "non_couvert": 4.0
+                },
+                {
+                    "profil": "Dév. front",
+                    "besoin": 2.0,
+                    "affecte": 2.0,
+                    "non_couvert": 0.0
+                }
+            ]
+        },
+        {
+            "semaine_du": "2027-02-15",
+            "ferme": 12.0,
+            "provisoire": 4.0,
+            "besoin": 18.0,
+            "non_couvert": 2.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 14.0,
+                    "affecte": 12.0,
+                    "non_couvert": 2.0
+                },
+                {
+                    "profil": "UX / UI",
+                    "besoin": 4.0,
+                    "affecte": 4.0,
+                    "non_couvert": 0.0
+                }
+            ]
+        },
+        {
+            "semaine_du": "2027-02-22",
+            "ferme": 10.0,
+            "provisoire": 4.0,
+            "besoin": 18.0,
+            "non_couvert": 4.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 18.0,
+                    "affecte": 14.0,
+                    "non_couvert": 4.0
+                }
+            ]
+        },
+        {
+            "semaine_du": "2027-03-01",
+            "ferme": 8.0,
+            "provisoire": 4.0,
+            "besoin": 16.0,
+            "non_couvert": 4.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 16.0,
+                    "affecte": 12.0,
+                    "non_couvert": 4.0
+                }
+            ]
+        },
+        {
+            "semaine_du": "2027-03-08",
+            "ferme": 6.0,
+            "provisoire": 2.0,
+            "besoin": 14.0,
+            "non_couvert": 6.0,
+            "par_profil": [
+                {
+                    "profil": "Dév. back",
+                    "besoin": 12.0,
+                    "affecte": 6.0,
+                    "non_couvert": 6.0
+                },
+                {
+                    "profil": "QA",
+                    "besoin": 2.0,
+                    "affecte": 2.0,
+                    "non_couvert": 0.0
+                }
+            ]
+        }
+    ],
+    "equipe": [
+        {
+            "collaborateur_id": "C13",
+            "nom": "Adrien Lestic",
+            "profil": "Dév. back",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 5.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 3.5,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 2.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 4.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C17",
+            "nom": "Bilal Naceri",
+            "profil": "Dév. back",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 0.0,
+                    "provisoire": 2.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 4.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C22",
+            "nom": "Clara Besnault",
+            "profil": "Dév. front",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 0.0,
+                    "provisoire": 2.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 5.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C23",
+            "nom": "Hélène Tardif",
+            "profil": "QA",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 5.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 2.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C26",
+            "nom": "Jules Orsane",
+            "profil": "UX / UI",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 0.0,
+                    "provisoire": 4.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 5.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C11",
+            "nom": "Julie Aubin",
+            "profil": "Dév. back",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 5.5,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 5.5,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 5.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 5.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 3.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 1.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C14",
+            "nom": "Maud Pérenne",
+            "profil": "Dév. back",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 1.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C15",
+            "nom": "Olivier Kersan",
+            "profil": "Dév. back",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 4.75,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 5.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C12",
+            "nom": "Paul Guérin",
+            "profil": "Dév. back",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 5.75,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 5.5,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 5.5,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        },
+        {
+            "collaborateur_id": "C06",
+            "nom": "Tom Riou",
+            "profil": "Dév. back",
+            "semaines": [
+                {
+                    "semaine_du": "2027-01-18",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-01-25",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-01",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-08",
+                    "ferme": 0.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-15",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-02-22",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-01",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                },
+                {
+                    "semaine_du": "2027-03-08",
+                    "ferme": 5.0,
+                    "provisoire": 0.0,
+                    "absence": 0.0
+                }
+            ]
+        }
+    ],
+    "vide": false
+}
