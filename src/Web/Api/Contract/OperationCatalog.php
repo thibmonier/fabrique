@@ -43,6 +43,17 @@ final class OperationCatalog
                 null,
                 'Identifiant du projet, par exemple `P001`.',
             ),
+            new OperationContract(
+                'get',
+                '/api/projets/{id}/echeances',
+                Access::Session,
+                [401 => null, 404 => null],
+                'Échéancier d\'un projet.',
+                'Les échéances de facturation (à facturer, facturée, encaissée), le facturé, le chiffre d\'affaires produit, le reste à facturer sur le produit et le facturé d\'avance : un facturé qui dépasse le produit donne un reste à zéro et un montant d\'avance, jamais un reste négatif. `alerte` porte la règle, la valeur et le seuil d\'une échéance non facturée en retard, et vaut null sans retard. Un projet inexistant et un projet d\'un autre chef de projet répondent le même 404.',
+                'echeancier',
+                null,
+                'Identifiant du projet, par exemple `P004`.',
+            ),
             new OperationContract('get', '/api/couts-profils', Access::Director, [401 => null, 403 => null], 'Coût journalier par profil.', 'La donnée la plus sensible du prototype : réservée au directeur.', 'couts-profils'),
             new OperationContract(
                 'get',

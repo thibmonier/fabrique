@@ -341,5 +341,54 @@
       "P004": {"derive": "\u22120,8 %", "marge_vendue": "31,7 %", "sante": "orange", "jalon": "Revue mensuelle"}
     },
     "jours_vendus_a_zero": {"projet": "P003", "derive": "non calculable", "sante": "orange"}
+  },
+  "echeancier": {
+    "source": "US-012 : écrit à la main depuis data/echeances.csv, les `projets` ci-dessus (facturé, CA produit) et docs/02 (reste à facturer = CA produit − facturé si positif ; facturé d'avance = facturé − CA produit si positif). Jamais produit par l'application.",
+    "etats": {
+      "facturé": "Facturée",
+      "encaissé": "Encaissée",
+      "à facturer": "À facturer"
+    },
+    "echeances": {
+      "P001": [
+        {"libelle": "Commande", "date": "15/10/2026", "montant": "61\u202f440\u00a0\u20ac", "etat": "encaissé"},
+        {"libelle": "Conception validée", "date": "14/12/2026", "montant": "61\u202f440\u00a0\u20ac", "etat": "facturé"},
+        {"libelle": "Recette usager", "date": "05/02/2027", "montant": "51\u202f200\u00a0\u20ac", "etat": "à facturer"},
+        {"libelle": "Mise en production", "date": "12/03/2027", "montant": "30\u202f720\u00a0\u20ac", "etat": "à facturer"}
+      ],
+      "P004": [
+        {"libelle": "Commande", "date": "15/09/2026", "montant": "21\u202f600\u00a0\u20ac", "etat": "encaissé"},
+        {"libelle": "Avancement", "date": "10/12/2026", "montant": "14\u202f400\u00a0\u20ac", "etat": "facturé"},
+        {"libelle": "Revue trimestrielle", "date": "10/01/2027", "montant": "14\u202f400\u00a0\u20ac", "etat": "à facturer"},
+        {"libelle": "Échéance 05/2027", "date": "28/05/2027", "montant": "130\u00a0\u20ac", "etat": "à facturer"},
+        {"libelle": "Échéance 06/2027", "date": "28/06/2027", "montant": "21\u202f470\u00a0\u20ac", "etat": "à facturer"}
+      ]
+    },
+    "reste_a_facturer": {
+      "P004": {"valeur": 6957.98, "affiche": "6\u202f958\u00a0\u20ac"}
+    },
+    "facture_d_avance": {
+      "P001": {"valeur": 1137.78, "affiche": "1\u202f138\u00a0\u20ac"}
+    },
+    "solde": {
+      "source": "En centimes, depuis `projets` : P004 (reste), P001 (avance), P009 (facturé égal au produit : ni l'un ni l'autre).",
+      "cas": [
+        {"projet": "P004", "ca_produit": 4295798, "facture": 3600000, "reste": 695798, "avance": 0},
+        {"projet": "P001", "ca_produit": 12174222, "facture": 12288000, "reste": 0, "avance": 113778},
+        {"projet": "P009", "ca_produit": 7788000, "facture": 7788000, "reste": 0, "avance": 0}
+      ]
+    },
+    "retard": {
+      "source": "Échéance « Revue trimestrielle » de P004, dont la date est reculée pour obtenir le retard voulu à la date de référence 2027-01-18. Seuils : docs/02.",
+      "echeance": {"projet": "P004", "libelle": "Revue trimestrielle"},
+      "cas": [
+        {"jours": 7, "date_prevue": "2027-01-11", "attendu": "orange", "seuil": 5, "texte": "Échéance non facturée : 7 jours pour un seuil à surveiller de 5 jours."},
+        {"jours": 20, "date_prevue": "2026-12-29", "attendu": "rouge", "seuil": 15, "texte": "Échéance non facturée : 20 jours pour un seuil critique de 15 jours."}
+      ]
+    },
+    "sans_echeance": {
+      "projet": "P012",
+      "message": "Aucune échéance n'est enregistrée pour ce projet. Elles apparaîtront ici dès qu'une échéance de facturation sera importée."
+    }
   }
 }

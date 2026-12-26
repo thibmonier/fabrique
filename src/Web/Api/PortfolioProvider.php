@@ -9,6 +9,7 @@ use ApiPlatform\State\ProviderInterface;
 use App\Acces\Domain\AccessPolicy;
 use App\Acces\Http\AccessGate;
 use App\Finance\Cost\CostFilter;
+use App\Web\Portfolio\BillingScheduleRepository;
 use App\Web\Portfolio\PortfolioService;
 use App\Web\Portfolio\ProjectListRepository;
 use App\Web\Portfolio\ProjectListRow;
@@ -33,6 +34,8 @@ final readonly class PortfolioProvider implements ProviderInterface
         private ProjectListRepository $list,
         private ProjectStatusService $statuses,
         private StatusPayload $statusPayload,
+        private BillingScheduleRepository $schedules,
+        private BillingSchedulePayload $schedulePayload,
         private AccessGate $gate,
         private AccessPolicy $policy,
     ) {}
@@ -46,6 +49,7 @@ final readonly class PortfolioProvider implements ProviderInterface
             Me::class => Me::fromActor($this->gate->authorizeAuthenticated(), $this->policy),
             ProjectList::class => $this->projectList((int) ($request?->query->get('page') ?? 1), (int) ($request?->query->get('par_page') ?? self::DEFAULT_PAGE_SIZE), $this->param($request?->query->get('q')) ?? '', $this->sort($request)),
             ProjectView::class => $this->projectView($this->identifier($uriVariables)),
+            BillingScheduleResource::class => $this->schedulePayload->from($this->schedules->forProject($this->identifier($uriVariables))),
             ProfileCostRates::class => new ProfileCostRates($this->portfolio->dailyCostRates()),
             CostTotal::class => $this->costTotal($request),
             default => throw new \LogicException('Unsupported resource: ' . $operation->getClass()),

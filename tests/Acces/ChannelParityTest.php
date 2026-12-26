@@ -367,4 +367,50 @@ final class ChannelParityTest extends AccesWebTestCase
             self::assertSame(ExpectedProjectList::order('chef_C01', $sort), $api);
         }
     }
+
+    /** @return iterable<string, array{string, ?string, string, string, int}> US-012: the billing schedule, screen and API, for every actor */
+    public static function billingSchedules(): iterable
+    {
+        $operations = [
+            ['billing schedule of own project P004', '/echeancier/P004', '/api/projets/P004/echeances', [401, 200, 404, 200]],
+            ['billing schedule of another manager\'s project P005', '/echeancier/P005', '/api/projets/P005/echeances', [401, 404, 200, 200]],
+            ['billing schedule of a project that does not exist', '/echeancier/P999', '/api/projets/P999/echeances', [401, 404, 404, 404]],
+        ];
+        $actors = ['anonymous' => self::ANONYMOUS, 'C01' => self::MANAGER_C01, 'C02' => self::MANAGER_C02, 'director' => self::DIRECTOR];
+        foreach ($operations as [$name, $screen, $api, $expected]) {
+            $i = 0;
+            foreach ($actors as $label => $email) {
+                yield sprintf('%s / %s', $name, $label) => [$name, $email, $screen, $api, $expected[$i++]];
+            }
+        }
+    }
+
+    #[DataProvider('billingSchedules')]
+    public function testTheBillingScheduleGivesTheSameAnswerOnBothChannelsAndItIsThePrescribedOne(string $name, ?string $email, string $screen, string $api, int $expected): void
+    {
+        if (null !== $email) {
+            $this->loginAs($email);
+        }
+
+        $this->client->request('GET', $screen);
+        $screenStatus = $this->screenStatus();
+        $this->client->request('GET', $api);
+
+        self::assertSame($expected, $screenStatus, "$name, screen");
+        self::assertSame($expected, $this->client->getResponse()->getStatusCode(), "$name, API");
+    }
+
+    /** US-012 / TASK-089: the screen and the API carry the same instalments and the same figures. */
+    public function testTheBillingScheduleCarriesTheSameFiguresOnBothChannels(): void
+    {
+        $this->loginAs(self::MANAGER_C01);
+
+        $crawler = $this->client->request('GET', '/echeancier/P004');
+        $screen = $crawler->filter('tr[data-echeance] [data-label]')->each(static fn($n): string => trim($n->text()));
+        $this->client->request('GET', '/api/projets/P004/echeances');
+        $api = $this->json();
+
+        self::assertSame($screen, array_column((array) $api['echeances'], 'libelle'));
+        self::assertSame($crawler->filter('[data-alert]')->count(), null === $api['alerte'] ? 0 : 1);
+    }
 }

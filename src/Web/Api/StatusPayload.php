@@ -36,7 +36,7 @@ final readonly class StatusPayload
     }
 
     /** @return array<string, mixed> */
-    private function reason(CriterionResult $result): array
+    public function reason(CriterionResult $result): array
     {
         return [
             'critere' => $result->key->value,

@@ -1,0 +1,65 @@
+{
+    "id": "P004",
+    "echeances": [
+        {
+            "libelle": "Commande",
+            "date_prevue": "2026-09-15",
+            "montant": 21600.0,
+            "etat": "encaissé",
+            "jours_de_retard": null
+        },
+        {
+            "libelle": "Avancement",
+            "date_prevue": "2026-12-10",
+            "montant": 14400.0,
+            "etat": "facturé",
+            "jours_de_retard": null
+        },
+        {
+            "libelle": "Revue trimestrielle",
+            "date_prevue": "2027-01-10",
+            "montant": 14400.0,
+            "etat": "à facturer",
+            "jours_de_retard": 8
+        },
+        {
+            "libelle": "Échéance 05/2027",
+            "date_prevue": "2027-05-28",
+            "montant": 130.0,
+            "etat": "à facturer",
+            "jours_de_retard": null
+        },
+        {
+            "libelle": "Échéance 06/2027",
+            "date_prevue": "2027-06-28",
+            "montant": 21470.0,
+            "etat": "à facturer",
+            "jours_de_retard": null
+        }
+    ],
+    "facture": 36000.0,
+    "ca_produit": {
+        "calculable": true,
+        "valeur": 42957.98,
+        "unite": "euros"
+    },
+    "reste_a_facturer": {
+        "calculable": true,
+        "valeur": 6957.98,
+        "unite": "euros"
+    },
+    "facture_d_avance": {
+        "calculable": true,
+        "valeur": 0.0,
+        "unite": "euros"
+    },
+    "alerte": {
+        "critere": "echeance_non_facturee",
+        "libelle": "Échéance non facturée",
+        "statut": "orange",
+        "valeur": 8.0,
+        "seuil": 5.0,
+        "unite": "jours",
+        "texte": "Échéance non facturée : 8 jours pour un seuil à surveiller de 5 jours."
+    }
+}

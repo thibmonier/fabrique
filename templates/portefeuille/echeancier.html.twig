@@ -1,0 +1,88 @@
+{% extends 'acces/layout.html.twig' %}
+
+{% block title %}Échéancier – Pilotage de projets{% endblock %}
+
+{# Every figure arrives calculated and worded by BillingSchedulePresenter: this template only lays it out (US-012).
+   Reference: the "Marge et facturation par projet" table of design/maquettes/dashboard-finance.html (Facturé, Reste à facturer, "avance"). #}
+{% block breadcrumb %}
+{% if single %}
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol>
+        <li><a href="{{ path('app_billing') }}">Échéancier</a></li>
+        <li aria-current="page">{{ sheets[0].projectName }}</li>
+    </ol>
+</nav>
+{% endif %}
+{% endblock %}
+
+{% block body %}
+<div class="page-head">
+    <div>
+        <h1>Échéancier</h1>
+        <p class="muted">Ce qui est à facturer, facturé et encaissé{{ single ? ' sur ' ~ sheets[0].projectName : ', projet par projet' }}.</p>
+    </div>
+</div>
+
+{% if sheets is empty %}
+    <section class="card"><p class="empty" data-empty>Aucun projet ne vous est attribué pour le moment. Dès qu'un projet vous sera confié, son échéancier apparaîtra ici.</p></section>
+{% endif %}
+
+{% for sheet in sheets %}
+<section class="card billing" aria-labelledby="echeancier-{{ sheet.projectId }}" data-schedule="{{ sheet.projectId }}">
+    <h2 id="echeancier-{{ sheet.projectId }}">{% if single %}{{ sheet.projectName }}{% else %}<a href="{{ path('app_billing_project', {id: sheet.projectId}) }}">{{ sheet.projectName }}</a>{% endif %} <span class="hint">{{ sheet.client }}</span></h2>
+
+    {% if sheet.alert %}
+    {# The word and the shape carry the severity; the colour only adds to them (docs/04). #}
+    <div class="billing-alert">
+        <span class="chip {{ sheet.alert.status.value == 'rouge' ? 'chip-critical' : 'chip-warning' }}">{{ sheet.alert.status.value == 'rouge' ? 'Critique' : 'À surveiller' }}</span>
+        <p data-alert data-status="{{ sheet.alert.status.value }}" role="status">{{ sheet.alert.text }}</p>
+    </div>
+    {% endif %}
+
+    <dl class="billing-figures">
+        <div><dt>Facturé</dt><dd data-invoiced>{{ sheet.invoiced }}</dd></div>
+        <div><dt>CA produit</dt><dd data-produced>{{ sheet.produced }}</dd></div>
+        {% if sheet.advance is not null %}
+            <div><dt>Facturé d'avance</dt><dd data-advance>{{ sheet.advance }}</dd></div>
+        {% else %}
+            <div><dt>Reste à facturer sur le produit</dt><dd data-remaining>{{ sheet.remaining }}</dd></div>
+        {% endif %}
+    </dl>
+    {% if sheet.notComputable %}<p class="hint">{{ sheet.notComputable }}</p>{% endif %}
+    {% if sheet.advance is not null %}<p class="hint">Le facturé dépasse le chiffre d'affaires produit : ce n'est pas une erreur, c'est de la facturation d'avance.</p>{% endif %}
+
+    {% if sheet.lines is empty %}
+        <p class="empty" data-empty>Aucune échéance n'est enregistrée pour ce projet. Elles apparaîtront ici dès qu'une échéance de facturation sera importée.</p>
+    {% else %}
+    <div class="table-scroll">
+    <table>
+        <caption class="sr-only">Échéances de {{ sheet.projectName }}, par date prévue</caption>
+        <thead>
+            <tr>
+                <th scope="col">Échéance</th>
+                <th scope="col">Date prévue</th>
+                <th scope="col" class="num">Montant</th>
+                <th scope="col">État</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for line in sheet.lines %}
+            <tr data-echeance>
+                <th scope="row" data-label>{{ line.label }}</th>
+                <td data-date><time datetime="{{ line.dueOn|date('Y-m-d') }}">{{ line.dueOn|date('d/m/Y') }}</time></td>
+                <td class="num" data-amount>{{ line.amount }}</td>
+                <td><span data-state="{{ line.state.value }}">{{ line.state.word }}</span>
+                    {% if line.late %}
+                        {# The colour is the meaning of the delay (its status criterion), never the sign of an amount. #}
+                        <br><span class="hint{{ line.lateStatus.value|default('') == 'rouge' ? ' num-critical' : (line.lateStatus.value|default('') == 'orange' ? ' num-warning') }}" data-late>{{ line.late }}</span>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% endif %}
+</section>
+{% endfor %}
+{% endblock %}
