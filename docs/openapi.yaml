@@ -1,0 +1,1372 @@
+openapi: 3.2.0
+info:
+  title: 'Pilotage de projets'
+  description: ''
+  version: 1.0.0
+servers:
+  -
+    url: /
+    description: ''
+paths:
+  /api/anomalies:
+    get:
+      operationId: api_anomalies_get
+      tags:
+        - Anomalies
+      responses:
+        '200':
+          description: 'Anomalies resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Anomalies'
+              example:
+                import: IMP-0001
+                fichier: temps.csv
+                type: temps
+                total: 5
+                bloquantes: 2
+                tolerees: 3
+                par_type:
+                  - { type: identifiant_inconnu, libelle: 'Identifiant inconnu', niveau: bloquante, nombre: 1 }
+                  - { type: ligne_invalide, libelle: 'Ligne invalide', niveau: bloquante, nombre: 1 }
+                  - { type: doublon_exact, libelle: 'Doublon exact', niveau: toleree, nombre: 1 }
+                  - { type: identifiant_rapproche, libelle: 'Identifiant rapproché', niveau: toleree, nombre: 2 }
+                membres:
+                  - { type: identifiant_inconnu, niveau: bloquante, ligne: 3, cle: null, message: 'Projet inconnu : P099. Anomalie créée, aucun objet créé.' }
+                  - { type: doublon_exact, niveau: toleree, ligne: 4, cle: null, message: 'Doublon exact, ligne ignorée (déjà lue ligne 2).' }
+                  - { type: identifiant_rapproche, niveau: toleree, ligne: 5, cle: null, message: 'Collaborateur « c11 » rapproché de C11 (espaces et casse ignorés).' }
+                  - { type: identifiant_rapproche, niveau: toleree, ligne: 5, cle: null, message: 'Projet « p003 » rapproché de P003 (espaces et casse ignorés).' }
+                  - { type: ligne_invalide, niveau: bloquante, ligne: 6, cle: null, message: 'Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu).' }
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Anomalies.jsonld'
+        '400':
+          description: 'Requête illisible ou incomplète.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/requete-invalide
+                title: 'Requête invalide'
+                status: 400
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '403':
+          description: "Session valide, mais l'opération est réservée à un autre profil."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/acces-refuse
+                title: 'Accès refusé'
+                status: 403
+        '404':
+          description: "La ressource n'existe pas, ou n'est pas visible pour ce profil : les deux cas ont la même réponse."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+      summary: "Anomalies d'un import."
+      description: |-
+        Rapport d'un import, lu par le directeur comme l'import lui-même : chaque anomalie a un type, un niveau (`bloquante` : la ligne n'entre dans aucun total ; `toleree` : elle passe avec une réserve), sa ligne ou sa clé, et un message qui nomme la donnée à corriger. `par_type` compte les anomalies par type. Un import sans anomalie répond 200 avec des listes vides ; un import inexistant répond 404, jamais une liste vide ; sans `import`, 400.
+
+        Authentification : session du directeur, ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401 ; pour un chef de projet : 403.
+      parameters:
+        -
+          name: import
+          in: query
+          description: "Référence de l'import dont on veut le rapport, par exemple `IMP-0042`. Obligatoire : sans lui, 400."
+          required: false
+          deprecated: false
+          schema:
+            type: string
+            example: IMP-0042
+          style: form
+          explode: true
+      security:
+        -
+          session: []
+  /api/couts-profils:
+    get:
+      operationId: api_couts-profils_get
+      tags:
+        - CoutsProfils
+      responses:
+        '200':
+          description: 'CoutsProfils resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CoutsProfils'
+              example:
+                profils:
+                  - { profil: 'Chef de projet', cout_journalier: 410.0, valable_a_partir_du: '2026-01-01' }
+                  - { profil: DevOps, cout_journalier: 410.0, valable_a_partir_du: '2026-01-01' }
+                  - { profil: 'Dév. back', cout_journalier: 410.0, valable_a_partir_du: '2026-01-01' }
+                  - { profil: 'Dév. front', cout_journalier: 410.0, valable_a_partir_du: '2026-01-01' }
+                  - { profil: QA, cout_journalier: 410.0, valable_a_partir_du: '2026-01-01' }
+                  - { profil: 'UX / UI', cout_journalier: 410.0, valable_a_partir_du: '2026-01-01' }
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/CoutsProfils.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '403':
+          description: "Session valide, mais l'opération est réservée à un autre profil."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/acces-refuse
+                title: 'Accès refusé'
+                status: 403
+      summary: 'Coût journalier par profil.'
+      description: |-
+        La donnée la plus sensible du prototype : réservée au directeur.
+
+        Authentification : session du directeur, ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401 ; pour un chef de projet : 403.
+      parameters: []
+      security:
+        -
+          session: []
+  /api/imports:
+    post:
+      operationId: api_imports_post
+      tags:
+        - Import
+      responses:
+        '200':
+          description: "Compte rendu de l'import : lignes lues, créées, mises à jour, rejetées (avec leur numéro et leur motif) et lignes absentes signalées. Le même fichier rejoué donne les mêmes comptes, avec « créées » à 0."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Import'
+              example:
+                id: IMP-0042
+                fichier: temps.csv
+                type: temps
+                importe_le: '2026-12-24T08:05:00+00:00'
+                auteur_id: U09
+                lignes_lues: 527
+                lignes_creees: 12
+                lignes_mises_a_jour: 509
+                lignes_rejetees: 6
+                rejets:
+                  - { ligne: 118, motif: 'Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu).' }
+                  - { ligne: 204, motif: 'Projet inconnu : P099. Anomalie créée, aucun objet créé.' }
+                lignes_absentes_signalees:
+                  - { cle: T-0311, motif: 'La ligne « T-0311 » figurait au précédent import et manque à celui-ci. Elle reste en base : un import ne supprime rien.' }
+        '400':
+          description: 'Requête illisible : un envoi multipart est attendu.'
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type: { type: string, description: "Identifiant du type d'erreur." }
+                  title: { type: string }
+                  status: { type: integer }
+                  detail: { type: string, description: "Message en français, utilisable à l'écran." }
+              example:
+                type: /erreurs/requete-invalide
+                title: 'Requête invalide'
+                status: 400
+                detail: 'Requête illisible : un envoi multipart est attendu.'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '403':
+          description: "Session valide, mais l'opération est réservée à un autre profil."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/acces-refuse
+                title: 'Accès refusé'
+                status: 403
+        '422':
+          description: "Requête ou fichier refusés en bloc (fichier ou type manquant, type inconnu, colonnes manquantes, fichier vide ou trop gros). Rien n'est enregistré. Une ligne en erreur, elle, ne provoque pas de 422 : elle figure dans `rejets`."
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type: { type: string, description: "Identifiant du type d'erreur." }
+                  title: { type: string }
+                  status: { type: integer }
+                  detail: { type: string, description: "Message en français, utilisable à l'écran." }
+                  violations: { type: array, items: { type: object, properties: { propertyPath: { type: string }, message: { type: string } } } }
+              example:
+                type: /erreurs/validation
+                title: 'Données refusées'
+                status: 422
+                detail: 'Colonnes manquantes : valide.'
+                violations:
+                  - { propertyPath: fichier, message: 'Colonnes manquantes : valide.' }
+      summary: "Dépose un fichier CSV et l'importe (FR-026)."
+      description: |-
+        Dépose un CSV au format de docs/03-donnees.md (UTF-8, séparateur « ; », décimales avec un point, dates AAAA-MM-JJ, semaine désignée par son lundi). Une ligne déjà connue est mise à jour, jamais dupliquée ; une ligne en erreur est rejetée et listée, les autres sont importées ; un identifiant inconnu crée une anomalie, pas un objet ; rien n'est supprimé.
+
+        Authentification : session du directeur, ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401 ; pour un chef de projet : 403.
+      parameters: []
+      requestBody:
+        description: 'The new Import resource'
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - fichier
+                - type
+              properties:
+                fichier:
+                  type: string
+                  format: binary
+                  description: 'CSV UTF-8, séparateur « ; », 5 Mo au plus.'
+                type:
+                  type: string
+                  enum: [collaborateurs, projets, temps]
+                  description: "Nature du fichier, qui détermine ses colonnes et sa clé d'unicité (docs/03)."
+            example:
+              fichier: '(contenu de temps.csv)'
+              type: temps
+        required: true
+      security:
+        -
+          session: []
+  '/api/imports/{id}':
+    get:
+      operationId: api_imports_id_get
+      tags:
+        - Import
+      responses:
+        '200':
+          description: "Compte rendu d'un import déjà effectué (date, auteur, lignes, rejets)."
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Import'
+              example:
+                id: IMP-0042
+                fichier: temps.csv
+                type: temps
+                importe_le: '2026-12-24T08:05:00+00:00'
+                auteur_id: U09
+                lignes_lues: 527
+                lignes_creees: 12
+                lignes_mises_a_jour: 509
+                lignes_rejetees: 6
+                rejets:
+                  - { ligne: 118, motif: 'Colonne « semaine_du » : date invalide « 2026-13-45 » (AAAA-MM-JJ attendu).' }
+                  - { ligne: 204, motif: 'Projet inconnu : P099. Anomalie créée, aucun objet créé.' }
+                lignes_absentes_signalees:
+                  - { cle: T-0311, motif: 'La ligne « T-0311 » figurait au précédent import et manque à celui-ci. Elle reste en base : un import ne supprime rien.' }
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '403':
+          description: "Session valide, mais l'opération est réservée à un autre profil."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/acces-refuse
+                title: 'Accès refusé'
+                status: 403
+        '404':
+          description: 'Aucun import ne porte cet identifiant.'
+          content:
+            application/problem+json:
+              schema:
+                type: object
+                properties:
+                  type: { type: string, description: "Identifiant du type d'erreur." }
+                  title: { type: string }
+                  status: { type: integer }
+                  detail: { type: string, description: "Message en français, utilisable à l'écran." }
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+                detail: 'Aucun import ne porte cet identifiant.'
+      summary: "Date, auteur, lignes et rejets d'un import (FR-024)."
+      description: |-
+        Relit le compte rendu d'un import. L'identifiant est celui renvoyé par `POST /api/imports`, par exemple `IMP-0042`.
+
+        Authentification : session du directeur, ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401 ; pour un chef de projet : 403.
+      parameters:
+        -
+          name: id
+          in: path
+          description: "Référence de l'import, par exemple `IMP-0042`."
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+      security:
+        -
+          session: []
+  /api/logout:
+    post:
+      operationId: api_logout_post
+      tags:
+        - Logout
+      responses:
+        '204':
+          description: 'Logout resource created'
+          links: {}
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+      summary: 'Ferme la session.'
+      description: |-
+        Invalide la session côté serveur. Répond 204, sans corps.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters: []
+      security:
+        -
+          session: []
+  /api/login:
+    post:
+      operationId: api_login_post
+      tags:
+        - Me
+      responses:
+        '200':
+          description: 'Me resource created'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+              example:
+                id: U01
+                role: chef_de_projet
+                collaborateur_id: C01
+                droits:
+                  projets_visibles: les_siens
+                  cout_journalier: false
+                  finances_entite: false
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Me.jsonld'
+          links: {}
+        '400':
+          description: 'Requête illisible ou incomplète.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/requete-invalide
+                title: 'Requête invalide'
+                status: 400
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Identifiants invalides'
+                status: 401
+        '429':
+          description: 'Trop de connexions échouées : attendre `retry_after` secondes.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/trop-de-tentatives
+                title: 'Trop de tentatives'
+                status: 429
+                retry_after: 900
+      summary: 'Ouvre une session.'
+      description: |-
+        Vérifie l'adresse et le mot de passe d'un compte local et ouvre une session, portée par un cookie HttpOnly que les autres opérations réutilisent. Au-delà de cinq échecs, la connexion est refusée pendant un temps (NFR-008). Répond le profil et les droits effectifs.
+
+        Authentification : aucune, c'est cette opération qui ouvre la session.
+      parameters: []
+      requestBody:
+        description: 'The new Me resource'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Me.LoginCredentials'
+            example:
+              email: camille.roux@example.invalid
+              password: mot-de-passe-fictif
+          application/ld+json:
+            schema:
+              $ref: '#/components/schemas/Me.LoginCredentials'
+        required: true
+      security: []
+  /api/me:
+    get:
+      operationId: api_me_get
+      tags:
+        - Me
+      responses:
+        '200':
+          description: 'Me resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Me'
+              example:
+                id: U01
+                role: chef_de_projet
+                collaborateur_id: C01
+                droits:
+                  projets_visibles: les_siens
+                  cout_journalier: false
+                  finances_entite: false
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Me.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+      summary: 'Profil courant et droits effectifs.'
+      description: |-
+        Les droits viennent de la table de droits (docs/01), jamais d'une copie : ils disent ce que les autres opérations accepteront.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters: []
+      security:
+        -
+          session: []
+  '/api/projets/{id}':
+    get:
+      operationId: api_projets_id_get
+      tags:
+        - Projet
+      responses:
+        '200':
+          description: 'Projet resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Projet'
+              example:
+                id: P001
+                nom: 'Portail adhérents'
+                client: 'Mutuelle Armor'
+                type: Forfait
+                chef_de_projet_id: C01
+                jours_vendus: 320.0
+                montant_contrat: 204800.0
+                statut: actif
+                prochain_jalon:
+                  libelle: 'Recette usager'
+                  date: '2027-02-05'
+                indicateurs:
+                  consomme: 214.0
+                  reste_a_faire: 146.0
+                  atterrissage: { calculable: true, valeur: 360.0, unite: jours }
+                  derive: { calculable: true, valeur: 12.5, unite: pourcent }
+                  avancement: { calculable: true, valeur: 59.44, unite: pourcent }
+                  ca_produit: { calculable: true, valeur: 121742.22, unite: euros }
+                  marge_vendue: { calculable: true, valeur: 35.94, unite: pourcent }
+                  marge_terminaison: { calculable: true, valeur: 27.93, unite: pourcent }
+                  marge_perdue: { calculable: true, valeur: 16400.0, unite: euros }
+                  facture: 122880.0
+                  statut_minimal: vert
+                  demandes: []
+                  statut_calcule: { statut: rouge, libelle: Critique, depuis: '2027-01-18', critere_declencheur: derive, motifs: [{ critere: derive, libelle: Dérive, statut: rouge, valeur: 12.5, seuil: 10.0, unite: '%', texte: 'Dérive : +12,5 % pour un seuil critique de 10 %.' }, { critere: ecart_marge, libelle: 'Écart entre marge vendue et marge à terminaison', statut: rouge, valeur: 8.01, seuil: 8.0, unite: points, texte: 'Écart entre marge vendue et marge à terminaison : 8,01 points pour un seuil critique de 8 points.' }], relances: [], non_evaluables: [] }
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Projet.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '404':
+          description: "La ressource n'existe pas, ou n'est pas visible pour ce profil : les deux cas ont la même réponse."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+      summary: "Détail d'un projet et de ses indicateurs."
+      description: |-
+        Vendu, consommé, reste à faire, atterrissage, marges, et statut calculé avec ses motifs. Un chiffre qui ne peut pas être calculé vaut `calculable: false` avec son motif, jamais zéro. Un projet inexistant et un projet d'un autre chef de projet répondent le même 404.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Identifiant du projet, par exemple `P001`.'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+      security:
+        -
+          session: []
+  /api/projets:
+    get:
+      operationId: api_projets_get
+      tags:
+        - Projets
+      responses:
+        '200':
+          description: 'Projets resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Projets'
+              example:
+                membres:
+                  - { id: P002, nom: 'Refonte intranet', client: 'Groupe Valmer', type: Forfait, chef_de_projet_id: C01, jours_vendus: 180.0, montant_contrat: 113400.0, statut: actif, prochain_jalon: { libelle: 'Version bêta', date: '2027-01-29' }, indicateurs: { statut_calcule: { statut: orange, libelle: 'À surveiller', depuis: '2027-01-18', critere_declencheur: derive, motifs: [{ critere: derive, libelle: Dérive, statut: orange, valeur: 5.56, seuil: 5.0, unite: '%', texte: 'Dérive : +5,6 % pour un seuil à surveiller de 5 %.' }, { critere: ecart_marge, libelle: 'Écart entre marge vendue et marge à terminaison', statut: orange, valeur: 3.62, seuil: 3.0, unite: points, texte: 'Écart entre marge vendue et marge à terminaison : 3,62 points pour un seuil à surveiller de 3 points.' }], relances: [], non_evaluables: [] } } }
+                total: 1
+                page: 1
+                par_page: 25
+                totaux:
+                  jours_vendus: 180.0
+                  montant_contrat: 113400.0
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Projets.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+      summary: 'Liste les projets visibles.'
+      description: |-
+        Un chef de projet reçoit les siens, le directeur tous les projets. Chaque projet porte son statut calculé et ses motifs (`indicateurs.statut_calcule`), les mêmes que sur sa fiche. `q` restreint la liste par nom ou client, comme la recherche de l'écran : il ne peut jamais élargir la liste visible, et `total` et `totaux` portent sur les lignes retournées.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters:
+        -
+          name: page
+          in: query
+          description: 'Numéro de page, à partir de 1.'
+          required: false
+          deprecated: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+          style: form
+          explode: true
+        -
+          name: q
+          in: query
+          description: "Recherche par nom de projet ou client, comme le champ de la barre du haut. Elle restreint la liste visible, jamais ne l'élargit ; `total` et `totaux` suivent les lignes retournées."
+          required: false
+          deprecated: false
+          schema:
+            type: string
+          style: form
+          explode: true
+        -
+          name: par_page
+          in: query
+          description: 'Taille de page (25 par défaut, 100 au plus).'
+          required: false
+          deprecated: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+          style: form
+          explode: true
+      security:
+        -
+          session: []
+  /api/couts/total:
+    get:
+      operationId: api_coutstotal_get
+      tags:
+        - TotalCout
+      responses:
+        '200':
+          description: 'TotalCout resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TotalCout'
+              example:
+                montant: 87740.0
+                masque: false
+                motif: null
+                jours: 214.0
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/TotalCout.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '404':
+          description: "La ressource n'existe pas, ou n'est pas visible pour ce profil : les deux cas ont la même réponse."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+      summary: 'Total du coût des jours passés.'
+      description: |-
+        Somme des jours par le coût du profil sur les projets visibles, restreinte par les filtres. Si le total permettrait de déduire le coût d'une personne, `montant` vaut null, `masque` vaut true et `motif` dit pourquoi : ce n'est pas une erreur. Un filtre `projet` sur un projet invisible répond 404.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters:
+        -
+          name: projet
+          in: query
+          description: "Identifiant d'un projet."
+          required: false
+          deprecated: false
+          schema:
+            type: string
+          style: form
+          explode: true
+        -
+          name: site
+          in: query
+          description: 'Site des collaborateurs.'
+          required: false
+          deprecated: false
+          schema:
+            type: string
+          style: form
+          explode: true
+        -
+          name: profil
+          in: query
+          description: 'Profil des collaborateurs.'
+          required: false
+          deprecated: false
+          schema:
+            type: string
+          style: form
+          explode: true
+        -
+          name: collaborateur
+          in: query
+          description: "Identifiant d'un collaborateur."
+          required: false
+          deprecated: false
+          schema:
+            type: string
+          style: form
+          explode: true
+      security:
+        -
+          session: []
+components:
+  schemas:
+    Anomalies:
+      type: object
+      description: "Les anomalies d'un import : type, niveau, ligne ou clé, et message qui nomme la donnée à corriger."
+      properties:
+        import:
+          type: string
+        fichier:
+          type: string
+        type:
+          type: string
+        total:
+          type: integer
+        bloquantes:
+          type: integer
+        tolerees:
+          type: integer
+        par_type:
+          type: array
+          items: {}
+        membres:
+          type: array
+          items: {}
+    Anomalies.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            import:
+              type: string
+            fichier:
+              type: string
+            type:
+              type: string
+            total:
+              type: integer
+            bloquantes:
+              type: integer
+            tolerees:
+              type: integer
+            par_type:
+              type: array
+              items: {}
+            membres:
+              type: array
+              items: {}
+      description: "Les anomalies d'un import : type, niveau, ligne ou clé, et message qui nomme la donnée à corriger."
+    ConstraintViolation:
+      type: object
+      description: 'Unprocessable entity'
+      properties:
+        status:
+          default: 422
+          type: integer
+        violations:
+          type: array
+          items:
+            type: object
+            properties:
+              propertyPath:
+                type: string
+                description: 'The property path of the violation'
+              message:
+                type: string
+                description: 'The message associated with the violation'
+              code:
+                type: string
+                description: 'The code of the violation'
+              hint:
+                type: string
+                description: 'An extra hint to understand the violation'
+              payload:
+                type: object
+                additionalProperties: true
+                description: 'The serialized payload of the violation'
+            required:
+              - propertyPath
+              - message
+        detail:
+          readOnly: true
+          type: string
+        type:
+          readOnly: true
+          type: string
+        title:
+          readOnly: true
+          type:
+            - string
+            - 'null'
+        instance:
+          readOnly: true
+          type:
+            - string
+            - 'null'
+    CoutsProfils:
+      type: object
+      description: 'Coût journalier par profil. Directeur seulement : 403 pour un chef de projet.'
+      properties:
+        profils:
+          type: array
+          items:
+            type: object
+            properties:
+              profil:
+                type: string
+              cout_journalier:
+                type: number
+              valable_a_partir_du:
+                type: string
+                format: date
+    CoutsProfils.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            profils:
+              type: array
+              items: {}
+      description: 'Coût journalier par profil. Directeur seulement : 403 pour un chef de projet.'
+    Error:
+      type: object
+      description: 'A representation of common errors.'
+      properties:
+        title:
+          readOnly: true
+          description: 'A short, human-readable summary of the problem.'
+          type:
+            - string
+            - 'null'
+        detail:
+          readOnly: true
+          description: 'A human-readable explanation specific to this occurrence of the problem.'
+          type:
+            - string
+            - 'null'
+        status:
+          type:
+            - integer
+            - 'null'
+          examples:
+            - 404
+          default: 400
+        instance:
+          readOnly: true
+          description: 'A URI reference that identifies the specific occurrence of the problem. It may or may not yield further information if dereferenced.'
+          type:
+            - string
+            - 'null'
+        type:
+          readOnly: true
+          description: 'A URI reference that identifies the problem type'
+          type: string
+    HydraItemBaseSchema:
+      type: object
+      properties:
+        '@context':
+          oneOf:
+            -
+              type: string
+            -
+              type: object
+              properties:
+                '@vocab':
+                  type: string
+                hydra:
+                  type: string
+                  enum: ['http://www.w3.org/ns/hydra/core#']
+              required:
+                - '@vocab'
+                - hydra
+              additionalProperties: true
+        '@id':
+          type: string
+        '@type':
+          type: string
+      required:
+        - '@id'
+        - '@type'
+    Import:
+      type: object
+      description: "Import d'un fichier CSV : lignes lues, créées, mises à jour, rejetées, et lignes absentes signalées."
+      properties:
+        id:
+          example: IMP-0042
+          type: string
+        fichier:
+          example: temps.csv
+          type: string
+        type:
+          example: temps
+          type: string
+        importe_le:
+          type: string
+          format: date-time
+        auteur_id:
+          example: U09
+          type: string
+        lignes_lues:
+          type: integer
+        lignes_creees:
+          type: integer
+        lignes_mises_a_jour:
+          type: integer
+        lignes_rejetees:
+          type: integer
+        rejets:
+          type: array
+          items:
+            type: object
+            properties:
+              ligne:
+                type: integer
+              motif:
+                type: string
+        lignes_absentes_signalees:
+          type: array
+          items:
+            type: object
+            properties:
+              cle:
+                type: string
+              motif:
+                type: string
+    Me:
+      type: object
+      description: 'Profil courant et droits effectifs.'
+      properties:
+        droits:
+          type: object
+          properties:
+            projets_visibles:
+              type: string
+              enum:
+                - tous
+                - les_siens
+                - aucun
+            cout_journalier:
+              type: boolean
+            finances_entite:
+              type: boolean
+        id:
+          type: string
+        role:
+          type: string
+        collaborateur_id:
+          type:
+            - string
+            - 'null'
+    Me.LoginCredentials:
+      type: object
+      description: 'Ouvre une session (cookie HttpOnly). 401 si les identifiants sont invalides, 429 après trop de tentatives.'
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+    Me.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              type: string
+            role:
+              type: string
+            collaborateur_id:
+              type:
+                - string
+                - 'null'
+            droits:
+              type: array
+              items: {}
+      description: 'Profil courant et droits effectifs.'
+    Projet:
+      type: object
+      description: "Un projet. 404 si le projet n'existe pas ou n'est pas le vôtre."
+      properties:
+        prochain_jalon:
+          type: object
+          properties:
+            libelle:
+              type: string
+            date:
+              type: string
+              format: date
+        indicateurs:
+          oneOf:
+            -
+              $ref: '#/components/schemas/Indicateurs'
+            -
+              type: 'null'
+        id:
+          type: string
+        nom:
+          type: string
+        client:
+          type: string
+        type:
+          type: string
+        chef_de_projet_id:
+          type: string
+        jours_vendus:
+          type:
+            - number
+            - 'null'
+        montant_contrat:
+          type: number
+        statut:
+          type: string
+    Projet.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              type: string
+            nom:
+              type: string
+            client:
+              type: string
+            type:
+              type: string
+            chef_de_projet_id:
+              type: string
+            jours_vendus:
+              type:
+                - number
+                - 'null'
+            montant_contrat:
+              type: number
+            statut:
+              type: string
+            prochain_jalon:
+              type: array
+              items: {}
+            indicateurs:
+              type:
+                - array
+                - 'null'
+              items: {}
+      description: "Un projet. 404 si le projet n'existe pas ou n'est pas le vôtre."
+    Projets:
+      type: object
+      description: 'Les projets visibles : les siens pour un chef de projet, tous pour le directeur.'
+      properties:
+        membres:
+          type: array
+          items:
+            $ref: '#/components/schemas/Projet'
+        totaux:
+          type: object
+          properties:
+            jours_vendus:
+              type: number
+            montant_contrat:
+              type: number
+        total:
+          type: integer
+        page:
+          type: integer
+        par_page:
+          type: integer
+    Projets.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            membres:
+              type: array
+              items: {}
+            total:
+              type: integer
+            page:
+              type: integer
+            par_page:
+              type: integer
+            totaux:
+              type: array
+              items: {}
+      description: 'Les projets visibles : les siens pour un chef de projet, tous pour le directeur.'
+    TotalCout:
+      type: object
+      description: "Total du coût des jours passés, masqué s'il permettrait de déduire le coût d'une personne."
+      properties:
+        montant:
+          type:
+            - number
+            - 'null'
+        masque:
+          type: boolean
+        motif:
+          type:
+            - string
+            - 'null'
+        jours:
+          type: number
+    TotalCout.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            montant:
+              type:
+                - number
+                - 'null'
+            masque:
+              type: boolean
+            motif:
+              type:
+                - string
+                - 'null'
+            jours:
+              type: number
+      description: "Total du coût des jours passés, masqué s'il permettrait de déduire le coût d'une personne."
+    Probleme:
+      type: object
+      description: "Erreur au format RFC 9457 (`application/problem+json`). `type` est un identifiant stable ; `title` et `detail` sont en français ; aucune trace d'exécution."
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          example: /erreurs/introuvable
+        title:
+          type: string
+        status:
+          type: integer
+        detail:
+          type: string
+        violations:
+          type: array
+          items:
+            type: object
+            properties:
+              propertyPath:
+                type: string
+              message:
+                type: string
+              code:
+                type:
+                  - string
+                  - 'null'
+        retry_after:
+          type: integer
+          description: 'Secondes à attendre avant de réessayer (429).'
+    Chiffre:
+      type: object
+      description: 'Un indicateur. Non calculable : `calculable` vaut false, `valeur` null et `motif` dit ce qui manque.'
+      required:
+        - calculable
+        - valeur
+        - unite
+      properties:
+        calculable:
+          type: boolean
+        valeur:
+          type:
+            - number
+            - 'null'
+        unite:
+          type: string
+          enum:
+            - jours
+            - pourcent
+            - euros
+        motif:
+          type:
+            - string
+            - 'null'
+    Motif:
+      type: object
+      description: "Un critère du statut, avec sa valeur, son seuil et la phrase affichée à l'écran."
+      properties:
+        critere:
+          type: string
+          example: derive
+        libelle:
+          type: string
+        statut:
+          type:
+            - string
+            - 'null'
+          enum:
+            - rouge
+            - orange
+            - vert
+            - null
+        valeur:
+          type:
+            - number
+            - 'null'
+        seuil:
+          type:
+            - number
+            - 'null'
+        unite:
+          type: string
+        texte:
+          type: string
+    StatutCalcule:
+      type: object
+      description: 'Statut du projet, calculé à la lecture à partir des six critères de docs/02. `motifs` : critères qui pèsent ; `relances` : données à actualiser ; `non_evaluables` : critères sans donnée.'
+      properties:
+        statut:
+          type: string
+          enum:
+            - rouge
+            - orange
+            - vert
+        libelle:
+          type: string
+          example: Critique
+        depuis:
+          type: string
+          format: date
+          description: 'Jour du premier calcul donnant ce statut.'
+        critere_declencheur:
+          type:
+            - string
+            - 'null'
+        motifs:
+          type: array
+          items:
+            $ref: '#/components/schemas/Motif'
+        relances:
+          type: array
+          items:
+            $ref: '#/components/schemas/Motif'
+        non_evaluables:
+          type: array
+          items:
+            $ref: '#/components/schemas/Motif'
+    Indicateurs:
+      type: object
+      description: 'Chiffres calculés à la lecture. Sur `GET /api/projets`, seul `statut_calcule` est présent.'
+      properties:
+        consomme:
+          type: number
+        reste_a_faire:
+          type:
+            - number
+            - 'null'
+        atterrissage:
+          $ref: '#/components/schemas/Chiffre'
+        derive:
+          $ref: '#/components/schemas/Chiffre'
+        avancement:
+          $ref: '#/components/schemas/Chiffre'
+        ca_produit:
+          $ref: '#/components/schemas/Chiffre'
+        marge_vendue:
+          $ref: '#/components/schemas/Chiffre'
+        marge_terminaison:
+          $ref: '#/components/schemas/Chiffre'
+        marge_perdue:
+          $ref: '#/components/schemas/Chiffre'
+        facture:
+          type: number
+        statut_minimal:
+          type: string
+        demandes:
+          type: array
+          items:
+            type: string
+        statut_calcule:
+          $ref: '#/components/schemas/StatutCalcule'
+  responses: {}
+  parameters: {}
+  examples: {}
+  requestBodies: {}
+  headers: {}
+  securitySchemes:
+    session:
+      type: apiKey
+      description: 'Session ouverte par `POST /api/login`. Le cookie est HttpOnly et SameSite=Lax.'
+      name: PHPSESSID
+      in: cookie
+security: []
+tags:
+  -
+    name: Anomalies
+    description: |-
+      INT-01, FR-023: GET /api/anomalies?import=IMP-0042, the anomaly report of one import. The screen of
+      the report reads the same AnomalyReport, so the two channels cannot disagree.
+  -
+    name: Import
+    description: "Import d'un fichier CSV : lignes lues, créées, mises à jour, rejetées, et lignes absentes signalées."
+  -
+    name: TotalCout
+    description: |-
+      GET /api/couts/total (NFR-006). Σ jours × coût du profil over the visible projects, narrowed by
+      the filters. When the filtered total would reveal one person's cost, `montant` is null,
+      `masque` is true and `motif` says why.
+  -
+    name: Logout
+    description: 'POST /api/logout: ends the session on the server side (api.md, "Authentification").'
+  -
+    name: Me
+    description: |-
+      GET /api/me, and the answer of POST /api/login (api.md, "Authentification"). The rights are
+      read from the access policy, never restated here.
+
+      Properties are snake_case on purpose: they are the names of the JSON contract.
+  -
+    name: CoutsProfils
+    description: 'GET /api/couts-profils: the daily cost by profile, the most sensitive figure, director only.'
+  -
+    name: Projets
+    description: |-
+      GET /api/projets. A project manager receives only their own projects, and `totaux` covers
+      exactly the projects of `total`: the filter is applied before the sums, never after.
+  -
+    name: Projet
+    description: 'GET /api/projets/{id}. Not found and not visible are the same 404 (api.md).'
+webhooks: {}

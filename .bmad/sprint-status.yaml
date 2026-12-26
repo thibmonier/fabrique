@@ -798,7 +798,7 @@ stories:
 cross_cutting_tasks:
   TASK-071:
     title: "La CI echoue si le contrat OpenAPI diverge du code"
-    status: to-do
+    status: done
     sprint_id: "sprint-2-statuts_et_explication"
     estimated_hours: 3
   TASK-037:
