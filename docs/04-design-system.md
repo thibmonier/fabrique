@@ -119,6 +119,7 @@ s'applique : la conception fonctionnelle tranche, et la maquette suit.
 | 26/12/2026 | Liste des projets | La colonne « Atterrissage » écrit « — j » pour une valeur non calculable, au lieu de « non calculable » | Mesuré par `ProjectListScreenTest`, marqué incomplet, à arbitrer |
 | 26/12/2026 | Les quatre écrans | Les contrastes sans texte ne sont pas testés (bordures de champs, WCAG 1.4.11), mesurés à 3,19:1 en clair par la maquette | Test à écrire |
 | 26/12/2026 | Liste des projets | Le code rend cinq colonnes là où la maquette validée en porte onze (écarts L3, L4, L5, L6, L11) | Spécifié dans PRJ-01 et US-009 ; page partielle acceptée, le reste est du travail de sprint 4 |
+| 26/12/2026 | Tous les écrans | La page empilait ses cartes sans composition, et une rangée de six cartes laissait 27 % de vide | **Clos le 26/12/2026** : grille unique, quatre cartes décidées (US-035) |
 | 26/12/2026 | Fiche projet | Le code rend six cartes sans Facturé ni Avancement, et ni graphiques, ni échéancier, ni notes, ni bouton de point (écarts R3, R4) | Spécifié dans US-010 ; morceaux portés par US-012, US-017, US-018, US-021 |
 | 26/12/2026 | Saisie du reste à faire | Le lot se saisit en texte libre, sans préremplissage ni total (écart R1) | Spécifié dans US-011 : liste fermée, prérempli, total. À coder |
 | 26/12/2026 | Échéancier | Le montant du contrat n'est pas affiché (écart E3) | Spécifié dans US-012. À coder |
@@ -176,6 +177,39 @@ libellé ou une forme.
 | Rouge | Critique | Losange | Seuil critique franchi |
 | Orange | À surveiller | Triangle | Seuil d'attention franchi |
 | Vert | Sous contrôle | Rond | Aucun seuil franchi |
+
+## Composition
+
+Une page se compose de régions, pas d'une pile verticale. Trois règles, déclarées une
+seule fois dans la feuille de style et partagées par tous les écrans.
+
+| Règle | Valeur | Pourquoi |
+| --- | --- | --- |
+| Rangée d'indicateurs | Colonnes de 220 px au minimum, qui remplissent la largeur | Quatre cartes tiennent sur une ligne pleine ; trois aussi, sans trou à droite |
+| Carte à hauteur de contenu | `align-items: start` | Sans lui, la grille étire chaque carte à la plus haute de sa rangée : 27 % de vide mesuré le 26/12/2026 |
+| Deux tiers / un tiers | `2fr` et `1fr`, repli en une colonne sous 1100 px | La découpe des maquettes validées le 24/12/2026 |
+
+Une carte d'indicateur seule est bornée à 360 px : un chiffre unique étalé sur toute la
+largeur se lit comme une erreur, pas comme une emphase. Sous 640 px, la rangée passe à une
+colonne et aucune page ne défile latéralement, tableaux exceptés.
+
+Les classes `figures`, `kpis`, `billing-figures` partagent la même déclaration : une
+composition se change à un seul endroit, comme une règle de calcul.
+
+## Titres : constat ou description
+
+**Un titre de page et un titre de graphique énoncent un constat**, chiffré quand il y a un
+chiffre : « Il manque 23 j de staffing sur 8 semaines », « 3 alertes sur vos 4 projets ».
+Un écran sans rien à signaler le dit tout de même : « Aucune échéance en retard ». Le
+chiffre vient du calcul, jamais d'un texte figé.
+
+**Un titre de carte posée sur un tableau reste descriptif** : « Mes projets (12) », « Les
+12 projets actifs ». Il nomme ce que la carte contient ; le constat est déjà en haut de la
+page et ne se répète pas.
+
+Cette distinction manquait le 26/12/2026, et son absence a produit le même jour deux
+corrections opposées : des titres-constats retirés de cartes de tableau, et des titres de
+page laissés à l'état d'étiquette.
 
 ## Typographie et espacements
 

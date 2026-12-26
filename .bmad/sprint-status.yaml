@@ -754,22 +754,26 @@ stories:
         note: "Story created"
 # Taches transverses : rattachees a aucune story, cle racine du schema.
   US-035:
-    title: "Une grille unique, des cartes a la taille de leur contenu"
-    status: ready-for-dev
-    story_points: 5
+    title: "Une grille unique, et la fiche qui l'habite : quatre cartes decidees"
+    status: review
+    story_points: 8
     epic_id: "EPIC-002"
     priority: "must"
     tasks:
-      total: 6
-      completed: 0
-      list: [TASK-103, TASK-104, TASK-105, TASK-106, TASK-107, TASK-108]
+      total: 10
+      completed: 10
+      list: [TASK-103, TASK-104, TASK-105, TASK-106, TASK-107, TASK-108, TASK-125, TASK-126, TASK-127, TASK-128]
       status:
-        TASK-103: to-do
-        TASK-104: to-do
-        TASK-105: to-do
-        TASK-106: to-do
-        TASK-107: to-do
-        TASK-108: to-do
+        TASK-103: done
+        TASK-104: done
+        TASK-105: done
+        TASK-106: done
+        TASK-107: done
+        TASK-108: done
+        TASK-125: done
+        TASK-126: done
+        TASK-127: done
+        TASK-128: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -802,34 +806,6 @@ stories:
         TASK-114: to-do
         TASK-115: to-do
         TASK-116: to-do
-    acceptance_criteria:
-      total: 5
-      validated: 0
-    blocked_reason: null
-    history:
-      - from: "none"
-        to: "backlog"
-        at: "2026-12-26T16:40:03Z"
-        note: "Story created for sprint 4, visual reconvergence"
-      - from: "backlog"
-        to: "ready-for-dev"
-        at: "2026-12-26T16:40:03Z"
-        note: "Selected for sprint 4"
-  US-037:
-    title: "La fiche porte les quatre cartes decidees"
-    status: ready-for-dev
-    story_points: 3
-    epic_id: "EPIC-002"
-    priority: "must"
-    tasks:
-      total: 4
-      completed: 0
-      list: [TASK-125, TASK-126, TASK-127, TASK-128]
-      status:
-        TASK-125: to-do
-        TASK-126: to-do
-        TASK-127: to-do
-        TASK-128: to-do
     acceptance_criteria:
       total: 5
       validated: 0

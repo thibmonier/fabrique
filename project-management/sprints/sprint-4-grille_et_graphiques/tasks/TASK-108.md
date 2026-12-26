@@ -20,10 +20,10 @@ capturé dans les deux thèmes et comparé à sa maquette de référence, écart
 
 ## Critères de validation
 
-- [ ] Les six écrans capturés en clair et en sombre
-- [ ] Chaque écart est nommé, daté, et rangé en « corriger » ou « accepter »
-- [ ] Aucun écart n'est corrigé en silence
+- [x] Les six écrans capturés en clair et en sombre
+- [x] Chaque écart est nommé, daté, et rangé en « corriger » ou « accepter »
+- [x] Aucun écart n'est corrigé en silence
 
 ## Scénarios d'acceptation couverts
 
-Une rangée d'indicateurs sans trou · Deux colonnes inégales
+Une rangée d'indicateurs sans trou

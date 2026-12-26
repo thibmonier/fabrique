@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Type | `[BE] Backend` |
-| User story | US-037 |
+| User story | US-035 |
 | Estimation | 4 h |
 | Dépend de | TASK-125 |
 | Créée le | 2026-12-26 |
@@ -23,10 +23,10 @@ l'échéancier livré par US-012. Les deux grandeurs rejoignent le service de la
 
 ## Critères de validation
 
-- [ ] L'avancement est calculé dans `src/Pilotage`, test avant code
-- [ ] Non calculable quand l'atterrissage ne l'est pas, avec son motif
-- [ ] Exposé par l'API et décrit dans OpenAPI
-- [ ] Le facturé appelle le service de US-012, il ne le recopie pas
+- [x] L'avancement est calculé dans `src/Pilotage`, test avant code
+- [x] Non calculable quand l'atterrissage ne l'est pas, avec son motif
+- [x] Exposé par l'API et décrit dans OpenAPI
+- [x] Le facturé appelle le service de US-012, il ne le recopie pas
 
 ## Scénarios d'acceptation couverts
 

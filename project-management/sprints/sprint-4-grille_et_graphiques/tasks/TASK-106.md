@@ -27,10 +27,10 @@ des cartes de tableau ; elle ne visait pas les titres de page.
 
 ## Critères de validation
 
-- [ ] Chaque titre de page énonce un fait, chiffré quand il y en a un
-- [ ] Un écran sans rien à signaler a tout de même un titre qui le dit
-- [ ] Les titres de carte posée sur un tableau restent descriptifs
-- [ ] Les chiffres des titres viennent du calcul, jamais d'un texte figé
+- [x] Chaque titre de page énonce un fait, chiffré quand il y en a un
+- [x] Un écran sans rien à signaler a tout de même un titre qui le dit
+- [x] Les titres de carte posée sur un tableau restent descriptifs
+- [x] Les chiffres des titres viennent du calcul, jamais d'un texte figé
 
 ## Scénarios d'acceptation couverts
 
