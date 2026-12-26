@@ -70,7 +70,7 @@ Scénario: Aucune échéance
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Tableau des échéances, alerte liée à l'action |
+| Interface | Tableau des échéances, alerte liée à l'action, conforme à echeancier-projet.html et echeancier-projet-sombre.html |
 | API | GET /api/projets/{id}/echeances |
 | Persistance | Clé (projet_id, libelle, date_prevue), index sur (projet_id, date_prevue) |
 

@@ -71,7 +71,7 @@ Scénario: Aucune affectation
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Vue hebdomadaire, ferme et provisoire distingués visuellement |
+| Interface | Vue hebdomadaire, ferme et provisoire distingués visuellement, conforme à staffing-projet.html et staffing-projet-sombre.html |
 | API | GET /api/projets/{id}/staffing |
 | Persistance | Index sur (semaine_du, statut) de la table affectation |
 

@@ -72,7 +72,7 @@ Scénario: Saisie concurrente
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Champ nombre par lot, recalcul visible sans rechargement |
+| Interface | Champ nombre par lot, recalcul visible sans rechargement, conforme à saisie-reste-a-faire.html et saisie-reste-a-faire-sombre.html |
 | API | PUT /api/projets/{id}/lots/{lot}/reste-a-faire |
 | Persistance | Clé (projet_id, lot, date_saisie) ; auteur conservé |
 

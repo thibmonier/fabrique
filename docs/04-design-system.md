@@ -4,6 +4,111 @@ L'interface est un outil de gestion : navigation latérale sombre, barre supéri
 
 Les couleurs actuelles viennent des maquettes validées. Elles doivent pouvoir changer en modifiant seulement le fichier de thème.
 
+## Ordre de travail d'un écran
+
+Décision du Product Owner du 27/12/2026, après que quatre écrans du sprint 3 ont été codés
+sans référence. C'est une règle du projet, pas une préférence. Elle complète les règles déjà
+en place : analyse avant le code (règle 01), TDD (règle 07), changement minimal (règle 24),
+sécurité (règle 11), et les portes de `/bear-gate:check`.
+
+Un écran passe par cinq étapes, dans cet ordre. Chacune produit quelque chose d'écrit, et
+chacune est vérifiée par autre chose que la mémoire.
+
+| # | Étape | Produit | Ce qui la vérifie |
+| --- | --- | --- | --- |
+| 1 | **Conception fonctionnelle**, au regard des choix technologiques retenus | Story, critères d'acceptation Gherkin, critères par couche | `/bear-gate:check backlog` (INVEST), `docs/05` pour la pile |
+| 2 | **Conception UX/UI**, en accord avec la conception fonctionnelle | Maquette dans `design/maquettes/`, thème clair **et** sombre | `scripts/ci/check-mockup-coverage.php`, Definition of Ready |
+| 3 | **Développement et intégration de la maquette**, avec tests de vérification | Code, tests techniques, unitaires **et visuels** | PHPUnit, Panther dans les deux thèmes, PHPStan, Deptrac, couverture |
+| 4 | **Audit UX/UI** | Rapport d'audit, écarts datés | `/bear-uiux:audit`, `/bear-uiux:a11y-audit` |
+| 5 | **Audit technique et sécurité** | Rapport d'audit noté | `/bear-team:audit`, `/bear-symfony:check security` |
+
+### Étape 1 — la conception fonctionnelle précède l'UX
+
+Ce que l'écran doit permettre se décide avant son dessin, et **au regard de la pile retenue** :
+une interface qui se recalcule sans rechargement suppose Symfony UX et Live Components, un
+tri partageable suppose qu'il voyage dans l'adresse. Choisir le dessin avant d'avoir tranché
+cela fait dessiner un écran que la pile ne sait pas rendre.
+
+### Étape 2 — la maquette suit la conception, et non l'inverse
+
+**Tout écran nouveau existe d'abord en maquette**, en thème clair et en thème sombre, avant la
+première ligne de code de cet écran. Une maquette est un document HTML autonome qu'on ouvre
+dans un navigateur : styles en ligne, couleurs écrites en dur, aucune classe applicative. Elle
+ne se génère pas depuis le code livré.
+
+**Une maquette qui existe déjà n'est pas figée : elle s'adapte à la conception fonctionnelle.**
+Quand la story et la maquette divergent, c'est la maquette qu'on reprend, puis le code qui suit
+la maquette reprise. En cas de contradiction, la spécification l'emporte, et la contradiction
+se signale au lieu de se trancher en silence.
+
+- **La story nomme son fichier de maquette** dans son critère d'interface. Sans ce nom, la
+  story ne passe pas `ready-for-dev` : c'est un critère de Definition of Ready, il bloque
+  avant le code et non après.
+- Le contrôle `scripts/ci/check-mockup-coverage.php` vérifie que le fichier nommé existe, que
+  sa version sombre existe, et que les maquettes citées par le tableau ci-dessous sont sur le
+  disque. Il tourne en intégration continue, au même titre que la couverture des scénarios.
+- Une dérogation est **datée et motivée** dans ce contrôle. C'est de la dette rendue visible,
+  pas une excuse : retirer une ligne est la façon de la payer.
+
+### Étape 3 — les tests visuels font partie du développement
+
+L'intégration de la maquette se vérifie **dans un vrai navigateur, dans les deux thèmes**, pas
+à l'œil. `tests/Panther/` porte ces tests. Une story ne se ferme plus avec « conformité
+visuelle non vérifiée » : soit un test d'écran la vérifie, soit l'écart est inscrit, daté, dans
+le tableau des écarts enregistrés.
+
+### Étapes 4 et 5 — deux audits, pas un seul
+
+L'audit UX/UI et l'audit technique ne se remplacent pas. Le second note l'architecture, le
+code, les tests et la sécurité ; il ne dit rien de la lisibilité d'un chiffre ni du parcours
+au clavier. Les deux produisent des écarts datés.
+
+### Ce que ce document doit être
+
+**Il décrit des écrans, pas seulement des composants.** C'est ce qui manquait : un document qui
+ne parlait que de composants n'a permis à personne de voir que quatre écrans naissaient sans
+référence. Toute section nouvelle exige désormais soit une maquette, soit une décision datée du
+Product Owner — comme celle du 26/12/2026 sur le thème clair par défaut. Une section qui décrit
+du code déjà livré est un constat, et le dit.
+
+### Écran, maquette, story
+
+| Écran | Route | Maquette | Story |
+| --- | --- | --- | --- |
+| Connexion | `/connexion` | *aucune* | US-008 |
+| Accueil du chef de projet | `/accueil` | `accueil-chef-de-projet.html` + `-sombre` | US-023 |
+| Accueil du directeur | `/accueil` | `accueil-directeur.html` | US-025 |
+| Liste des projets | `/projets` | `dashboard-projets.html` | US-009 |
+| Fiche projet | `/projets/{id}` | `fiche-projet.html` + `-sombre` | US-010, US-005, US-006, US-007 |
+| Saisie du reste à faire | `/projets/{id}` | `saisie-reste-a-faire.html` + `-sombre` | US-011 |
+| Échéancier | `/echeancier`, `/echeancier/{id}` | `echeancier-projet.html` + `-sombre` | US-012 |
+| Staffing | `/staffing`, `/staffing/{id}` | `staffing-projet.html` + `-sombre` | US-013 |
+| Import et compte rendu | `/imports`, `/imports/{reference}` | *aucune* | US-003, US-004 |
+| Coûts par profil | `/couts-profils` | *aucune* | US-005 |
+| Point hebdomadaire | *à venir* | `point-hebdomadaire.html` | US-018, US-019, US-020, US-022, US-030 |
+| Dashboard Projets | *à venir* | `dashboard-projets.html` | US-014, US-015 |
+| Activité à 4 semaines | *à venir* | `dashboard-activite.html` **absente** | US-026 |
+| Fil de notes | *à venir* | *aucune* | US-021 |
+| Journal de coût du modèle | *à venir* | *aucune* | US-031 |
+| Page de santé | `/sante` | *sans objet, page technique* | US-001 |
+
+Les maquettes `dashboard-finance.html`, `dashboard-staffing.html` et
+`fiche-projet-sombre-graphiques-sombres.html` ne portent aucun écran du périmètre : la
+première et la deuxième sont des vues d'entité, la troisième est une variante de thème pour
+les graphiques (US-017).
+
+### Écarts enregistrés
+
+| Date | Écran | Écart | Décision |
+| --- | --- | --- | --- |
+| 26/12/2026 | Tous | L'application ouvre en thème clair même si le système est en sombre | Acceptée, `docs/01` l'emporte sur le comportement du sprint 2 |
+| 26/12/2026 | Fiche projet | Le scénario « les graphiques gardent leur fond clair » n'est pas testé : aucun graphique n'existe | Reporté à US-017 |
+| 27/12/2026 | Dashboard Projets | `dashboard-projets.html` n'a pas de version sombre, alors que la règle en exige une | À produire avant US-014 |
+| 27/12/2026 | Activité à 4 semaines | `dashboard-activite.html`, nommée par US-026, n'existe pas | US-026 bloquée jusqu'à sa création |
+| 27/12/2026 | Fil de notes, journal de coût | US-021 et US-031 portent un écran et ne nomment aucune maquette | Bloquées jusqu'à leur maquette |
+| 27/12/2026 | Page utile sans alerte | `accueil-chef-de-projet.html` ne montre aucun état sans alerte, que US-024 exige | À ajouter à la maquette avant US-024 |
+| 27/12/2026 | Connexion, import, coûts par profil | Écrans livrés aux sprints 1 et 2, avant la règle, sans maquette | Dérogation datée dans le contrôle ; maquettes à faire |
+
 ## Cadre commun
 
 Tous les écrans connectés partagent une coquille unique. Un écran qui la redéfinit
