@@ -33,7 +33,9 @@ final class ProjectSheetBuilderTest extends TestCase
     {
         $sheet = $this->sheet(sold: 320.0, facts: $this->facts('320', '146'));
 
-        self::assertSame(['320 j', '214 j', '146 j', '360 j'], $this->values($sheet));
+        self::assertSame(['360 j', '27,9 %', "0\u{00A0}€", '59,4 %'], $this->values($sheet), 'les quatre cartes validées, dans leur ordre');
+        // PRJ-02: sold, consumed and remaining are still shown, under the landing, as the mockup does.
+        self::assertSame('214 consommés + 146 restants, pour 320 vendus', $this->figure($sheet, 'atterrissage')->hint);
         self::assertSame('+12,5 %', $this->figure($sheet, 'atterrissage')->badge);
         self::assertSame('214 consommés + 146 restants, pour 320 vendus', $this->figure($sheet, 'atterrissage')->hint);
         self::assertSame([], $sheet->notices);
@@ -46,9 +48,9 @@ final class ProjectSheetBuilderTest extends TestCase
     {
         $sheet = $this->sheet(sold: 320.0, facts: $this->facts('320', null));
 
-        self::assertSame(['320 j', '214 j', null, null], $this->values($sheet));
-        self::assertSame(Reason::RemainingMissing->message(), $this->figure($sheet, 'reste')->hint);
         self::assertSame(Reason::RemainingMissing->message(), $this->figure($sheet, 'atterrissage')->hint);
+        self::assertNull($this->figure($sheet, 'atterrissage')->value, 'sans reste à faire, l’atterrissage ne se calcule pas');
+        self::assertNull($this->figure($sheet, 'avancement')->value, 'et l’avancement non plus');
         self::assertSame(['Saisir le reste à faire du projet.'], array_map(static fn($n): string => $n->text, $sheet->notices));
         self::assertSame(Status::Orange, $sheet->health->status);
         self::assertSame('À surveiller', $sheet->health->word);
@@ -59,7 +61,8 @@ final class ProjectSheetBuilderTest extends TestCase
         foreach ([null, 0.0, -5.0] as $sold) {
             $sheet = $this->sheet(sold: $sold, facts: $this->facts(null, '146'));
 
-            self::assertNull($this->figure($sheet, 'vendu')->value, 'no zero shown for sold days');
+            // Sans jours vendus, la sous-ligne de l'atterrissage s'arrete : jamais "pour 0 vendus".
+            self::assertSame('214 consommés + 146 restants', $this->figure($sheet, 'atterrissage')->hint);
             self::assertSame('360 j', $this->figure($sheet, 'atterrissage')->value);
             self::assertNull($this->figure($sheet, 'atterrissage')->badge, 'no drift without sold days');
             self::assertSame(['Corriger les jours vendus du projet.'], array_map(static fn($n): string => $n->text, $sheet->notices));
@@ -81,7 +84,7 @@ final class ProjectSheetBuilderTest extends TestCase
         $facts = new ProjectFacts('T1', Ratio::fromDecimal('320'), 20480000, [], Ratio::fromDecimal('100'), 0);
         $sheet = $this->sheet(sold: 320.0, facts: $facts);
 
-        self::assertSame('0 j', $this->figure($sheet, 'consomme')->value);
+        self::assertStringContainsString('0 consommés', $this->figure($sheet, 'atterrissage')->hint);
         self::assertCount(1, $sheet->notices);
         self::assertFalse($sheet->notices[0]->requiresAction);
         self::assertSame(Reason::CostBasisMissing->message(), $sheet->notices[0]->text);
@@ -96,7 +99,10 @@ final class ProjectSheetBuilderTest extends TestCase
 
         self::assertSame($import, $sheet->lastImportAt);
         self::assertSame('18/01/2027', $sheet->referenceDate);
-        self::assertStringContainsString('avant le 18/01/2027', $this->figure($sheet, 'consomme')->hint);
+        // INT-02 : la date de reference reste portee par la fiche et affichee dans le cadre commun.
+        // shortcut: la phrase "temps des semaines commencees avant le ..." disparait avec la carte
+        // Consomme ; aucune maquette validee ne la porte. Ecart date du 26/12/2026 dans docs/04.
+        self::assertStringContainsString('consommés', $this->figure($sheet, 'atterrissage')->hint);
     }
 
     private function sheet(?float $sold, ProjectFacts $facts, ?\DateTimeImmutable $import = null): ProjectSheet

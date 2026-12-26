@@ -100,18 +100,39 @@ final class ProjectSheetTest extends AccesWebTestCase
         self::assertSame((float) $fromService->landing->value->toDecimal(2), $this->screenFigures()['atterrissage']);
     }
 
-    /** @return array{vendu: ?float, consomme: ?float, reste: ?float, atterrissage: ?float} */
+    /**
+     * The four figures of PRJ-02, read where the sheet validated on 24/12/2026 puts them: the
+     * landing on its card, the other three in its sub-line ("214 consommés + 146 restants, pour
+     * 320 vendus"). FR-014 still holds: the screen and the API are compared on the same numbers.
+     *
+     * @return array{vendu: ?float, consomme: ?float, reste: ?float, atterrissage: ?float}
+     */
     private function screenFigures(): array
     {
         $crawler = $this->client->getCrawler();
-        $figures = [];
-        foreach (['vendu', 'consomme', 'reste', 'atterrissage'] as $key) {
-            $node = $crawler->filter(sprintf('[data-figure="%s"] [data-figure-value]', $key));
-            self::assertCount(1, $node, "figure $key is on the screen");
-            $figures[$key] = $this->days($node->text());
+        $card = $crawler->filter('[data-figure="atterrissage"]');
+        self::assertCount(1, $card, 'la carte Atterrissage est sur l’écran');
+        $value = $card->filter('[data-figure-value]');
+        self::assertCount(1, $value, 'la carte Atterrissage porte sa valeur');
+        $hint = $card->filter('.figure-hint');
+        self::assertCount(1, $hint, 'la carte Atterrissage porte sa sous-ligne');
+
+        return [
+            'vendu' => $this->subLineFigure($hint->text(), 'vendus'),
+            'consomme' => $this->subLineFigure($hint->text(), 'consommés'),
+            'reste' => $this->subLineFigure($hint->text(), 'restants'),
+            'atterrissage' => $this->days($value->text()),
+        ];
+    }
+
+    /** "214 consommés + 146 restants, pour 320 vendus" -> 214.0 for "consommés". */
+    private function subLineFigure(string $hint, string $word): ?float
+    {
+        if (1 !== preg_match('/([0-9\x{00A0}\x{202F} .,]+)' . preg_quote($word, '/') . '/u', $hint, $found)) {
+            return null;
         }
 
-        return $figures;
+        return $this->days($found[1]);
     }
 
     /** "1 234,5 j" -> 1234.5; null when the screen shows a missing value. */

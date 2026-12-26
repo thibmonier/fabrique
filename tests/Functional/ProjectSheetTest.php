@@ -35,7 +35,7 @@ final class ProjectSheetTest extends AccesWebTestCase
         $crawler = $this->client->click($this->client->getCrawler()->selectLink('Portail adhérents')->link());
 
         self::assertRouteSame('app_project');
-        self::assertSame('214 j', trim($crawler->filter('[data-figure="consomme"] [data-figure-value]')->text()));
+        self::assertStringContainsString('214 consommés', $crawler->filter('[data-figure="atterrissage"] .figure-hint')->text());
     }
 
     public function testNfr005AnotherManagersProjectIsAPlain404ThatDoesNotRevealIt(): void
@@ -100,7 +100,7 @@ final class ProjectSheetTest extends AccesWebTestCase
         $this->withProject('T911', '30', null, function (): void {
             $crawler = $this->open('T911');
 
-            self::assertSame('—', trim($crawler->filter('[data-figure="reste"] [data-figure-value]')->text()));
+            self::assertSame('—', trim($crawler->filter('[data-figure="atterrissage"] [data-figure-value]')->text()), 'sans reste à faire, l’atterrissage ne se calcule pas');
             self::assertStringContainsString('aucun reste à faire saisi', $crawler->filter('[data-figure="atterrissage"]')->text());
             self::assertStringContainsString('Saisir le reste à faire du projet.', $crawler->filter('[data-notices]')->text());
             self::assertSelectorTextContains('h1', 'À surveiller');
@@ -112,7 +112,8 @@ final class ProjectSheetTest extends AccesWebTestCase
         $this->withProject('T912', null, '10', function (): void {
             $crawler = $this->open('T912');
 
-            self::assertSame('—', trim($crawler->filter('[data-figure="vendu"] [data-figure-value]')->text()));
+            // Sans jours vendus, la sous-ligne s'arrête : jamais "pour 0 vendus".
+            self::assertStringNotContainsString('vendus', $crawler->filter('[data-figure="atterrissage"] .figure-hint')->text());
             self::assertSame('10 j', trim($crawler->filter('[data-figure="atterrissage"] [data-figure-value]')->text()));
             self::assertStringContainsString('Corriger les jours vendus du projet.', $crawler->filter('[data-notices]')->text());
         });
@@ -123,7 +124,7 @@ final class ProjectSheetTest extends AccesWebTestCase
         $this->withProject('T913', '30', '10', function (): void {
             $crawler = $this->open('T913');
 
-            self::assertSame('0 j', trim($crawler->filter('[data-figure="consomme"] [data-figure-value]')->text()));
+            self::assertStringContainsString('0 consommés', $crawler->filter('[data-figure="atterrissage"] .figure-hint')->text());
             self::assertStringContainsString('aucun temps saisi', $crawler->filter('[data-notices]')->text());
             self::assertStringNotContainsString('À surveiller', $crawler->filter('h1')->text());
         });

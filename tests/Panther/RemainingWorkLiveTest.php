@@ -48,7 +48,7 @@ final class RemainingWorkLiveTest extends PantherTestCase
     public function testTheRemainingWorkIsEnteredWithTheKeyboardAndTheFiguresChangeWithoutReloading(): void
     {
         $client = $this->sheet();
-        $before = $this->figure($client, 'reste');
+        $before = $this->remaining($client);
         $client->executeScript('window.__sameDocument = true;');
 
         $this->tabTo($client, '#rf-lot');
@@ -57,15 +57,15 @@ final class RemainingWorkLiveTest extends PantherTestCase
         $client->waitFor('[data-saved]');
 
         self::assertTrue(true === $client->executeScript('return window.__sameDocument === true;'), 'the page was not reloaded');
-        self::assertSame('42,5 j', $this->figure($client, 'reste'), 'the remaining work is now the lot entered');
-        self::assertNotSame($before, $this->figure($client, 'reste'));
+        self::assertStringContainsString('42,5 restants', $this->remaining($client), 'the remaining work is now the lot entered');
+        self::assertNotSame($before, $this->remaining($client));
         self::assertStringContainsString('Camille Roux', $client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-lot="Recette"] [data-entry]'))->getText());
     }
 
     public function testARefusedValueShowsItsMessageOnTheFieldAndKeepsWhatWasThere(): void
     {
         $client = $this->sheet();
-        $before = $this->figure($client, 'reste');
+        $before = $this->remaining($client);
 
         $this->tabTo($client, '#rf-lot');
         $this->type($client, 'Recette', WebDriverKeys::TAB);
@@ -77,12 +77,13 @@ final class RemainingWorkLiveTest extends PantherTestCase
         $field = $client->getWebDriver()->findElement(WebDriverBy::id('rf-jours'));
         self::assertSame('true', $field->getAttribute('aria-invalid'));
         self::assertSame($message->getAttribute('id'), $field->getAttribute('aria-describedby'));
-        self::assertSame($before, $this->figure($client, 'reste'), 'the figures are untouched');
+        self::assertSame($before, $this->remaining($client), 'the figures are untouched');
     }
 
-    private function figure(Client $client, string $key): string
+    /** The remaining work has no card of its own: it lives in the landing's sub-line (US-035). */
+    private function remaining(Client $client): string
     {
-        return trim($client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="' . $key . '"] [data-figure-value]'))->getText());
+        return trim($client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="atterrissage"] .figure-hint'))->getText());
     }
 
     private function type(Client $client, string $text, string $then): void
@@ -115,7 +116,7 @@ final class RemainingWorkLiveTest extends PantherTestCase
         $client->getWebDriver()->switchTo()->activeElement()->sendKeys(WebDriverKeys::ENTER);
         $client->wait()->until(static fn(): bool => str_contains($client->getCurrentURL(), '/accueil'));
         $client->request('GET', '/projets/P001');
-        $client->waitFor('[data-figure="reste"]');
+        $client->waitFor('[data-figure="atterrissage"]');
 
         return $client;
     }

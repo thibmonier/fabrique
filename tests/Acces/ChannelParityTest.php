@@ -570,6 +570,64 @@ final class ChannelParityTest extends AccesWebTestCase
         $_SERVER['REFERENCE_DATE'] = $_ENV['REFERENCE_DATE'] = $date;
     }
 
+    /**
+     * TASK-128, US-035 / FR-014: the four cards the sheet opens with say exactly what the API says.
+     * The screen formats, the API gives the number; both read the same calculation.
+     */
+    public function testTheFourCardsSayWhatTheApiSays(): void
+    {
+        $this->loginAs(self::MANAGER_C01);
+        $this->client->request('GET', '/api/projets/P001');
+        $indicators = $this->json()['indicateurs'];
+        self::assertIsArray($indicators);
+        $crawler = $this->client->request('GET', '/projets/P001');
+
+        self::assertSame(['atterrissage', 'marge_terminaison', 'facture', 'avancement'], $crawler->filter('.figures [data-figure]')->extract(['data-figure']));
+        foreach (self::cardsAgainstTheApi() as $key => $expected) {
+            $shown = self::plain(trim($crawler->filter(sprintf('[data-figure="%s"] [data-figure-value]', $key))->text()));
+            self::assertSame($expected($indicators), $shown, "screen and API diverge on $key");
+        }
+    }
+
+    /**
+     * @return array<string, callable(array<string, mixed>): string>
+     */
+    private static function cardsAgainstTheApi(): array
+    {
+        return [
+            'atterrissage' => static fn(array $i): string => self::decimal(self::valueOf($i['atterrissage'])) . ' j',
+            'marge_terminaison' => static fn(array $i): string => self::decimal(self::valueOf($i['marge_terminaison']), 1) . ' %',
+            'facture' => static fn(array $i): string => self::grouped(self::number($i['facture'])) . ' €',
+            'avancement' => static fn(array $i): string => self::decimal(self::valueOf($i['avancement']), 1) . ' %',
+        ];
+    }
+
+    /** @param mixed $figure the API writes a calculated figure as {valeur, unite} */
+    private static function valueOf(mixed $figure): float
+    {
+        self::assertIsArray($figure);
+
+        return self::number($figure['valeur']);
+    }
+
+    private static function decimal(float $value, int $places = 0): string
+    {
+        $written = number_format($value, $places, ',', '');
+
+        return 1 === $places ? rtrim(rtrim($written, '0'), ',') ?: '0' : $written;
+    }
+
+    private static function grouped(float $value): string
+    {
+        return number_format($value, 0, ',', ' ');
+    }
+
+    /** Thousands and units are separated by narrow or non-breaking spaces on the screen. */
+    private static function plain(string $text): string
+    {
+        return str_replace(["\u{202F}", "\u{00A0}", "\u{2009}"], ' ', $text);
+    }
+
     private static function number(mixed $value): float
     {
         self::assertIsNumeric($value);

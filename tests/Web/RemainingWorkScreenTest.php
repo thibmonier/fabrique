@@ -68,7 +68,7 @@ final class RemainingWorkScreenTest extends AccesWebTestCase
 
         self::assertSame($expected->string('sante'), $page->filter('h1 [data-status]')->attr('data-status'), 'the status is recalculated');
         self::assertStringContainsString($expected->days('atterrissage') . ' j', $page->filter('[data-figure="atterrissage"] [data-figure-value]')->text(), 'the landing is recalculated');
-        self::assertStringContainsString($expected->days('reste_a_faire') . ' j', $page->filter('[data-figure="reste"] [data-figure-value]')->text());
+        self::assertStringContainsString($expected->days('reste_a_faire') . ' restants', $page->filter('[data-figure="atterrissage"] .figure-hint')->text(), 'the remaining work is recalculated in the landing sub-line');
         self::assertStringContainsString(number_format($expected->float('marge_terminaison_pct'), 1, ',', ''), $page->filter('[data-figure="marge_terminaison"] [data-figure-value]')->text(), 'the completion margin is recalculated');
         self::assertCount(1, $page->filter('[data-saved]'), 'the user is told it is saved');
         $latest = $page->filter('[data-lot="' . $expected->string('lot') . '"] [data-entry]')->first();

@@ -31,12 +31,13 @@ final class ProjectSheetBuilder
         return new ProjectSheet(
             $project,
             [
-                $this->sold($sold),
-                new SheetFigure('consomme', 'Consommé', NumberFormat::days($indicators->consumedDays) . ' j', 'Temps des semaines commencées avant le ' . $reference),
-                $this->remaining($indicators),
                 $this->landing($indicators, $sold, $health->status->result(CriterionKey::Drift)->status),
+                $this->margins->build($health, $consumedCost)[1],
+                $this->invoiced($indicators, $project),
+                $this->progress($indicators),
             ],
-            $this->margins->build($health, $consumedCost),
+            // The sold margin keeps its own calculation, opened from the completion margin's card.
+            [$this->margins->build($health, $consumedCost)[0]],
             array_map(static fn(Reason $r): SheetNotice => new SheetNotice($r->request() ?? $r->message(), $r->requestsCorrection()), $reasons),
             $this->statuses->present($health),
             $lastImportAt,
@@ -52,22 +53,33 @@ final class ProjectSheetBuilder
         return null === $days || $days <= 0 ? null : Ratio::fromDecimal(sprintf('%.2F', $days));
     }
 
-    private function sold(?Ratio $sold): SheetFigure
+    /** "122 880 € / 60 % du contrat de 204 800 €" — the validated mockup's own card. */
+    private function invoiced(ProjectIndicators $indicators, ProjectSummary $project): SheetFigure
     {
-        if (null === $sold) {
-            return new SheetFigure('vendu', 'Vendu', null, Reason::SoldDaysMissing->message());
+        $invoiced = Ratio::fromInt($indicators->invoicedCents);
+        $contractCents = (int) round($project->montantContrat * 100);
+        if ($contractCents <= 0) {
+            return new SheetFigure('facture', 'Facturé', NumberFormat::euros($invoiced), 'Aucun montant de contrat : la part ne se calcule pas');
         }
+        $share = $invoiced->div(Ratio::fromInt($contractCents));
 
-        return new SheetFigure('vendu', 'Vendu', NumberFormat::days($sold) . ' j', 'Jours vendus au contrat');
+        return new SheetFigure(
+            'facture',
+            'Facturé',
+            NumberFormat::euros($invoiced),
+            NumberFormat::percent($share->percent()) . ' du contrat de ' . NumberFormat::euros(Ratio::fromInt($contractCents)),
+        );
     }
 
-    private function remaining(ProjectIndicators $indicators): SheetFigure
+    /** Consumed over landing (docs/02): not computable whenever the landing is not. */
+    private function progress(ProjectIndicators $indicators): SheetFigure
     {
-        if (null === $indicators->remainingDays) {
-            return new SheetFigure('reste', 'Reste à faire', null, Reason::RemainingMissing->message());
+        $progress = $indicators->progress;
+        if (!$progress instanceof Computed) {
+            return new SheetFigure('avancement', 'Avancement', null, $progress->reason()?->message() ?? '');
         }
 
-        return new SheetFigure('reste', 'Reste à faire', NumberFormat::days($indicators->remainingDays) . ' j', 'Dernière saisie, tous lots confondus');
+        return new SheetFigure('avancement', 'Avancement', NumberFormat::percent($progress->value->percent()), 'Consommé rapporté à l\'atterrissage');
     }
 
     private function landing(ProjectIndicators $indicators, ?Ratio $sold, ?Status $driftStatus): SheetFigure
