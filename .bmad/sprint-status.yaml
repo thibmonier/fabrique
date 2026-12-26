@@ -63,7 +63,7 @@ stories:
 
   US-002:
     title: "Veille des versions et des avis de sécurité"
-    status: review
+    status: done
     story_points: 3
     epic_id: "EPIC-001"
     tasks:
@@ -81,6 +81,7 @@ stories:
       validated: 0
     blocked_reason: null
     history:
+      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
       - { from: "in-progress", to: "review", at: "2026-12-25T19:08:49Z", note: "5 taches livrees, quatre controles verts" }
       - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
       - from: "none"
@@ -142,7 +143,7 @@ stories:
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
@@ -161,6 +162,7 @@ stories:
       validated: 0
     blocked_reason: null
     history:
+      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
       - { from: "in-progress", to: "review", at: "2026-12-25T23:56:00Z", note: "6 taches livrees ; la table de correspondance des AC n'est couverte par aucune fiche" }
       - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T20:31:00Z", note: "Vague 3 de l'auto-sprint 2" }
       - from: "none"
@@ -210,7 +212,7 @@ stories:
 
   US-006:
     title: "Marges vendue et à terminaison, avec détail du calcul"
-    status: review
+    status: done
     story_points: 3
     epic_id: "EPIC-001"
     tasks:
@@ -228,6 +230,7 @@ stories:
       validated: 0
     blocked_reason: null
     history:
+      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
       - { from: "in-progress", to: "review", at: "2026-12-25T20:00:35Z", note: "5 taches livrees ; fuite de cout journalier signalee, non tranchee" }
       - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
       - from: "none"
@@ -236,7 +239,7 @@ stories:
         note: "Story created"
   US-007:
     title: "Statut d'un projet : seuils paramétrables et historisation"
-    status: review
+    status: done
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
@@ -259,6 +262,7 @@ stories:
       validated: 0
     blocked_reason: null
     history:
+      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
       - { from: "in-progress", to: "review", at: "2026-12-25T19:43:43Z", note: "10 taches livrees, 630 tests, 3 seuils tenus" }
       - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
       - from: "none"
@@ -769,7 +773,7 @@ stories:
         note: "Story created"
   US-034:
     title: "Parité écran / API et contrat OpenAPI à jour"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
@@ -789,6 +793,7 @@ stories:
       validated: 0
     blocked_reason: null
     history:
+      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
       - { from: "in-progress", to: "review", at: "2026-12-25T20:29:57Z", note: "7 taches ; TASK-059 sans objet (aucun export) ; une mutation survit" }
       - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
       - from: "none"

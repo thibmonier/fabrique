@@ -105,7 +105,8 @@ phases:
         tasks: "37/37"
         merged: "PR #2, puis les correctifs de maquette par la PR #3"
       sprint-2-statuts_et_explication:
-        status: review
+        status: done
+        merged: "PR #5, squash 3d5d7a7, fusionnée le 2026-12-26T07:55:19Z"
         points: "24/24"
         tasks: "34/34"
         audit:
@@ -131,5 +132,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Sprint 2 livré, audité (95/100), revu et rétrospecté : ouvrir la PR vers main pour relecture humaine avant fusion"
-next_command: "gh pr create --draft --base main --head feature/sprint-2-statuts_et_explication"
+next_action: "Sprint 2 fusionné. Avant le sprint 3 : corriger la porte Sprint Ready pour qu'elle rattache les tâches aux critères d'acceptation, et traiter les actions de la rétrospective"
+next_command: "/bear-workflow:start 3"
