@@ -95,3 +95,9 @@ jobs:
       # with the diff and the command that fixes it, when the two differ.
       - name: OpenAPI contract matches the committed one (docs/openapi.yaml)
         run: $RUN scripts/ci/check-openapi-contract.sh
+
+      # The Sprint Ready gate checks that a story has at least one task, never that the tasks
+      # cover its acceptance criteria. US-004 was declared done against its tasks and not against
+      # its criteria while that gate scored 100/100, so the rule holds here instead of in memory.
+      - name: Every acceptance scenario of the sprint is claimed by a task
+        run: $RUN php scripts/ci/check-task-coverage.php

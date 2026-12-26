@@ -66,6 +66,17 @@ Règles :
 - Un champ interdit au profil est absent de la réponse, pas mis à `null`.
 - Erreurs au format standard, avec un message en français utilisable à l'écran.
 
+**Couverture des critères d'acceptation.** La CI vérifie aussi que chaque scénario
+d'acceptation des stories du sprint courant est revendiqué par au moins une tâche
+(`scripts/ci/check-task-coverage.php`). Chaque fiche de tâche porte une section
+« Scénarios d'acceptation couverts » qui nomme les scénarios qu'elle traite ; l'étape
+échoue en listant ceux qu'aucune tâche ne nomme. La porte Sprint Ready vérifie qu'une
+story a au moins une tâche, jamais que ses tâches couvrent ses critères : US-004 a été
+déclarée terminée au regard de ses tâches et non de ses critères alors que cette porte
+donnait 100/100. Limite assumée : cette étape vérifie une déclaration, pas une
+implémentation — elle attrape le scénario qu'aucune tâche ne mentionne, pas la tâche qui
+le mentionne sans le traiter.
+
 ## Exigences de qualité
 
 | Sujet | Cible |
