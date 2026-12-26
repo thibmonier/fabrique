@@ -28,6 +28,11 @@ final class ProblemException extends \RuntimeException implements ProblemExcepti
         return new self(404, '/erreurs/introuvable', 'Introuvable', $detail);
     }
 
+    public static function conflict(string $detail): self
+    {
+        return new self(409, '/erreurs/conflit', 'Conflit de saisie', $detail);
+    }
+
     public static function badRequest(string $detail): self
     {
         return new self(400, '/erreurs/requete-invalide', 'Requête invalide', $detail);

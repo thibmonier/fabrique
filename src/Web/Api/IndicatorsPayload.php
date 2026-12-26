@@ -37,6 +37,16 @@ final class IndicatorsPayload
     }
 
     /**
+     * An amount in cents as a figure in euros: `calculable: false` and its reason when it cannot be calculated.
+     *
+     * @return array<string, mixed>
+     */
+    public static function eurosFigure(Indicator $amount): array
+    {
+        return self::figure($amount, 'euros', self::euros(...));
+    }
+
+    /**
      * @param \Closure(Ratio): Ratio $toUnit
      *
      * @return array<string, mixed>

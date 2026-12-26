@@ -101,3 +101,9 @@ jobs:
       # its criteria while that gate scored 100/100, so the rule holds here instead of in memory.
       - name: Every acceptance scenario of the sprint is claimed by a task
         run: $RUN php scripts/ci/check-task-coverage.php
+
+      # Four screens of sprint 3 were coded with no mockup, and a fifth against the wrong one.
+      # "Mockup before code" became a project rule on 2026-12-26 (docs/04); this step is what
+      # holds it, since that sprint showed four times that what nobody verifies ends up missing.
+      - name: Every screen-bearing story names a mockup that exists
+        run: $RUN php scripts/ci/check-mockup-coverage.php

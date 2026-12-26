@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Web\Shell;
 
+use App\Integration\Import\ImportHistory;
 use App\Shared\ReferenceDate;
 use App\Web\Http\CspNonce;
 use Symfony\Component\HttpFoundation\Request;
@@ -18,6 +19,7 @@ final class ShellExtension extends AbstractExtension implements GlobalsInterface
     public function __construct(
         private readonly ReferenceDate $referenceDate,
         private readonly RequestStack $requests,
+        private readonly ImportHistory $imports,
     ) {}
 
     /** @return array<string, mixed> */
@@ -25,8 +27,23 @@ final class ShellExtension extends AbstractExtension implements GlobalsInterface
     {
         return [
             'reference_date' => $this->referenceDate->value,
+            'data_origin' => $this->dataOrigin(),
             'csp_nonce' => CspNonce::of($this->requests->getCurrentRequest() ?? new Request()),
         ];
+    }
+
+    /**
+     * What the mockups validated on 2026-12-24 write in the top bar, and what INT-02 asks for: the
+     * last import, not the reference date. The two are different facts, and showing the second under
+     * the first one's name told the reader the figures were fresher than they are.
+     */
+    private function dataOrigin(): string
+    {
+        $last = $this->imports->latest(1)[0] ?? null;
+
+        return $last === null
+            ? 'aucun import'
+            : 'import du ' . $last->importedAt->format('d/m') . ' à ' . $last->importedAt->format('H:i');
     }
 
     /** @return list<TwigFilter> */

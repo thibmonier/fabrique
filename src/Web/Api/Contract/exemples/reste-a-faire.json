@@ -1,0 +1,77 @@
+{
+    "id": "P001",
+    "lot": "Recette",
+    "date_saisie": "2027-01-18",
+    "jours": 42.5,
+    "auteur_id": "C01",
+    "indicateurs": {
+        "consomme": 214.0,
+        "reste_a_faire": 160.5,
+        "atterrissage": {
+            "calculable": true,
+            "valeur": 374.5,
+            "unite": "jours"
+        },
+        "derive": {
+            "calculable": true,
+            "valeur": 17.03,
+            "unite": "pourcent"
+        },
+        "avancement": {
+            "calculable": true,
+            "valeur": 57.14,
+            "unite": "pourcent"
+        },
+        "ca_produit": {
+            "calculable": true,
+            "valeur": 117028.57,
+            "unite": "euros"
+        },
+        "marge_vendue": {
+            "calculable": true,
+            "valeur": 35.94,
+            "unite": "pourcent"
+        },
+        "marge_terminaison": {
+            "calculable": true,
+            "valeur": 25.03,
+            "unite": "pourcent"
+        },
+        "marge_perdue": {
+            "calculable": true,
+            "valeur": 22345.0,
+            "unite": "euros"
+        },
+        "facture": 122880.0,
+        "statut_minimal": "vert",
+        "demandes": [],
+        "statut_calcule": {
+            "statut": "rouge",
+            "libelle": "Critique",
+            "depuis": "2027-01-18",
+            "critere_declencheur": "derive",
+            "motifs": [
+                {
+                    "critere": "derive",
+                    "libelle": "Dérive",
+                    "statut": "rouge",
+                    "valeur": 17.03,
+                    "seuil": 10.0,
+                    "unite": "%",
+                    "texte": "Dérive : +17,0 % pour un seuil critique de 10 %."
+                },
+                {
+                    "critere": "ecart_marge",
+                    "libelle": "Écart entre marge vendue et marge à terminaison",
+                    "statut": "rouge",
+                    "valeur": 10.91,
+                    "seuil": 8.0,
+                    "unite": "points",
+                    "texte": "Écart entre marge vendue et marge à terminaison : 10,91 points pour un seuil critique de 8 points."
+                }
+            ],
+            "relances": [],
+            "non_evaluables": []
+        }
+    }
+}

@@ -17,6 +17,7 @@ final class ErrorCatalog
         401 => ['/erreurs/identifiants-invalides', 'Authentification requise', 'Aucune session ouverte, ou identifiants invalides.'],
         403 => ['/erreurs/acces-refuse', 'Accès refusé', 'Session valide, mais l\'opération est réservée à un autre profil.'],
         404 => ['/erreurs/introuvable', 'Introuvable', 'La ressource n\'existe pas, ou n\'est pas visible pour ce profil : les deux cas ont la même réponse.'],
+        409 => ['/erreurs/conflit', 'Conflit de saisie', 'La ressource a été modifiée entre-temps : rien n\'a été écrasé, relire la valeur enregistrée avant de saisir à nouveau.'],
         422 => ['/erreurs/validation', 'Données refusées', 'Données refusées, avec une violation par champ. Rien n\'est enregistré.'],
         429 => ['/erreurs/trop-de-tentatives', 'Trop de tentatives', 'Trop de connexions échouées : attendre `retry_after` secondes.'],
     ];

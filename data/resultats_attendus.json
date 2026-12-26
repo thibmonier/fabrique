@@ -236,6 +236,239 @@
     "moyenne_4_semaines": {
       "intercontrat_pct": 12.24,
       "besoins_non_couverts_jours": 16.0
+    },
+    "huit_semaines": {
+      "source": "US-013 : staffing prévu sur huit semaines à partir de la date de référence. Valeurs dérivées à la main de data/affectations.csv, besoins.csv, absences.csv et collaborateurs.csv, jamais produites par l'application. Besoin non couvert = Σ par profil de max(0, besoin − affecté), le provisoire comptant comme affecté (docs/02).",
+      "projets": {
+        "P001": {
+          "2027-01-18": {
+            "ferme": 16.0,
+            "provisoire": 0,
+            "besoin": 20.0,
+            "non_couvert": 4.0
+          },
+          "2027-01-25": {
+            "ferme": 16.0,
+            "provisoire": 0,
+            "besoin": 20.0,
+            "non_couvert": 4.0
+          },
+          "2027-02-01": {
+            "ferme": 16.0,
+            "provisoire": 2.0,
+            "besoin": 20.0,
+            "non_couvert": 2.0
+          },
+          "2027-02-08": {
+            "ferme": 14.0,
+            "provisoire": 2.0,
+            "besoin": 20.0,
+            "non_couvert": 4.0
+          },
+          "2027-02-15": {
+            "ferme": 12.0,
+            "provisoire": 4.0,
+            "besoin": 18.0,
+            "non_couvert": 2.0
+          },
+          "2027-02-22": {
+            "ferme": 10.0,
+            "provisoire": 4.0,
+            "besoin": 18.0,
+            "non_couvert": 4.0
+          },
+          "2027-03-01": {
+            "ferme": 8.0,
+            "provisoire": 4.0,
+            "besoin": 16.0,
+            "non_couvert": 4.0
+          },
+          "2027-03-08": {
+            "ferme": 6.0,
+            "provisoire": 2.0,
+            "besoin": 14.0,
+            "non_couvert": 6.0
+          }
+        },
+        "P005": {
+          "2027-01-18": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          },
+          "2027-01-25": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-01": {
+            "ferme": 0,
+            "provisoire": 3.0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-08": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-15": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 1.0,
+            "non_couvert": 1.0
+          },
+          "2027-02-22": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          },
+          "2027-03-01": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          },
+          "2027-03-08": {
+            "ferme": 5.0,
+            "provisoire": 0,
+            "besoin": 0,
+            "non_couvert": 0
+          }
+        }
+      },
+      "totaux": {
+        "chef_C01": {
+          "2027-01-18": {
+            "non_couvert": 4.0,
+            "absences": 5.0
+          },
+          "2027-01-25": {
+            "non_couvert": 4.0,
+            "absences": 5.0
+          },
+          "2027-02-01": {
+            "non_couvert": 2.0,
+            "absences": 5.0
+          },
+          "2027-02-08": {
+            "non_couvert": 4.0,
+            "absences": 10.0
+          },
+          "2027-02-15": {
+            "non_couvert": 2.0,
+            "absences": 25.0
+          },
+          "2027-02-22": {
+            "non_couvert": 4.0,
+            "absences": 15.0
+          },
+          "2027-03-01": {
+            "non_couvert": 4.0,
+            "absences": 10.0
+          },
+          "2027-03-08": {
+            "non_couvert": 6.0,
+            "absences": 5.0
+          }
+        },
+        "chef_C02": {
+          "2027-01-18": {
+            "non_couvert": 0,
+            "absences": 5.0
+          },
+          "2027-01-25": {
+            "non_couvert": 1.0,
+            "absences": 10.0
+          },
+          "2027-02-01": {
+            "non_couvert": 1.0,
+            "absences": 5.0
+          },
+          "2027-02-08": {
+            "non_couvert": 1.0,
+            "absences": 5.0
+          },
+          "2027-02-15": {
+            "non_couvert": 1.0,
+            "absences": 5.0
+          },
+          "2027-02-22": {
+            "non_couvert": 0,
+            "absences": 10.0
+          },
+          "2027-03-01": {
+            "non_couvert": 0,
+            "absences": 5.0
+          },
+          "2027-03-08": {
+            "non_couvert": 0,
+            "absences": 5.0
+          }
+        },
+        "directeur": {
+          "2027-01-18": {
+            "non_couvert": 4.0,
+            "absences": 10.0
+          },
+          "2027-01-25": {
+            "non_couvert": 5.0,
+            "absences": 10.0
+          },
+          "2027-02-01": {
+            "non_couvert": 3.0,
+            "absences": 10.0
+          },
+          "2027-02-08": {
+            "non_couvert": 5.0,
+            "absences": 20.0
+          },
+          "2027-02-15": {
+            "non_couvert": 3.0,
+            "absences": 30.0
+          },
+          "2027-02-22": {
+            "non_couvert": 4.0,
+            "absences": 20.0
+          },
+          "2027-03-01": {
+            "non_couvert": 4.0,
+            "absences": 15.0
+          },
+          "2027-03-08": {
+            "non_couvert": 6.0,
+            "absences": 10.0
+          }
+        }
+      },
+      "absents_hors_perimetre": {
+        "chef_C01": [
+          "Eva Lorient",
+          "Fanny Duthoit",
+          "Hugo Lemaire",
+          "Igor Vasse",
+          "Nora Villard",
+          "Rose Lauzier",
+          "Yanis Morel"
+        ],
+        "chef_C02": [
+          "Camille Roux",
+          "Clara Besnault",
+          "Eva Lorient",
+          "Fanny Duthoit",
+          "Hélène Tardif",
+          "Inès Garnier",
+          "Julie Aubin",
+          "Manon Quillard",
+          "Nora Villard",
+          "Rose Lauzier",
+          "Simon Abgral"
+        ]
+      }
     }
   },
   "facturation": {
@@ -322,6 +555,124 @@
       "L004": "consomme_superieur_vendu",
       "L005": "reste_a_faire_non_actualise",
       "L006": "reste_a_faire_non_actualise"
+    }
+  },
+  "liste_projets": {
+    "source": "US-009 : écrit à la main depuis `projets` ci-dessus (dérive décroissante, égalités départagées par identifiant) et depuis data/projets.csv (date de jalon). Jamais produit par l'application.",
+    "chef_C01": {
+      "ordre_derive": ["P001", "P002", "P003", "P004"],
+      "ordre_jalon": ["P003", "P004", "P002", "P001"]
+    },
+    "directeur": {
+      "ordre_derive": ["P001", "P005", "P008", "P002", "P010", "P007", "P012", "P011", "P006", "P009", "P003", "P004"],
+      "ordre_jalon": ["P012", "P003", "P011", "P004", "P010", "P006", "P002", "P007", "P001", "P005", "P008", "P009"]
+    },
+    "affichage": {
+      "P001": {"derive": "+12,5 %", "marge_vendue": "35,9 %", "sante": "rouge", "jalon": "Recette usager"},
+      "P002": {"derive": "+5,6 %", "marge_vendue": "34,9 %", "sante": "orange", "jalon": "Version bêta"},
+      "P003": {"derive": "\u22120,5 %", "marge_vendue": "32,8 %", "sante": "vert", "jalon": "Version 2.4"},
+      "P004": {"derive": "\u22120,8 %", "marge_vendue": "31,7 %", "sante": "orange", "jalon": "Revue mensuelle"}
+    },
+    "jours_vendus_a_zero": {"projet": "P003", "derive": "non calculable", "sante": "orange"}
+  },
+  "echeancier": {
+    "source": "US-012 : écrit à la main depuis data/echeances.csv, les `projets` ci-dessus (facturé, CA produit) et docs/02 (reste à facturer = CA produit − facturé si positif ; facturé d'avance = facturé − CA produit si positif). Jamais produit par l'application.",
+    "etats": {
+      "facturé": "Facturée",
+      "encaissé": "Encaissée",
+      "à facturer": "À facturer"
+    },
+    "echeances": {
+      "P001": [
+        {"libelle": "Commande", "date": "15/10/2026", "montant": "61\u202f440\u00a0\u20ac", "etat": "encaissé"},
+        {"libelle": "Conception validée", "date": "14/12/2026", "montant": "61\u202f440\u00a0\u20ac", "etat": "facturé"},
+        {"libelle": "Recette usager", "date": "05/02/2027", "montant": "51\u202f200\u00a0\u20ac", "etat": "à facturer"},
+        {"libelle": "Mise en production", "date": "12/03/2027", "montant": "30\u202f720\u00a0\u20ac", "etat": "à facturer"}
+      ],
+      "P004": [
+        {"libelle": "Commande", "date": "15/09/2026", "montant": "21\u202f600\u00a0\u20ac", "etat": "encaissé"},
+        {"libelle": "Avancement", "date": "10/12/2026", "montant": "14\u202f400\u00a0\u20ac", "etat": "facturé"},
+        {"libelle": "Revue trimestrielle", "date": "10/01/2027", "montant": "14\u202f400\u00a0\u20ac", "etat": "à facturer"},
+        {"libelle": "Échéance 05/2027", "date": "28/05/2027", "montant": "130\u00a0\u20ac", "etat": "à facturer"},
+        {"libelle": "Échéance 06/2027", "date": "28/06/2027", "montant": "21\u202f470\u00a0\u20ac", "etat": "à facturer"}
+      ]
+    },
+    "reste_a_facturer": {
+      "P004": {"valeur": 6957.98, "affiche": "6\u202f958\u00a0\u20ac"}
+    },
+    "facture_d_avance": {
+      "P001": {"valeur": 1137.78, "affiche": "1\u202f138\u00a0\u20ac"}
+    },
+    "solde": {
+      "source": "En centimes, depuis `projets` : P004 (reste), P001 (avance), P009 (facturé égal au produit : ni l'un ni l'autre).",
+      "cas": [
+        {"projet": "P004", "ca_produit": 4295798, "facture": 3600000, "reste": 695798, "avance": 0},
+        {"projet": "P001", "ca_produit": 12174222, "facture": 12288000, "reste": 0, "avance": 113778},
+        {"projet": "P009", "ca_produit": 7788000, "facture": 7788000, "reste": 0, "avance": 0}
+      ]
+    },
+    "retard": {
+      "source": "Échéance « Revue trimestrielle » de P004, dont la date est reculée pour obtenir le retard voulu à la date de référence 2027-01-18. Seuils : docs/02.",
+      "echeance": {"projet": "P004", "libelle": "Revue trimestrielle"},
+      "cas": [
+        {"jours": 7, "date_prevue": "2027-01-11", "attendu": "orange", "seuil": 5, "texte": "Échéance non facturée : 7 jours pour un seuil à surveiller de 5 jours."},
+        {"jours": 20, "date_prevue": "2026-12-29", "attendu": "rouge", "seuil": 15, "texte": "Échéance non facturée : 20 jours pour un seuil critique de 15 jours."}
+      ]
+    },
+    "sans_echeance": {
+      "projet": "P012",
+      "message": "Aucune échéance n'est enregistrée pour ce projet. Elles apparaîtront ici dès qu'une échéance de facturation sera importée."
+    }
+  },
+  "reste_a_faire": {
+    "source": "US-011 : écrit à la main depuis data/reste_a_faire.csv, data/projets.csv et docs/02 (consommé et reste à faire d'un projet, coût journalier de 410 € pour tous les profils, seuils du statut). Jamais produit par l'application. Date de saisie : la date de référence, 2027-01-18.",
+    "saisie_du_chef_de_projet": {
+      "projet": "P001",
+      "lot": "Recette",
+      "auteur_id": "C01",
+      "valeur_precedente": 28.0,
+      "jours": 42.5,
+      "reste_a_faire": 160.5,
+      "atterrissage": 374.5,
+      "derive_pct": 17.03,
+      "marge_terminaison_pct": 25.03,
+      "sante": "rouge",
+      "sante_avant": "rouge"
+    },
+    "ajustement_du_directeur": {
+      "projet": "P006",
+      "lot": "Global",
+      "auteur_id": "U09",
+      "auteur_nom": "Direction (compte fictif)",
+      "valeur_precedente": 255.0,
+      "jours": 300.0,
+      "reste_a_faire": 300.0,
+      "atterrissage": 610.0,
+      "derive_pct": 8.93,
+      "marge_terminaison_pct": 27.97,
+      "sante": "orange",
+      "sante_avant": "vert"
+    },
+    "historique": {
+      "projet": "P001",
+      "lot": "Recette",
+      "avant_la_saisie": [
+        {"date": "2027-01-18", "jours": 28.0, "auteur_nom": "Camille Roux"},
+        {"date": "2027-01-11", "jours": 29.0, "auteur_nom": "Camille Roux"}
+      ],
+      "nouvelle_saisie": {"date": "2027-01-25", "jours": 21.5, "auteur_id": "C01"}
+    },
+    "valeurs_refusees": {
+      "negative": {"saisie": "-3", "message": "Le reste à faire ne peut pas être négatif : saisissez zéro ou plus."},
+      "illisible": {"saisie": "beaucoup", "message": "Le reste à faire doit être un nombre de jours, avec au plus deux décimales, par exemple 42,5."},
+      "vide": {"saisie": "", "message": "Saisissez un nombre de jours, par exemple 42,5."}
+    },
+    "conflit": {
+      "projet": "P006",
+      "lot": "Global",
+      "valeur_en_base": 255.0,
+      "premiere_saisie": 260.0,
+      "seconde_saisie": 270.0
     }
   }
 }

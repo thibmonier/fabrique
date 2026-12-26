@@ -153,6 +153,89 @@ paths:
       security:
         -
           session: []
+  '/api/projets/{id}/echeances':
+    get:
+      operationId: api_projets_idecheances_get
+      tags:
+        - Echeancier
+      responses:
+        '200':
+          description: 'Echeancier resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Echeancier'
+              example:
+                id: P004
+                echeances:
+                  - { libelle: Commande, date_prevue: '2026-09-15', montant: 21600.0, etat: encaissé, jours_de_retard: null }
+                  - { libelle: Avancement, date_prevue: '2026-12-10', montant: 14400.0, etat: facturé, jours_de_retard: null }
+                  - { libelle: 'Revue trimestrielle', date_prevue: '2027-01-10', montant: 14400.0, etat: 'à facturer', jours_de_retard: 8 }
+                  - { libelle: 'Échéance 05/2027', date_prevue: '2027-05-28', montant: 130.0, etat: 'à facturer', jours_de_retard: null }
+                  - { libelle: 'Échéance 06/2027', date_prevue: '2027-06-28', montant: 21470.0, etat: 'à facturer', jours_de_retard: null }
+                facture: 36000.0
+                ca_produit:
+                  calculable: true
+                  valeur: 42957.98
+                  unite: euros
+                reste_a_facturer:
+                  calculable: true
+                  valeur: 6957.98
+                  unite: euros
+                facture_d_avance:
+                  calculable: true
+                  valeur: 0.0
+                  unite: euros
+                alerte:
+                  critere: echeance_non_facturee
+                  libelle: 'Échéance non facturée'
+                  statut: orange
+                  valeur: 8.0
+                  seuil: 5.0
+                  unite: jours
+                  texte: 'Échéance non facturée : 8 jours pour un seuil à surveiller de 5 jours.'
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Echeancier.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '404':
+          description: "La ressource n'existe pas, ou n'est pas visible pour ce profil : les deux cas ont la même réponse."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+      summary: "Échéancier d'un projet."
+      description: |-
+        Les échéances de facturation (à facturer, facturée, encaissée), le facturé, le chiffre d'affaires produit, le reste à facturer sur le produit et le facturé d'avance : un facturé qui dépasse le produit donne un reste à zéro et un montant d'avance, jamais un reste négatif. `alerte` porte la règle, la valeur et le seuil d'une échéance non facturée en retard, et vaut null sans retard. Un projet inexistant et un projet d'un autre chef de projet répondent le même 404.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Identifiant du projet, par exemple `P004`.'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+      security:
+        -
+          session: []
   /api/imports:
     post:
       operationId: api_imports_post
@@ -636,6 +719,20 @@ paths:
           style: form
           explode: true
         -
+          name: tri
+          in: query
+          description: 'Ordre de la liste : `derive` (dérive décroissante, par défaut ; une dérive non calculable vient en dernier) ou `jalon` (date du prochain jalon). Une autre valeur est refusée (400).'
+          required: false
+          deprecated: false
+          schema:
+            type: string
+            enum:
+              - derive
+              - jalon
+            default: derive
+          style: form
+          explode: true
+        -
           name: par_page
           in: query
           description: 'Taille de page (25 par défaut, 100 au plus).'
@@ -648,6 +745,224 @@ paths:
             default: 25
           style: form
           explode: true
+      security:
+        -
+          session: []
+  '/api/projets/{id}/lots/{lot}/reste-a-faire':
+    put:
+      operationId: api_projets_idlots_lotreste-a-faire_put
+      tags:
+        - ResteAFaire
+      responses:
+        '200':
+          description: 'ResteAFaire resource updated'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResteAFaire'
+              example:
+                id: P001
+                lot: Recette
+                date_saisie: '2027-01-18'
+                jours: 42.5
+                auteur_id: C01
+                indicateurs:
+                  consomme: 214.0
+                  reste_a_faire: 160.5
+                  atterrissage: { calculable: true, valeur: 374.5, unite: jours }
+                  derive: { calculable: true, valeur: 17.03, unite: pourcent }
+                  avancement: { calculable: true, valeur: 57.14, unite: pourcent }
+                  ca_produit: { calculable: true, valeur: 117028.57, unite: euros }
+                  marge_vendue: { calculable: true, valeur: 35.94, unite: pourcent }
+                  marge_terminaison: { calculable: true, valeur: 25.03, unite: pourcent }
+                  marge_perdue: { calculable: true, valeur: 22345.0, unite: euros }
+                  facture: 122880.0
+                  statut_minimal: vert
+                  demandes: []
+                  statut_calcule: { statut: rouge, libelle: Critique, depuis: '2027-01-18', critere_declencheur: derive, motifs: [{ critere: derive, libelle: Dérive, statut: rouge, valeur: 17.03, seuil: 10.0, unite: '%', texte: 'Dérive : +17,0 % pour un seuil critique de 10 %.' }, { critere: ecart_marge, libelle: 'Écart entre marge vendue et marge à terminaison', statut: rouge, valeur: 10.91, seuil: 8.0, unite: points, texte: 'Écart entre marge vendue et marge à terminaison : 10,91 points pour un seuil critique de 8 points.' }], relances: [], non_evaluables: [] }
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/ResteAFaire.jsonld'
+          links: {}
+        '400':
+          description: 'Requête illisible ou incomplète.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/requete-invalide
+                title: 'Requête invalide'
+                status: 400
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '404':
+          description: "La ressource n'existe pas, ou n'est pas visible pour ce profil : les deux cas ont la même réponse."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+        '409':
+          description: "La ressource a été modifiée entre-temps : rien n'a été écrasé, relire la valeur enregistrée avant de saisir à nouveau."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/conflit
+                title: 'Conflit de saisie'
+                status: 409
+        '422':
+          description: "Données refusées, avec une violation par champ. Rien n'est enregistré."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/validation
+                title: 'Données refusées'
+                status: 422
+                violations:
+                  - { propertyPath: fichier, message: 'Le fichier est obligatoire.', code: null }
+                detail: 'fichier: Le fichier est obligatoire.'
+      summary: "Saisit le reste à faire d'un lot."
+      description: |-
+        Enregistre, pour la date du jour et avec votre nom, les jours restant à faire sur un lot ; une saisie d'un autre jour s'ajoute à l'historique, une saisie du même jour remplace celle que vous avez lue. Le chef de projet saisit sur ses projets, le directeur ajuste sur tous : un ajustement fait par le directeur est tracé comme venant de lui. Une valeur négative ou illisible répond 422 en français et la valeur précédente est conservée. `valeur_precedente` est ce que le lot valait pour aujourd'hui quand vous l'avez lu (null s'il n'avait pas de saisie) : si une autre saisie est passée entre-temps, la réponse est 409 et rien n'est écrasé. La réponse porte les indicateurs et le statut recalculés. Un projet inexistant et un projet d'un autre chef de projet répondent le même 404.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Identifiant du projet, par exemple `P001`.'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+        -
+          name: lot
+          in: path
+          description: 'Nom du lot, par exemple `Recette` ; un lot encore inconnu du projet est créé par sa première saisie.'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+      requestBody:
+        description: 'The updated ResteAFaire resource'
+        content:
+          application/json:
+            example:
+              jours: 42.5
+              valeur_precedente: 28
+            schema:
+              type: object
+              required:
+                - jours
+              properties:
+                jours:
+                  type: number
+                  minimum: 0
+                  maximum: 99999.99
+                  description: 'Jours restant à faire sur le lot : zéro ou plus, deux décimales au plus.'
+                valeur_precedente:
+                  type: number
+                  nullable: true
+                  description: "Ce que le lot valait pour la date du jour quand vous l'avez lu, null s'il n'avait pas de saisie ce jour-là. Si le lot vaut autre chose, la saisie est refusée en conflit."
+        required: true
+      security:
+        -
+          session: []
+  '/api/projets/{id}/staffing':
+    get:
+      operationId: api_projets_idstaffing_get
+      tags:
+        - Staffing
+      responses:
+        '200':
+          description: 'Staffing resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Staffing'
+              example:
+                id: P001
+                projet: 'Portail adhérents'
+                semaines:
+                  - { semaine_du: '2027-01-18', ferme: 16.0, provisoire: 0.0, besoin: 20.0, non_couvert: 4.0, par_profil: [{ profil: 'Dév. back', besoin: 20.0, affecte: 16.0, non_couvert: 4.0 }] }
+                  - { semaine_du: '2027-01-25', ferme: 16.0, provisoire: 0.0, besoin: 20.0, non_couvert: 4.0, par_profil: [{ profil: 'Dév. back', besoin: 20.0, affecte: 16.0, non_couvert: 4.0 }] }
+                  - { semaine_du: '2027-02-01', ferme: 16.0, provisoire: 2.0, besoin: 20.0, non_couvert: 2.0, par_profil: [{ profil: 'Dév. back', besoin: 20.0, affecte: 18.0, non_couvert: 2.0 }] }
+                  - { semaine_du: '2027-02-08', ferme: 14.0, provisoire: 2.0, besoin: 20.0, non_couvert: 4.0, par_profil: [{ profil: 'Dév. back', besoin: 18.0, affecte: 14.0, non_couvert: 4.0 }, { profil: 'Dév. front', besoin: 2.0, affecte: 2.0, non_couvert: 0.0 }] }
+                  - { semaine_du: '2027-02-15', ferme: 12.0, provisoire: 4.0, besoin: 18.0, non_couvert: 2.0, par_profil: [{ profil: 'Dév. back', besoin: 14.0, affecte: 12.0, non_couvert: 2.0 }, { profil: 'UX / UI', besoin: 4.0, affecte: 4.0, non_couvert: 0.0 }] }
+                  - { semaine_du: '2027-02-22', ferme: 10.0, provisoire: 4.0, besoin: 18.0, non_couvert: 4.0, par_profil: [{ profil: 'Dév. back', besoin: 18.0, affecte: 14.0, non_couvert: 4.0 }] }
+                  - { semaine_du: '2027-03-01', ferme: 8.0, provisoire: 4.0, besoin: 16.0, non_couvert: 4.0, par_profil: [{ profil: 'Dév. back', besoin: 16.0, affecte: 12.0, non_couvert: 4.0 }] }
+                  - { semaine_du: '2027-03-08', ferme: 6.0, provisoire: 2.0, besoin: 14.0, non_couvert: 6.0, par_profil: [{ profil: 'Dév. back', besoin: 12.0, affecte: 6.0, non_couvert: 6.0 }, { profil: QA, besoin: 2.0, affecte: 2.0, non_couvert: 0.0 }] }
+                equipe:
+                  - { collaborateur_id: C13, nom: 'Adrien Lestic', profil: 'Dév. back', semaines: [{ semaine_du: '2027-01-18', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 0.0, provisoire: 0.0, absence: 5.0 }, { semaine_du: '2027-02-01', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 3.5, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 2.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 4.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C17, nom: 'Bilal Naceri', profil: 'Dév. back', semaines: [{ semaine_du: '2027-01-18', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 0.0, provisoire: 2.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 4.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C22, nom: 'Clara Besnault', profil: 'Dév. front', semaines: [{ semaine_du: '2027-01-18', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 0.0, provisoire: 2.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 0.0, provisoire: 0.0, absence: 5.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C23, nom: 'Hélène Tardif', profil: QA, semaines: [{ semaine_du: '2027-01-18', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 0.0, provisoire: 0.0, absence: 5.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 2.0, absence: 0.0 }] }
+                  - { collaborateur_id: C26, nom: 'Jules Orsane', profil: 'UX / UI', semaines: [{ semaine_du: '2027-01-18', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 0.0, provisoire: 4.0, absence: 0.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 0.0, absence: 5.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C11, nom: 'Julie Aubin', profil: 'Dév. back', semaines: [{ semaine_du: '2027-01-18', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 5.5, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 5.5, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 0.0, provisoire: 0.0, absence: 5.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 0.0, absence: 5.0 }, { semaine_du: '2027-03-01', ferme: 3.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 1.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C14, nom: 'Maud Pérenne', profil: 'Dév. back', semaines: [{ semaine_du: '2027-01-18', ferme: 1.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C15, nom: 'Olivier Kersan', profil: 'Dév. back', semaines: [{ semaine_du: '2027-01-18', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 4.75, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 0.0, provisoire: 0.0, absence: 5.0 }, { semaine_du: '2027-02-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-22', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C12, nom: 'Paul Guérin', profil: 'Dév. back', semaines: [{ semaine_du: '2027-01-18', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 5.75, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 5.5, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 5.5, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-22', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }] }
+                  - { collaborateur_id: C06, nom: 'Tom Riou', profil: 'Dév. back', semaines: [{ semaine_du: '2027-01-18', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-01-25', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-01', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-08', ferme: 0.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-15', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-02-22', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-01', ferme: 5.0, provisoire: 0.0, absence: 0.0 }, { semaine_du: '2027-03-08', ferme: 5.0, provisoire: 0.0, absence: 0.0 }] }
+                vide: false
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Staffing.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '404':
+          description: "La ressource n'existe pas, ou n'est pas visible pour ce profil : les deux cas ont la même réponse."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+      summary: "Staffing prévu d'un projet sur huit semaines."
+      description: |-
+        Huit semaines à partir de la date de référence. Par semaine : jours fermes, jours provisoires, besoin, et besoin non couvert, somme par profil de (besoin − affecté) quand il est positif ; le provisoire compte comme affecté. `equipe` liste les personnes affectées, avec pour chaque semaine leurs jours fermes, provisoires et d'absence : une absence ne porte que son nombre de jours, aucun motif n'est lu ni exposé. `vide` vaut true quand aucune affectation n'existe sur les huit semaines. Un projet inexistant et un projet d'un autre chef de projet répondent le même 404.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Identifiant du projet, par exemple `P001`.'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
       security:
         -
           session: []
@@ -864,6 +1179,60 @@ components:
               type: array
               items: {}
       description: 'Coût journalier par profil. Directeur seulement : 403 pour un chef de projet.'
+    Echeancier:
+      type: object
+      description: "L'échéancier d'un projet. 404 si le projet n'existe pas ou n'est pas le vôtre."
+      properties:
+        id:
+          type: string
+        echeances:
+          type: array
+          items: {}
+        facture:
+          type: number
+        ca_produit:
+          type: array
+          items: {}
+        reste_a_facturer:
+          type: array
+          items: {}
+        facture_d_avance:
+          type: array
+          items: {}
+        alerte:
+          type:
+            - array
+            - 'null'
+          items: {}
+    Echeancier.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              type: string
+            echeances:
+              type: array
+              items: {}
+            facture:
+              type: number
+            ca_produit:
+              type: array
+              items: {}
+            reste_a_facturer:
+              type: array
+              items: {}
+            facture_d_avance:
+              type: array
+              items: {}
+            alerte:
+              type:
+                - array
+                - 'null'
+              items: {}
+      description: "L'échéancier d'un projet. 404 si le projet n'existe pas ou n'est pas le vôtre."
     Error:
       type: object
       description: 'A representation of common errors.'
@@ -1131,6 +1500,121 @@ components:
               type: array
               items: {}
       description: 'Les projets visibles : les siens pour un chef de projet, tous pour le directeur.'
+    ResteAFaire:
+      type: object
+      description: |-
+        PUT /api/projets/{id}/lots/{lot}/reste-a-faire (US-011). Same service, hence the same rights,
+        the same refusals and the same messages as the project sheet's form. The body is read by hand
+        (deserialize: false) so every refusal is the French one of the domain, not a serializer's.
+      properties:
+        id:
+          type: string
+        lot:
+          type: string
+        date_saisie:
+          type: string
+        jours:
+          type: number
+        auteur_id:
+          type: string
+        indicateurs:
+          type: array
+          items: {}
+    ResteAFaire.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              type: string
+            lot:
+              type: string
+            date_saisie:
+              type: string
+            jours:
+              type: number
+            auteur_id:
+              type: string
+            indicateurs:
+              type: array
+              items: {}
+      description: |-
+        PUT /api/projets/{id}/lots/{lot}/reste-a-faire (US-011). Same service, hence the same rights,
+        the same refusals and the same messages as the project sheet's form. The body is read by hand
+        (deserialize: false) so every refusal is the French one of the domain, not a serializer's.
+    Staffing:
+      type: object
+      description: "Le staffing prévu d'un projet sur huit semaines, ferme et provisoire distingués, avec le besoin non couvert. 404 si le projet n'existe pas ou n'est pas le vôtre."
+      properties:
+        semaines:
+          type: array
+          items:
+            type: object
+            properties:
+              semaine_du:
+                type: string
+                format: date
+                description: 'Lundi de la semaine.'
+              ferme:
+                type: number
+                description: 'Jours affectés fermes.'
+              provisoire:
+                type: number
+                description: 'Jours affectés à titre provisoire.'
+              besoin:
+                type: number
+              non_couvert:
+                type: number
+                description: 'Somme par profil de (besoin − affecté), si positif ; 0 quand la semaine est couverte.'
+              par_profil:
+                type: array
+                items:
+                  type: object
+                  properties: { profil: { type: string }, besoin: { type: number }, affecte: { type: number }, non_couvert: { type: number } }
+        equipe:
+          type: array
+          items:
+            type: object
+            properties:
+              collaborateur_id:
+                type: string
+              nom:
+                type: string
+              profil:
+                type: string
+              semaines:
+                type: array
+                items:
+                  type: object
+                  properties: { semaine_du: { type: string, format: date }, ferme: { type: number }, provisoire: { type: number }, absence: { type: number, description: "Jours d'absence. Aucun motif n'existe dans la réponse ni dans la base." } }
+        id:
+          type: string
+        projet:
+          type: string
+        vide:
+          type: boolean
+    Staffing.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              type: string
+            projet:
+              type: string
+            semaines:
+              type: array
+              items: {}
+            equipe:
+              type: array
+              items: {}
+            vide:
+              type: boolean
+      description: "Le staffing prévu d'un projet sur huit semaines, ferme et provisoire distingués, avec le besoin non couvert. 404 si le projet n'existe pas ou n'est pas le vôtre."
     TotalCout:
       type: object
       description: "Total du coût des jours passés, masqué s'il permettrait de déduire le coût d'une personne."
@@ -1343,6 +1827,11 @@ tags:
     name: Import
     description: "Import d'un fichier CSV : lignes lues, créées, mises à jour, rejetées, et lignes absentes signalées."
   -
+    name: Echeancier
+    description: |-
+      GET /api/projets/{id}/echeances. The same figures and the same rights as the screen: both read
+      BillingScheduleRepository. A project that is not yours answers the same 404 as one that does not exist.
+  -
     name: TotalCout
     description: |-
       GET /api/couts/total (NFR-006). Σ jours × coût du profil over the visible projects, narrowed by
@@ -1369,4 +1858,15 @@ tags:
   -
     name: Projet
     description: 'GET /api/projets/{id}. Not found and not visible are the same 404 (api.md).'
+  -
+    name: ResteAFaire
+    description: |-
+      PUT /api/projets/{id}/lots/{lot}/reste-a-faire (US-011). Same service, hence the same rights,
+      the same refusals and the same messages as the project sheet's form. The body is read by hand
+      (deserialize: false) so every refusal is the French one of the domain, not a serializer's.
+  -
+    name: Staffing
+    description: |-
+      GET /api/projets/{id}/staffing. The same figures, scope and absence rule as the screen: both
+      read StaffingService. A person's absence is a number of days; no reason exists to expose (NFR-007).
 webhooks: {}

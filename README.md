@@ -62,6 +62,14 @@ Connexion : <http://localhost:8080/connexion> ou `POST /api/login` (`{"email", "
 
 Écran : <http://localhost:8080/imports> (dépôt, compte rendu, rejets par numéro de ligne). API : `POST /api/imports` (multipart : `fichier` + `type` parmi `collaborateurs`, `projets`, `temps`) et `GET /api/imports/{id}`, décrites dans le contrat OpenAPI. Un fichier rejoué met à jour sans doublon (clés d'unicité en base) ; une ligne en erreur est rejetée avec son numéro ; rien n'est supprimé. L'import écrit par les interfaces d'écriture des modules (`src/Projet/Write`, `src/Temps/Write`), pas dans leurs tables. L'import est réservé au directeur et vérifié côté serveur par la même politique que le reste (US-008). Limite (`shortcut:` dans le code) : trois types de fichiers sur treize.
 
+### Staffing à huit semaines (US-013)
+
+Écran : <http://localhost:8080/staffing> (les projets visibles) et `/staffing/{id}` (un projet) ; API : `GET /api/projets/{id}/staffing`, décrite dans le contrat OpenAPI. Huit semaines à partir de `REFERENCE_DATE`, le ferme et le provisoire distingués par un libellé, une bordure et une trame, le besoin non couvert calculé par `App\Pilotage\Staffing` (somme par profil de besoin − affecté, si positif ; le provisoire compte comme affecté). Un chef de projet ne voit que les équipes de ses projets, vérifié côté serveur par `StaffingService`. Un jour d'absence apparaît, jamais son motif : la table `absences` n'en porte aucun, et il ne faut pas en ajouter (NFR-007). Limite (`shortcut:` dans le code) : `/staffing` rend tous les projets visibles sur une page, sans filtre par site ni par profil.
+
+### Saisie du reste à faire (US-011)
+
+Écran : le formulaire et l'historique de la fiche projet (`/projets/{id}`), un composant Live (Symfony UX, ADR-02) qui enregistre et recalcule l'atterrissage, les marges et le statut sans recharger la page ; API : `PUT /api/projets/{id}/lots/{lot}/reste-a-faire` (`{"jours": 42.5, "valeur_precedente": 28}`), décrite dans le contrat OpenAPI. Les deux appellent `App\Web\Portfolio\RemainingWorkService` : mêmes droits (le chef de projet saisit sur ses projets, le directeur ajuste sur tous), mêmes refus en français, auteur et date pris côté serveur. Une valeur négative ou illisible répond 422 et ne change rien ; une saisie concurrente sur le même lot et la même date répond 409 et n'écrase rien. Règles détaillées dans `docs/03-donnees.md`. Limite (`shortcut:` dans le code) : le lot est un nom libre, il n'existe pas de table des lots.
+
 ## Configuration
 
 Variables d'environnement lues par `compose.yaml` (liste et valeurs par défaut dans `.env.example`) :
@@ -71,7 +79,7 @@ Variables d'environnement lues par `compose.yaml` (liste et valeurs par défaut 
 | `REFERENCE_DATE` | `2027-01-18` | Date de référence du jeu fictif, au format AAAA-MM-JJ. Jamais écrite dans le code : `REFERENCE_DATE=2027-02-01 docker compose up -d` suffit. |
 | `APP_PORT` | `8080` | Port local de l'application. |
 | `POSTGRES_USER`, `POSTGRES_DB` | `app` | Compte et base PostgreSQL. |
-| `APP_SECRET` | généré | À fournir seulement pour garder les sessions entre redémarrages. |
+| `APP_SECRET` | généré | À fournir seulement pour garder les sessions entre redémarrages. Les composants Live signent leur état avec : `tests/bootstrap.php` en génère un si `docker compose exec` n'en a pas. |
 
 ## Tests et contrôles qualité
 

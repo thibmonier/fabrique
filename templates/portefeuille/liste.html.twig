@@ -1,0 +1,67 @@
+{% extends 'acces/layout.html.twig' %}
+
+{% block title %}Projets – Pilotage de projets{% endblock %}
+
+{# Every figure arrives calculated and worded by ProjectListPresenter: this template only lays it out (US-009).
+   Reference: the "Mes projets" table of design/maquettes/accueil-chef-de-projet.html. #}
+{% macro sort_header(sort, key, label, order, num = false) %}
+    <th scope="col" data-sort="{{ key }}"{% if sort.value == key %} aria-sort="{{ order }}"{% endif %}{% if num %} class="num"{% endif %}>
+        <a href="{{ path('app_projects', {tri: key, q: app.request.query.get('q')|default(null)}) }}"{% if sort.value == key %} aria-current="true"{% endif %}>{{ label }}<span class="sr-only">{{ sort.value == key ? ' (tri actif)' : ', trier' }}</span></a>
+    </th>
+{% endmacro %}
+
+{% block body %}
+{% import _self as list %}
+<div class="page-head">
+    <div>
+        <h1>Projets</h1>
+        <p class="muted">Triés par {{ sort.label }}.</p>
+    </div>
+</div>
+
+<section class="card" aria-labelledby="mes-projets">
+    <h2 id="mes-projets">{{ app.user.role.value == 'directeur' ? 'Tous les projets' : 'Mes projets' }} ({{ lines|length }})</h2>
+    {% if lines is empty %}
+        {# An empty search and an empty portfolio are two different situations (see acces/_projets). #}
+        {% if search is not empty %}
+            <p class="empty" data-empty>Aucun projet ne correspond à « {{ search }} ».</p>
+        {% else %}
+            <p class="empty" data-empty>Aucun projet ne vous est attribué pour le moment. Dès qu'un projet vous sera confié, il apparaîtra ici avec sa santé, sa dérive, sa marge et son prochain jalon.</p>
+        {% endif %}
+    {% else %}
+    <div class="table-scroll">
+    <table class="project-list" data-controller="clickable-row" data-action="click->clickable-row#open">
+        <caption class="sr-only">Projets visibles, triés par {{ sort.label }}</caption>
+        <thead>
+            <tr>
+                <th scope="col">Projet</th>
+                <th scope="col">Santé</th>
+                <th scope="col" class="num">Consommé / vendu</th>
+                <th scope="col" class="num">Atterrissage</th>
+                {{ list.sort_header(sort, 'derive', 'Dérive', 'descending', true) }}
+                <th scope="col" class="num">Marge vendue</th>
+                {{ list.sort_header(sort, 'jalon', 'Prochain jalon', 'ascending') }}
+            </tr>
+        </thead>
+        <tbody>
+        {% for line in lines %}
+            <tr data-project="{{ line.id }}" data-href="{{ path('app_project', {id: line.id}) }}">
+                <th scope="row"><a href="{{ path('app_project', {id: line.id}) }}">{{ line.name }}</a><br><span class="hint">{{ line.client }}</span></th>
+                <td><span class="pill pill-{{ line.status.value }}" data-status="{{ line.status.value }}">{{ line.statusWord }}</span></td>
+                <td class="num">{{ line.consumedOverSold }}</td>
+                <td class="num">{{ line.landing }}</td>
+                <td class="num">
+                    {# The colour is the meaning of the figure (its status criterion), never its sign; a drift that cannot be calculated has no status colour, only its reason (docs/04). #}
+                    <strong{% if line.driftStatus.value|default('') == 'rouge' %} class="num-critical"{% elseif line.driftStatus.value|default('') == 'orange' %} class="num-warning"{% endif %} data-drift>{{ line.drift }}</strong>
+                    {% if line.driftRequest %}<br><span class="hint">{{ line.driftRequest }}</span>{% endif %}
+                </td>
+                <td class="num{{ line.marginIsLoss ? ' num-negative' }}" data-margin>{{ line.margin }}</td>
+                <td data-milestone>{{ line.milestone }}<br><span class="hint"><time datetime="{{ line.milestoneDate|date('Y-m-d') }}">{{ line.milestoneDate|date('d/m/Y') }}</time></span></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

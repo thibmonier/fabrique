@@ -210,12 +210,12 @@ stories:
 
   US-009:
     title: "Liste des projets triée par dérive"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
       total: 7
-      completed: 0
+      completed: 7
       list:
         - TASK-072
         - TASK-073
@@ -225,18 +225,20 @@ stories:
         - TASK-077
         - TASK-078
       status:
-        TASK-072: to-do
-        TASK-073: to-do
-        TASK-074: to-do
-        TASK-075: to-do
-        TASK-076: to-do
-        TASK-077: to-do
-        TASK-078: to-do
+        TASK-072: done
+        TASK-073: done
+        TASK-074: done
+        TASK-075: done
+        TASK-076: done
+        TASK-077: done
+        TASK-078: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: in-progress, to: review, at: "2026-12-26T09:01:43Z", note: "Vague 1 integree et verifiee" }
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T08:49:08Z", note: "Vague 1 de l'auto-sprint 3" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
@@ -285,12 +287,12 @@ stories:
 
   US-011:
     title: "Saisie du reste à faire par lot, historisée"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
-      total: 7
-      completed: 0
+      total: 8
+      completed: 8
       list:
         - TASK-079
         - TASK-080
@@ -299,19 +301,23 @@ stories:
         - TASK-083
         - TASK-084
         - TASK-085
+        - TASK-102
       status:
-        TASK-079: to-do
-        TASK-080: to-do
-        TASK-081: to-do
-        TASK-082: to-do
-        TASK-083: to-do
-        TASK-084: to-do
-        TASK-085: to-do
+        TASK-079: done
+        TASK-080: done
+        TASK-081: done
+        TASK-082: done
+        TASK-083: done
+        TASK-084: done
+        TASK-085: done
+        TASK-102: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: in-progress, to: review, at: "2026-12-26T09:51:20Z", note: "Vague 3 integree et verifiee" }
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T09:23:30Z", note: "Vague 3, avec TASK-102 ajoutee apres audit" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
@@ -319,12 +325,12 @@ stories:
         note: "Story created"
   US-012:
     title: "Échéancier de facturation et alerte de retard"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
       total: 6
-      completed: 0
+      completed: 6
       list:
         - TASK-086
         - TASK-087
@@ -333,17 +339,19 @@ stories:
         - TASK-090
         - TASK-091
       status:
-        TASK-086: to-do
-        TASK-087: to-do
-        TASK-088: to-do
-        TASK-089: to-do
-        TASK-090: to-do
-        TASK-091: to-do
+        TASK-086: done
+        TASK-087: done
+        TASK-088: done
+        TASK-089: done
+        TASK-090: done
+        TASK-091: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: in-progress, to: review, at: "2026-12-26T09:20:22Z", note: "Vague 2 integree, conflits resolus, verifiee" }
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T09:03:19Z", note: "Vague 2 de l'auto-sprint 3" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
@@ -351,12 +359,12 @@ stories:
         note: "Story created"
   US-013:
     title: "Staffing prévu à 8 semaines, ferme et provisoire"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
       total: 6
-      completed: 0
+      completed: 6
       list:
         - TASK-092
         - TASK-093
@@ -365,17 +373,19 @@ stories:
         - TASK-096
         - TASK-097
       status:
-        TASK-092: to-do
-        TASK-093: to-do
-        TASK-094: to-do
-        TASK-095: to-do
-        TASK-096: to-do
-        TASK-097: to-do
+        TASK-092: done
+        TASK-093: done
+        TASK-094: done
+        TASK-095: done
+        TASK-096: done
+        TASK-097: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: in-progress, to: review, at: "2026-12-26T09:20:22Z", note: "Vague 2 integree, conflits resolus, verifiee" }
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T09:03:19Z", note: "Vague 2 de l'auto-sprint 3" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
@@ -417,25 +427,27 @@ stories:
         note: "Story created"
   US-016:
     title: "Thème clair par défaut et choix conservé"
-    status: ready-for-dev
+    status: review
     story_points: 3
     epic_id: "EPIC-002"
     tasks:
       total: 3
-      completed: 0
+      completed: 3
       list:
         - TASK-098
         - TASK-099
         - TASK-100
       status:
-        TASK-098: to-do
-        TASK-099: to-do
-        TASK-100: to-do
+        TASK-098: done
+        TASK-099: done
+        TASK-100: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: in-progress, to: review, at: "2026-12-26T09:01:43Z", note: "Vague 1 integree et verifiee" }
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T08:49:08Z", note: "Vague 1 de l'auto-sprint 3" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
@@ -734,7 +746,7 @@ stories:
 cross_cutting_tasks:
   TASK-101:
     title: "Régénérer le contrat OpenAPI et le commiter"
-    status: to-do
+    status: done
     sprint_id: "sprint-3-portefeuille_et_saisie"
     estimated_hours: 1
   TASK-071:

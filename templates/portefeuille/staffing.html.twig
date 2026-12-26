@@ -1,0 +1,102 @@
+{% extends 'acces/layout.html.twig' %}
+
+{% block title %}Staffing – Pilotage de projets{% endblock %}
+
+{# Every figure arrives calculated by Pilotage (StaffingView); this template lays it out (US-013, PRJ-08).
+   Reference: the tables of design/maquettes/dashboard-staffing.html (weeks as columns, a scrolling table on a narrow screen).
+   Firm and provisional are told apart by a word AND a border and a hatch, never by their colour alone (docs/04).
+   An absence shows its days and nothing else: no reason is read, stored or shown (NFR-007). #}
+{% macro week_head(weeks) %}
+    {% for week in weeks %}
+        <th scope="col" class="num" data-week="{{ week|date('Y-m-d') }}">S{{ week|date('W') }}<br><span class="hint"><time datetime="{{ week|date('Y-m-d') }}">{{ week|date('d/m') }}</time></span></th>
+    {% endfor %}
+{% endmacro %}
+
+{% macro gap(week) %}
+    {% if week.uncovered.zero %}
+        {% if week.needed.zero %}—{% else %}Couvert{% endif %}
+    {% else %}
+        <strong class="num-critical" data-uncovered>Manque {{ week.uncovered|days }} j</strong>
+    {% endif %}
+{% endmacro %}
+
+{% block body %}
+{% import _self as staffing %}
+<div class="page-head">
+    <div>
+        <h1>Staffing prévu</h1>
+        <p class="muted">Huit semaines à partir du <time datetime="{{ view.weeks|first|date('Y-m-d') }}">{{ view.weeks|first|date('d/m/Y') }}</time> · {{ app.user.role.value == 'directeur' ? 'toute l’entité' : 'les équipes de mes projets' }}.</p>
+    </div>
+</div>
+
+<ul class="staff-legend" data-legend aria-label="Légende">
+    <li><span class="staff-chip staff-firm">Ferme</span> personne affectée</li>
+    <li><span class="staff-chip staff-provisional">Provisoire</span> affectation à confirmer</li>
+    <li><span class="staff-chip staff-absence">Absence</span> jours d’absence, sans autre précision</li>
+</ul>
+
+{% if view.projects is empty %}
+    <section class="card"><p class="empty" data-empty>Aucun projet ne vous est attribué pour le moment : son staffing apparaîtra ici dès qu’un projet vous sera confié.</p></section>
+{% endif %}
+
+{% if not single and view.projects|length > 0 %}
+<section class="card" aria-labelledby="total" data-total>
+    <h2 id="total">Total des projets affichés</h2>
+    <div class="table-scroll">
+    <table class="staffing">
+        <caption class="sr-only">Besoin non couvert et jours d’absence de ces équipes, par semaine</caption>
+        <thead><tr><th scope="col">Semaine</th>{{ staffing.week_head(view.weeks) }}</tr></thead>
+        <tbody>
+            <tr data-row="non-couvert">
+                <th scope="row">Besoin non couvert</th>
+                {% for total in view.totals %}
+                    <td class="num" data-week="{{ total.week|date('Y-m-d') }}">{% if total.uncovered.zero %}Couvert{% else %}<strong class="num-critical" data-uncovered>Manque {{ total.uncovered|days }} j</strong>{% endif %}</td>
+                {% endfor %}
+            </tr>
+            <tr data-row="absences">
+                <th scope="row">Jours d’absence de ces équipes</th>
+                {% for total in view.totals %}
+                    <td class="num" data-week="{{ total.week|date('Y-m-d') }}">{{ total.absence|days }}</td>
+                {% endfor %}
+            </tr>
+        </tbody>
+    </table>
+    </div>
+</section>
+{% endif %}
+
+{% for project in view.projects %}
+<section class="card" aria-labelledby="projet-{{ project.id }}" data-project="{{ project.id }}">
+    <h2 id="projet-{{ project.id }}"><a href="{{ path('app_project', {id: project.id}) }}">{{ project.name }}</a> <span class="hint">{{ project.id }}</span></h2>
+    {% if project.empty %}
+        <p class="empty" data-empty>Aucune affectation prévue sur ces huit semaines : le besoin éventuel ci-dessous n’est couvert par personne. Les affectations apparaîtront ici dès qu’elles seront importées.</p>
+    {% endif %}
+    <div class="table-scroll">
+    <table class="staffing">
+        <caption class="sr-only">Staffing de {{ project.name }}, semaine par semaine</caption>
+        <thead><tr><th scope="col">Personne</th>{{ staffing.week_head(view.weeks) }}</tr></thead>
+        <tbody>
+        {% for person in project.people %}
+            <tr data-person="{{ person.id }}">
+                <th scope="row">{{ person.name }}<br><span class="hint">{{ person.profile }}</span></th>
+                {% for cell in person.cells %}
+                    <td data-week="{{ cell.week|date('Y-m-d') }}">
+                        {% if not cell.firm.zero %}<span class="staff-chip staff-firm" data-status="ferme">Ferme {{ cell.firm|days }} j</span>{% endif %}
+                        {% if not cell.provisional.zero %}<span class="staff-chip staff-provisional" data-status="provisoire">Provisoire {{ cell.provisional|days }} j</span>{% endif %}
+                        {% if not cell.absence.zero %}<span class="staff-chip staff-absence" data-absence>Absence {{ cell.absence|days }} j</span>{% endif %}
+                    </td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr data-row="ferme"><th scope="row">Ferme (jours)</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ w.firm|days }}</td>{% endfor %}</tr>
+            <tr data-row="provisoire"><th scope="row">Provisoire (jours)</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ w.provisional|days }}</td>{% endfor %}</tr>
+            <tr data-row="besoin"><th scope="row">Besoin (jours)</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ w.needed|days }}</td>{% endfor %}</tr>
+            <tr data-row="non-couvert"><th scope="row">Besoin non couvert</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ staffing.gap(w) }}</td>{% endfor %}</tr>
+        </tfoot>
+    </table>
+    </div>
+</section>
+{% endfor %}
+{% endblock %}

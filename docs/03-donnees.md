@@ -123,6 +123,7 @@ Les index suivent les lectures réelles, pas les clés étrangères par principe
 | --- | --- | --- |
 | `temps` | `(projet_id, semaine_du)` | Le temps consommé d'un projet jusqu'à une date, lu par le calcul comme par le coût |
 | `historique_statuts` | `(projet_id, calcule_le, id)` | Le dernier statut d'un projet, lu à chaque calcul pour décider d'écrire ou non, et son historique dans l'ordre des dates |
+| `affectations` | `(semaine_du, statut)` | Le staffing d'une fenêtre de huit semaines, ferme et provisoire distingués (US-013). L'index sert la fenêtre de semaines ; le projet se filtre ensuite sur la clé primaire |
 
 Chaque lecture de `temps` filtre sur `projet_id` : la fiche projet, le portefeuille et
 le coût par profil. C'est le premier point de rupture connu de l'architecture de
@@ -142,3 +143,13 @@ c'est son choix correct, pas un défaut.
 | `cas-limites/temps.csv` | Temps, dont un doublon exact et un projet inconnu | Doublon ignoré, projet inconnu en anomalie |
 | `cas-limites/reste_a_faire.csv` | Saisies récentes, anciennes ou absentes | Statuts selon l'ancienneté |
 | `cas-limites/attendus.csv` | Statut et motif par projet | À reproduire à l'identique |
+
+## Saisie du reste à faire (US-011, PRJ-03)
+
+La table `reste_a_faire` est historisée par sa clé `(projet_id, lot, date_saisie)` : une saisie d'un autre jour s'ajoute, une saisie du même jour remplace celle que son auteur a lue.
+
+- **Auteur** : l'identifiant du collaborateur pour un chef de projet, celui du compte pour le directeur (dont l'ajustement est ainsi tracé comme venant de lui). Il vient du serveur, jamais du corps de la requête.
+- **Date** : la date de référence de l'application, injectée ; jamais l'horloge, jamais le formulaire.
+- **Valeur** : un nombre de jours, zéro ou plus, deux décimales au plus, 99 999,99 au plus. La virgule et le point sont acceptés. Toute autre valeur est refusée avec un message en français et rien n'est écrit.
+- **Concurrence** : la saisie porte la valeur que le lot avait pour la date du jour quand son auteur l'a lue (`valeur_precedente`, absente si le lot n'avait pas de saisie ce jour-là). Si la ligne a changé entre-temps, la saisie est refusée en conflit (HTTP 409) et la valeur enregistrée est conservée. L'écriture est un seul `INSERT … ON CONFLICT DO UPDATE … WHERE jours = valeur_precedente`, sans lecture préalable.
+- **Total retenu** : inchangé (docs/02), la dernière date de saisie du projet, tous lots confondus. Un lot qui n'a pas de saisie à cette date ne compte donc pas dans le total : l'écran le signale.

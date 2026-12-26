@@ -21,6 +21,7 @@ use ApiPlatform\Metadata\QueryParameter;
             parameters: [
                 'page' => new QueryParameter(description: 'Numéro de page, à partir de 1.', schema: ['type' => 'integer', 'minimum' => 1, 'default' => 1]),
                 'q' => new QueryParameter(description: 'Recherche par nom de projet ou client, comme le champ de la barre du haut. Elle restreint la liste visible, jamais ne l\'élargit ; `total` et `totaux` suivent les lignes retournées.', schema: ['type' => 'string']),
+                'tri' => new QueryParameter(description: 'Ordre de la liste : `derive` (dérive décroissante, par défaut ; une dérive non calculable vient en dernier) ou `jalon` (date du prochain jalon). Une autre valeur est refusée (400).', schema: ['type' => 'string', 'enum' => ['derive', 'jalon'], 'default' => 'derive']),
                 'par_page' => new QueryParameter(description: 'Taille de page (25 par défaut, 100 au plus).', schema: ['type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'default' => 25]),
             ],
         ),

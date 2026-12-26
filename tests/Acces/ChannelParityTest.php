@@ -4,7 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Acces;
 
+use App\Tests\Pilotage\ExpectedValues;
+use App\Tests\Pilotage\ReferenceResults;
+use App\Tests\Web\ExpectedProjectList;
+use App\Tests\Web\ExpectedStaffing;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
 
 /**
  * US-008 / FR-028, API-02, NFR-004: the rights matrix on BOTH accesses. For each operation that
@@ -16,6 +21,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class ChannelParityTest extends AccesWebTestCase
 {
+    use InteractsWithLiveComponents;
+    use RestoresRemainingWork;
+
     private const ANONYMOUS = null;
 
     /** @return iterable<string, array{string, ?string, string, string, int}> */
@@ -230,6 +238,10 @@ final class ChannelParityTest extends AccesWebTestCase
             $screenIds = $crawler->filter('tbody a[href^="/projets/"]')->each(static fn($a): string => substr((string) $a->attr('href'), strlen('/projets/')));
 
             self::assertCount($count, $apiIds, $email);
+            // The same projects: the order is no longer shared with /accueil, since the API sorts by drift
+            // by default (US-009). The order is asserted against /projets in the list test below.
+            sort($apiIds);
+            sort($screenIds);
             self::assertSame($apiIds, $screenIds, $email);
         }
     }
@@ -328,5 +340,240 @@ final class ChannelParityTest extends AccesWebTestCase
         }
 
         return $response->getStatusCode();
+    }
+
+
+    /** @return iterable<string, array{string, string}> */
+    public static function listSorts(): iterable
+    {
+        foreach ([self::MANAGER_C01, self::MANAGER_C02, self::DIRECTOR] as $email) {
+            foreach (['derive', 'jalon'] as $sort) {
+                yield sprintf('%s / %s', $email, $sort) => [$email, $sort];
+            }
+        }
+    }
+
+    /**
+     * US-009 / TASK-074: the list of projects holds the same projects, in the same order, on the
+     * screen and in the API, for either sort. The expected order is the hand-written one.
+     */
+    #[DataProvider('listSorts')]
+    public function testTheListOfProjectsIsTheSameAndInTheSameOrderOnBothChannels(string $email, string $sort): void
+    {
+        $this->loginAs($email);
+
+        $this->client->request('GET', '/api/projets?tri=' . $sort . '&par_page=100');
+        $api = array_map(static fn(mixed $m): mixed => \is_array($m) ? $m['id'] : null, (array) $this->json()['membres']);
+        $crawler = $this->client->request('GET', '/projets?tri=' . $sort);
+        $screen = $crawler->filter('tbody tr[data-project]')->extract(['data-project']);
+
+        self::assertSame($screen, $api);
+        if (self::DIRECTOR === $email) {
+            self::assertSame(ExpectedProjectList::order('directeur', $sort), $api);
+        } elseif (self::MANAGER_C01 === $email) {
+            self::assertSame(ExpectedProjectList::order('chef_C01', $sort), $api);
+        }
+    }
+
+    /** @return iterable<string, array{string, ?string, string, string, int}> US-012: the billing schedule, screen and API, for every actor */
+    public static function billingSchedules(): iterable
+    {
+        $operations = [
+            ['billing schedule of own project P004', '/echeancier/P004', '/api/projets/P004/echeances', [401, 200, 404, 200]],
+            ['billing schedule of another manager\'s project P005', '/echeancier/P005', '/api/projets/P005/echeances', [401, 404, 200, 200]],
+            ['billing schedule of a project that does not exist', '/echeancier/P999', '/api/projets/P999/echeances', [401, 404, 404, 404]],
+        ];
+        $actors = ['anonymous' => self::ANONYMOUS, 'C01' => self::MANAGER_C01, 'C02' => self::MANAGER_C02, 'director' => self::DIRECTOR];
+        foreach ($operations as [$name, $screen, $api, $expected]) {
+            $i = 0;
+            foreach ($actors as $label => $email) {
+                yield sprintf('%s / %s', $name, $label) => [$name, $email, $screen, $api, $expected[$i++]];
+            }
+        }
+    }
+
+    #[DataProvider('billingSchedules')]
+    public function testTheBillingScheduleGivesTheSameAnswerOnBothChannelsAndItIsThePrescribedOne(string $name, ?string $email, string $screen, string $api, int $expected): void
+    {
+        if (null !== $email) {
+            $this->loginAs($email);
+        }
+
+        $this->client->request('GET', $screen);
+        $screenStatus = $this->screenStatus();
+        $this->client->request('GET', $api);
+
+        self::assertSame($expected, $screenStatus, "$name, screen");
+        self::assertSame($expected, $this->client->getResponse()->getStatusCode(), "$name, API");
+    }
+
+    /** US-012 / TASK-089: the screen and the API carry the same instalments and the same figures. */
+    public function testTheBillingScheduleCarriesTheSameFiguresOnBothChannels(): void
+    {
+        $this->loginAs(self::MANAGER_C01);
+
+        $crawler = $this->client->request('GET', '/echeancier/P004');
+        $screen = $crawler->filter('tr[data-echeance] [data-label]')->each(static fn($n): string => trim($n->text()));
+        $this->client->request('GET', '/api/projets/P004/echeances');
+        $api = $this->json();
+
+        self::assertSame($screen, array_column((array) $api['echeances'], 'libelle'));
+        self::assertSame($crawler->filter('[data-alert]')->count(), null === $api['alerte'] ? 0 : 1);
+    }
+
+    /** @return iterable<string, array{string, ?string, int}> */
+    public static function staffingRights(): iterable
+    {
+        $expected = ['P001' => [401, 200, 404, 200], 'P005' => [401, 404, 200, 200], 'P999' => [401, 404, 404, 404]];
+        $actors = ['anonymous' => self::ANONYMOUS, 'C01' => self::MANAGER_C01, 'C02' => self::MANAGER_C02, 'director' => self::DIRECTOR];
+        foreach ($expected as $id => $statuses) {
+            $i = 0;
+            foreach ($actors as $label => $email) {
+                yield sprintf('%s / %s', $id, $label) => [$id, $email, $statuses[$i++]];
+            }
+        }
+    }
+
+    /**
+     * US-013 / TASK-096, PRJ-08: the staffing of a project answers the same status on the screen and
+     * in the API for every actor. Another manager's project and a missing one are the same 404.
+     */
+    #[DataProvider('staffingRights')]
+    public function testStaffingAnswersTheSameStatusOnBothChannels(string $id, ?string $email, int $expected): void
+    {
+        if (null !== $email) {
+            $this->loginAs($email);
+        }
+
+        $this->client->request('GET', '/api/projets/' . $id . '/staffing');
+        $apiStatus = $this->client->getResponse()->getStatusCode();
+        $this->client->request('GET', '/staffing/' . $id);
+
+        self::assertSame($expected, $apiStatus, "API, staffing of $id");
+        self::assertSame($expected, $this->screenStatus(), "Screen, staffing of $id");
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function staffingReaders(): iterable
+    {
+        yield 'C01' => [self::MANAGER_C01];
+        yield 'director' => [self::DIRECTOR];
+    }
+
+    /**
+     * US-013 / TASK-096: the figures of the screen and of the API are the same ones, for the
+     * weeks of the project and for each person, and both agree with the hand-written expectation.
+     * The eight weeks start at the dataset's reference date, so the test sets it, then puts it back.
+     */
+    #[DataProvider('staffingReaders')]
+    public function testStaffingFiguresAreTheSameOnBothChannels(string $email): void
+    {
+        $this->withReferenceDate('2027-01-18', function () use ($email): void {
+            $this->loginAs($email);
+            $this->client->request('GET', '/api/projets/P001/staffing');
+            $api = $this->json();
+            $crawler = $this->client->request('GET', '/staffing/P001');
+
+            self::assertIsArray($api['semaines']);
+            foreach ($api['semaines'] as $week) {
+                self::assertIsArray($week);
+                $day = self::text($week['semaine_du']);
+                $expected = ExpectedStaffing::week('P001', $day);
+                self::assertSame($expected['non_couvert'], $week['non_couvert'], "API uncovered need, $day");
+                self::assertSame($expected['ferme'], $week['ferme'], "API firm days, $day");
+                $cell = fn(string $row): string => trim($crawler->filter(sprintf('tfoot tr[data-row="%s"] td[data-week="%s"]', $row, $day))->text());
+                self::assertSame(ExpectedStaffing::days(self::number($week['ferme'])), $cell('ferme'), "screen and API firm days, $day");
+                self::assertSame(ExpectedStaffing::days(self::number($week['provisoire'])), $cell('provisoire'), "screen and API provisional days, $day");
+                self::assertSame(ExpectedStaffing::days(self::number($week['besoin'])), $cell('besoin'), "screen and API need, $day");
+                self::assertStringContainsString(ExpectedStaffing::days(self::number($week['non_couvert'])), $cell('non-couvert'), "screen and API uncovered need, $day");
+            }
+            $apiPeople = array_map(static fn(mixed $p): mixed => \is_array($p) ? $p['collaborateur_id'] : null, (array) $api['equipe']);
+            self::assertSame($crawler->filter('tr[data-person]')->extract(['data-person']), $apiPeople, 'the same people, in the same order');
+        });
+    }
+
+    /**
+     * US-013 / TASK-094, NFR-007: no reason of absence leaves the API. An absence is a number of
+     * days: every key of the answer is one the contract names, and none of them is a reason.
+     */
+    public function testNoReasonOfAbsenceLeavesTheApi(): void
+    {
+        $this->withReferenceDate('2027-01-18', function (): void {
+            $this->loginAs(self::DIRECTOR);
+            $this->client->request('GET', '/api/projets/P001/staffing');
+            $api = $this->json();
+
+            self::assertSame(['id', 'projet', 'semaines', 'equipe', 'vide'], array_keys($api));
+            foreach ((array) $api['equipe'] as $person) {
+                self::assertIsArray($person);
+                self::assertSame(['collaborateur_id', 'nom', 'profil', 'semaines'], array_keys($person));
+                foreach ((array) $person['semaines'] as $week) {
+                    self::assertIsArray($week);
+                    self::assertSame(['semaine_du', 'ferme', 'provisoire', 'absence'], array_keys($week));
+                }
+            }
+            self::assertDoesNotMatchRegularExpression('/motif|raison|cause|maladie|cong[ée]/iu', (string) $this->client->getResponse()->getContent());
+        });
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function refusedRemainingWork(): iterable
+    {
+        foreach (ReferenceResults::remainingWork('valeurs_refusees')->keys() as $name) {
+            yield $name => [$name];
+        }
+    }
+
+    /**
+     * US-011 / TASK-102: the entry of remaining work on the form (a Live Component) and on
+     * PUT /api/projets/{id}/lots/{lot}/reste-a-faire refuse the same values with the same French
+     * sentence, and keep the previous value on both. The rights of the two doors are in RemainingWorkAccessTest.
+     */
+    #[DataProvider('refusedRemainingWork')]
+    public function testARefusedRemainingWorkEntryReadsTheSameOnTheScreenAndTheApi(string $name): void
+    {
+        $refused = ReferenceResults::remainingWork('valeurs_refusees', $name);
+        $this->snapshotRemainingWork();
+        $this->loginAs(self::MANAGER_C01);
+
+        try {
+            $this->client->request('PUT', '/api/projets/P001/lots/Recette/reste-a-faire', [], [], ['CONTENT_TYPE' => 'application/json'], json_encode(['jours' => $refused->string('saisie')], JSON_THROW_ON_ERROR));
+            $api = $this->json();
+            $screen = $this->createLiveComponent('ProjectSheetLive', ['projectId' => 'P001'], $this->client)->set('lot', 'Recette')->set('days', $refused->string('saisie'))->call('save')->render()->toString();
+
+            self::assertResponseStatusCodeSame(200, 'the screen answers with the form and its message');
+            self::assertSame($refused->string('message'), (new ExpectedValues($api))->children('violations')[0]->string('message'));
+            self::assertStringContainsString(htmlspecialchars($refused->string('message'), ENT_QUOTES | ENT_SUBSTITUTE), $screen, 'the screen says the same sentence');
+        } finally {
+            $this->restoreRemainingWork();
+        }
+    }
+
+    /** Runs a test body at another reference date: the container is rebuilt for it, and the suite's date is restored after. */
+    private function withReferenceDate(string $date, \Closure $body): void
+    {
+        $previous = $_SERVER['REFERENCE_DATE'] ?? '2031-03-05';
+        $this->setReferenceDate($date);
+        try {
+            static::ensureKernelShutdown();
+            $this->client = static::createClient();
+            $this->client->disableReboot();
+            $body();
+        } finally {
+            $this->setReferenceDate(\is_string($previous) ? $previous : '2031-03-05');
+        }
+    }
+
+    private function setReferenceDate(string $date): void
+    {
+        putenv('REFERENCE_DATE=' . $date);
+        $_SERVER['REFERENCE_DATE'] = $_ENV['REFERENCE_DATE'] = $date;
+    }
+
+    private static function number(mixed $value): float
+    {
+        self::assertIsNumeric($value);
+
+        return (float) $value;
     }
 }

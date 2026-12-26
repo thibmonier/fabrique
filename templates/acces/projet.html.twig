@@ -4,7 +4,6 @@
 
 {% block title %}{{ project.nom }} – Pilotage de projets{% endblock %}
 
-{# Every figure arrives calculated and formatted by ProjectSheetService: this template only lays it out (US-010). #}
 {# The breadcrumb replaces the lone back link: it says where the screen sits, not just how to leave. #}
 {% block breadcrumb %}
 <nav class="breadcrumb" aria-label="Fil d'Ariane">
@@ -16,92 +15,5 @@
 {% endblock %}
 
 {% block body %}
-
-<div class="page-head">
-    <div>
-        <h1>{{ project.nom }} <span class="pill pill-{{ sheet.health.status.value }}" data-status="{{ sheet.health.status.value }}">{{ sheet.health.word }}</span></h1>
-        <p class="muted">{{ project.client }} · {{ project.type }} · prochain jalon : {{ project.prochainJalon }}, {{ project.dateJalon|date('d/m/Y') }}</p>
-    </div>
-    <p class="muted" data-freshness>
-        {% if sheet.lastImportAt %}Dernier import : {{ sheet.lastImportAt|date('d/m/Y à H:i') }}{% else %}Aucun import enregistré : la fraîcheur des données est inconnue.{% endif %}
-    </p>
-</div>
-
-{# The word of the pastille and the sentences below carry the status: the colour and the shape only add to them (docs/04). #}
-<section class="card status-reasons" aria-labelledby="statut-motifs" data-status-reasons>
-    <h2 id="statut-motifs">Statut : {{ sheet.health.word|lower }} depuis le {{ sheet.health.since }}</h2>
-    {% if sheet.health.reasons is not empty %}
-    <ul class="plain" data-reasons>
-        {% for reason in sheet.health.reasons %}
-            <li data-criterion="{{ reason.criterion }}"><span class="chip {{ reason.status.value == 'rouge' ? 'chip-critical' : 'chip-warning' }}">{{ reason.status.value == 'rouge' ? 'Critique' : 'À surveiller' }}</span> {{ reason.text }}</li>
-        {% endfor %}
-    </ul>
-    {% elseif sheet.health.unknown is empty %}
-    <p class="muted" data-reasons>Aucun seuil n'est franchi.</p>
-    {% endif %}
-    {% if sheet.health.unknown is not empty %}
-    <h3>Critères non évaluables</h3>
-    <ul class="plain" data-unknown>
-        {% for reason in sheet.health.unknown %}
-            <li data-criterion="{{ reason.criterion }}"><span class="chip">Non évaluable</span> {{ reason.text }}</li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-    {% if sheet.health.reminders is not empty %}
-    <h3>Relances</h3>
-    <p class="muted">Elles ne changent pas la santé du projet.</p>
-    <ul class="plain" data-reminders>
-        {% for reason in sheet.health.reminders %}
-            <li data-criterion="{{ reason.criterion }}"><span class="chip">Relance</span> {{ reason.text }}</li>
-        {% endfor %}
-    </ul>
-    {% endif %}
-</section>
-
-{% if sheet.notices is not empty %}
-<section class="card notices" aria-labelledby="a-completer" data-notices>
-    <h2 id="a-completer">Données à compléter</h2>
-    <ul class="plain">
-        {% for notice in sheet.notices %}
-            <li><span class="chip">{{ notice.requiresAction ? 'Demande' : 'Information' }}</span> {{ notice.text }}</li>
-        {% endfor %}
-    </ul>
-</section>
-{% endif %}
-
-<div class="figures">
-    {% for figure in sheet.figures|merge(sheet.margins) %}
-    <section class="card figure" aria-labelledby="figure-{{ figure.key }}" data-figure="{{ figure.key }}">
-        <h2 class="figure-label" id="figure-{{ figure.key }}">{{ figure.label }}</h2>
-        {% if figure.value is null %}
-            <p class="figure-value figure-value-missing" data-figure-value aria-hidden="true">—</p>
-        {% elseif figure.calculation %}
-            {# The figure itself opens its calculation: the summary is a native control, so Enter and Space work with no script (US-006). #}
-            <details class="calculation" data-calculation>
-                <summary>
-                    <span class="figure-value{{ figure.loss ? ' num-negative' }}" data-figure-value>{{ figure.value }}</span>
-                    <span class="calculation-toggle">Voir le calcul<span class="sr-only"> de la {{ figure.label|lower }}</span></span>
-                </summary>
-                <p class="calculation-note" data-formula>{{ figure.calculation.formula }}</p>
-                <dl class="terms">
-                    {% for term in figure.calculation.terms %}
-                    <div data-term="{{ term.key }}"><dt>{{ term.label }}</dt><dd>{{ term.value }}</dd></div>
-                    {% endfor %}
-                </dl>
-                {% if figure.calculation.maskedReason %}<p class="calculation-note" data-masked>{{ figure.calculation.maskedReason }}</p>{% endif %}
-            </details>
-        {% else %}
-            <p class="figure-value" data-figure-value>{{ figure.value }}</p>
-        {% endif %}
-        {% if figure.loss %}<p><span class="chip chip-critical">Perte</span></p>{% endif %}
-        {% if figure.badge %}
-            {% set statut = {'rouge': {'classe': 'chip-critical', 'mot': 'Critique'}, 'orange': {'classe': 'chip-warning', 'mot': 'À surveiller'}}[figure.badgeStatus.value|default('vert')]|default(null) %}
-            <p><span class="chip{% if statut %} {{ statut.classe }}{% endif %}">
-                {% if figure.badgeCaption %}<span class="sr-only">{{ figure.badgeCaption }}</span>{% endif %}{{ figure.badge }}{% if statut %} · {{ statut.mot }}{% endif %}
-            </span></p>
-        {% endif %}
-        <p class="figure-hint">{{ figure.hint }}</p>
-    </section>
-    {% endfor %}
-</div>
+{{ component('ProjectSheetLive', {projectId: project.id}) }}
 {% endblock %}

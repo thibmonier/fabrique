@@ -62,6 +62,59 @@ final class CommonChromeTest extends AccesWebTestCase
         self::assertStringContainsString('Données fictives', $crawler->filter('header')->text());
     }
 
+    /**
+     * C2 — the mockups validated on 2026-12-24 all write "Données fictives · import du 18/01 à 06:00",
+     * and INT-02 asks for the last import's date on every screen. The code wrote the fixture's
+     * reference date instead, which is a different fact: the day the application calls today, not the
+     * day the figures came from. docs/04 now says so.
+     */
+    #[DataProvider('connectedScreens')]
+    public function testTheTopBarDatesTheLastImportAndNotToday(string $path): void
+    {
+        $this->anImportArrivedOn('2027-01-18 06:00:00');
+        $this->loginAs(self::DIRECTOR);
+
+        $crawler = $this->client->request('GET', $path);
+
+        self::assertSame(
+            'Données fictives · import du 18/01 à 06:00',
+            $crawler->filter('header p.origin')->text(),
+            'docs/04 and the validated mockups ask for the last import, not the reference date.',
+        );
+    }
+
+    /** With nothing imported, the mention says so rather than dating figures that never arrived. */
+    public function testTheTopBarSaysSoWhenNothingWasEverImported(): void
+    {
+        $this->loginAs(self::DIRECTOR);
+
+        $crawler = $this->client->request('GET', '/accueil');
+
+        self::assertSame('Données fictives · aucun import', $crawler->filter('header p.origin')->text());
+    }
+
+    protected function tearDown(): void
+    {
+        // The insertion below is a row added to shared fixtures. Without this rollback the import
+        // leaks into every later test, and the import screens would count one that never happened.
+        if ($this->connection()->isTransactionActive()) {
+            $this->connection()->rollBack();
+        }
+
+        parent::tearDown();
+    }
+
+    private function anImportArrivedOn(string $moment): void
+    {
+        $this->connection()->beginTransaction();
+        $this->connection()->executeStatement(
+            "INSERT INTO imports (id, type, file_name, imported_at, author_id, lines_read, lines_created,"
+            . " lines_updated, lines_rejected, seen_keys)"
+            . " VALUES (9001, 'projets', 'projets.csv', :moment, 'U01', 0, 0, 0, 0, '[]')",
+            ['moment' => $moment],
+        );
+    }
+
     #[DataProvider('connectedScreens')]
     public function testEveryScreenHasExactlyOnePageTitle(string $path): void
     {

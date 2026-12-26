@@ -26,6 +26,16 @@
         <p class="brand">Pilotage de projets</p>
         <p class="nav-section">Projets et activité</p>
         {% block nav_entries %}{% endblock %}
+        {# The portfolio entries are the same on every screen; the active one carries aria-current (US-009). #}
+        <a href="{{ path('app_projects') }}"{% if app.current_route == 'app_projects' %} aria-current="page"{% endif %}>
+            {{ ux_icon('lucide:folder-open', {class: 'icone'}) }}Projets
+        </a>
+        <a href="/echeancier"{% if app.request.pathInfo starts with '/echeancier' %} aria-current="page"{% endif %}>
+            {{ ux_icon('lucide:calendar-days', {class: 'icone'}) }}Échéancier
+        </a>
+        <a href="/staffing"{% if app.request.pathInfo starts with '/staffing' %} aria-current="page"{% endif %}>
+            {{ ux_icon('lucide:users', {class: 'icone'}) }}Staffing
+        </a>
     </nav>
     <div class="main-col">
         <header class="topbar">
@@ -34,7 +44,7 @@
                 <input type="search" id="recherche" name="q" value="{{ app.request.query.get('q') }}"
                        placeholder="Projet ou client" autocomplete="off">
             </form>
-            <p class="origin">Données fictives · données au {{ reference_date|date('d/m/Y') }}</p>
+            <p class="origin">Données fictives · {{ data_origin }}</p>
             {# One control, one mechanism, on every screen: the import pages used to carry their own. #}
             <div class="theme" role="group" aria-label="Thème" {{ stimulus_controller('theme') }}>
                 <button type="button" data-theme-choice="light" aria-current="false"

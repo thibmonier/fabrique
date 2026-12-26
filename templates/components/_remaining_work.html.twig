@@ -1,0 +1,56 @@
+{# US-011: the days field is a text field with a numeric keypad (inputmode), not type="number": a number field refuses the French decimal comma in some browsers and silently drops it in others. The server reads both "42,5" and "42.5". #}
+{# US-011: entering and reading the remaining work of a lot. The form is a native form; the Live Component only saves it without a reload. #}
+{% set history = this.history %}
+<section class="card remaining-work" aria-labelledby="reste-saisie" data-remaining-work>
+    <h2 id="reste-saisie">Saisir le reste à faire</h2>
+    <p class="muted">La saisie porte la date du jour et votre nom. Une saisie d'un autre jour s'ajoute à l'historique ; le reste à faire retenu est la dernière saisie, tous lots confondus.</p>
+
+    <form class="remaining-form" novalidate data-action="live#action:prevent" data-live-action-param="save">
+        <div class="field">
+            <label for="rf-lot">Lot</label>
+            <input type="text" id="rf-lot" name="lot" list="rf-lots" maxlength="120" autocomplete="off" required
+                   value="{{ this.lot }}" data-model="on(change)|lot"
+                   {% if this.errorField == 'lot' %}aria-invalid="true" aria-describedby="rf-erreur"{% endif %}>
+            <datalist id="rf-lots">
+                {% for lot in history %}<option value="{{ lot.name }}"></option>{% endfor %}
+            </datalist>
+            {% if this.expected is not null %}
+                <p class="hint" data-expected>Ce lot vaut déjà {{ this.expectedLabel }} j pour aujourd'hui : votre saisie le remplacera.</p>
+            {% endif %}
+        </div>
+        <div class="field">
+            <label for="rf-jours">Reste à faire, en jours</label>
+            <input type="text" id="rf-jours" name="jours" inputmode="decimal" autocomplete="off" required
+                   value="{{ this.days }}" data-model="norender|days"
+                   {% if this.errorField == 'jours' %}aria-invalid="true" aria-describedby="rf-erreur"{% endif %}>
+        </div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+
+    {# One live region for both outcomes, present before they happen so that a screen reader announces it. #}
+    <div class="remaining-feedback" role="status" aria-live="polite" data-feedback>
+        {% if this.error %}<p class="message error" id="rf-erreur" data-error>{{ this.error }}</p>{% endif %}
+        {% if this.saved %}<p class="message ok" data-saved>Reste à faire du lot « {{ this.saved }} » enregistré. L'atterrissage, les marges et le statut sont recalculés.</p>{% endif %}
+    </div>
+
+    <h3>Historique des saisies</h3>
+    {% for lot in history %}
+        <div class="table-scroll" data-lot="{{ lot.name }}">
+            <table>
+                <caption>Lot « {{ lot.name }} »{% if lot.outOfTotal %} <span class="chip chip-warning" data-out-of-total>Hors du total : pas de saisie à la dernière date</span>{% endif %}</caption>
+                <thead><tr><th scope="col">Date</th><th scope="col" class="num">Reste à faire</th><th scope="col">Saisi par</th></tr></thead>
+                <tbody>
+                {% for line in lot.lines %}
+                    <tr data-entry>
+                        <td>{{ line.on|date('d/m/Y') }}</td>
+                        <td class="num">{{ line.daysLabel }} j</td>
+                        <td>{{ line.author }}{% if line.adjustment %} <span class="chip" data-adjustment>Ajustement du directeur</span>{% endif %}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="muted" data-no-history>Aucune saisie pour ce projet : saisissez un premier lot ci-dessus.</p>
+    {% endfor %}
+</section>

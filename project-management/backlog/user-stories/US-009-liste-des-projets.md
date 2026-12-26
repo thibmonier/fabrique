@@ -73,7 +73,7 @@ Scénario: Dérive non calculable
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Tableau trié, ligne cliquable, état vide, conforme à dashboard-projets.html |
+| Interface | Tableau trié, ligne cliquable, état vide, conforme à liste-projets.html et liste-projets-sombre.html, repris du tableau « Les 12 projets actifs » de dashboard-projets.html |
 | API | GET /api/projets?tri=derive, paginé |
 | Persistance | Index sur chef_de_projet_id pour le filtrage des droits |
 
