@@ -36,7 +36,7 @@
 {% import _self as staffing %}
 <div class="page-head">
     <div>
-        <h1>Staffing prévu</h1>
+        <h1>{% if view.weeks is empty %}Aucune semaine à couvrir{% elseif view.uncoveredTotal.zero %}Aucun besoin non couvert sur {{ view.weeks|length }} semaines{% else %}Il manque {{ view.uncoveredTotal|days }} j de staffing sur {{ view.weeks|length }} semaines{% endif %}</h1>
         <p class="muted">Huit semaines à partir du <time datetime="{{ view.weeks|first|date('Y-m-d') }}">{{ view.weeks|first|date('d/m/Y') }}</time> · {{ app.user.role.value == 'directeur' ? 'toute l’entité' : 'les équipes de mes projets' }}.</p>
     </div>
 </div>

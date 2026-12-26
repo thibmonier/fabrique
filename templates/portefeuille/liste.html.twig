@@ -14,7 +14,7 @@
 {% import _self as list %}
 <div class="page-head">
     <div>
-        <h1>Projets</h1>
+        <h1>{% if lines is empty %}Aucun projet à suivre{% elseif alerts == 0 %}Aucune alerte sur vos {{ lines|length }} projets{% else %}{{ alerts }} alerte{{ alerts > 1 ? 's' }} sur vos {{ lines|length }} projets{% endif %}</h1>
         <p class="muted">Triés par {{ sort.label }}.</p>
     </div>
 </div>

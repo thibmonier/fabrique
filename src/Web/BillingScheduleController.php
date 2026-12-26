@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Web;
 
+use App\Web\Portfolio\BillingSheetLine;
+use App\Web\Portfolio\BillingSheet;
 use App\Web\Portfolio\BillingScheduleRepository;
 use App\Web\Portfolio\BillingSchedulePresenter;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -18,12 +20,31 @@ final class BillingScheduleController extends AbstractController
     #[Route('/echeancier', name: 'app_billing', methods: ['GET'])]
     public function all(): Response
     {
-        return $this->render('portefeuille/echeancier.html.twig', ['sheets' => array_map($this->presenter->present(...), $this->schedules->visible()), 'single' => false]);
+        $sheets = array_map($this->presenter->present(...), $this->schedules->visible());
+
+        return $this->render('portefeuille/echeancier.html.twig', ['sheets' => $sheets, 'single' => false, 'late' => self::lateInstalments($sheets)]);
     }
 
     #[Route('/echeancier/{id}', name: 'app_billing_project', methods: ['GET'], requirements: ['id' => '[A-Za-z0-9_-]{1,16}'])]
     public function project(string $id): Response
     {
-        return $this->render('portefeuille/echeancier.html.twig', ['sheets' => [$this->presenter->present($this->schedules->forProject($id))], 'single' => true]);
+        $sheets = [$this->presenter->present($this->schedules->forProject($id))];
+
+        return $this->render('portefeuille/echeancier.html.twig', ['sheets' => $sheets, 'single' => true, 'late' => self::lateInstalments($sheets)]);
+    }
+
+    /**
+     * What the page title states (US-035): the overdue instalments the repository already marked.
+     *
+     * @param list<BillingSheet> $sheets
+     */
+    private static function lateInstalments(array $sheets): int
+    {
+        $late = 0;
+        foreach ($sheets as $sheet) {
+            $late += count(array_filter($sheet->lines, static fn(BillingSheetLine $l): bool => null !== $l->late));
+        }
+
+        return $late;
     }
 }

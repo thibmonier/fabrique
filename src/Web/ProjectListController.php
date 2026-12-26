@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Web;
 
+use App\Pilotage\Status;
+use App\Web\Portfolio\ProjectListLine;
 use App\Web\Portfolio\ProjectListPresenter;
 use App\Web\Portfolio\ProjectListRepository;
 use App\Web\Portfolio\ProjectSort;
@@ -29,10 +31,14 @@ final class ProjectListController extends AbstractController
         $search = trim($request->query->getString('q'));
         $view = $this->projects->list($sort, $search);
 
+        $lines = array_map($this->presenter->line(...), $view->rows);
+
         return $this->render('portefeuille/liste.html.twig', [
             'sort' => $sort,
             'search' => $search,
-            'lines' => array_map($this->presenter->line(...), $view->rows),
+            'lines' => $lines,
+            // What the page title states (US-035): the figure comes from the status Pilotage set.
+            'alerts' => count(array_filter($lines, static fn(ProjectListLine $l): bool => Status::Green !== $l->status)),
         ]);
     }
 }
