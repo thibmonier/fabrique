@@ -6,7 +6,7 @@
 | Persona | P-001 Chef de projet |
 | Points | 8 |
 | MoSCoW | Must |
-| Sprint | sprint-5 |
+| Sprint | sprint-4 |
 
 ## Card
 
@@ -86,7 +86,7 @@ Scénario: Projets d'autres chefs de projet
 
 | Sens | Stories |
 | --- | --- |
-| Bloquée par | US-007 |
+| Bloquée par | US-007, US-035 |
 | Bloque | US-024, US-028 |
 
 ## INVEST

@@ -3,7 +3,7 @@
 project: fabrique
 track: enterprise
 initialized_at: 2026-12-24T08:27:14Z
-updated_at: 2026-12-26T13:54:17Z
+updated_at: "2026-12-26T16:44:00Z"
 current_phase: implementation
 
 # Track imposé par l'option --enterprise, et confirmé par le score de
@@ -146,5 +146,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Arbitrer les ecarts de maquette restants, puis demarrer le sprint 4"
-next_command: "/bear-workflow:start 4"
+next_action: "Sprint 4 pret : lancer l'implementation, la grille (US-035) en premier"
+next_command: "/bear-workflow:auto-sprint 4"

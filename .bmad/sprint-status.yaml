@@ -1,11 +1,11 @@
 # .bmad/sprint-status.yaml
 version: "1.0"
 metadata:
-  sprint_id: "sprint-3-portefeuille_et_saisie"
-  name: "Le portefeuille, et les chiffres qu'on y saisit"
+  sprint_id: "sprint-4-grille_et_graphiques"
+  name: "L'application ressemble a ses maquettes"
   start_date: "2026-12-26"
   end_date: "2027-01-09"
-  goal: "Un chef de projet lit tout son portefeuille d'un ecran, et saisit dans l'application les chiffres dont le statut depend"
+  goal: "Un chef de projet ouvre un ecran et le lit d'un coup d'oeil : une composition, quatre chiffres qui repondent a une question, et des graphiques qui montrent la derive"
   capacity_points: 24
 stories:
   US-001:
@@ -557,12 +557,22 @@ stories:
         note: "Story created"
   US-023:
     title: "Accueil du chef de projet : alertes classées et expliquées"
-    status: backlog
+    status: ready-for-dev
     story_points: 8
     epic_id: "EPIC-004"
     tasks:
-      total: 0
+      total: 8
       completed: 0
+      list: [TASK-117, TASK-118, TASK-119, TASK-120, TASK-121, TASK-122, TASK-123, TASK-124]
+      status:
+        TASK-117: to-do
+        TASK-118: to-do
+        TASK-119: to-do
+        TASK-120: to-do
+        TASK-121: to-do
+        TASK-122: to-do
+        TASK-123: to-do
+        TASK-124: to-do
     acceptance_criteria:
       total: 5
       validated: 0
@@ -743,7 +753,100 @@ stories:
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
 # Taches transverses : rattachees a aucune story, cle racine du schema.
+  US-035:
+    title: "Une grille unique, des cartes a la taille de leur contenu"
+    status: ready-for-dev
+    story_points: 5
+    epic_id: "EPIC-002"
+    priority: "must"
+    tasks:
+      total: 6
+      completed: 0
+      list: [TASK-103, TASK-104, TASK-105, TASK-106, TASK-107, TASK-108]
+      status:
+        TASK-103: to-do
+        TASK-104: to-do
+        TASK-105: to-do
+        TASK-106: to-do
+        TASK-107: to-do
+        TASK-108: to-do
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-26T16:40:03Z"
+        note: "Story created for sprint 4, visual reconvergence"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-26T16:40:03Z"
+        note: "Selected for sprint 4"
+  US-036:
+    title: "Les deux graphiques de la fiche, en SVG servi par le serveur"
+    status: ready-for-dev
+    story_points: 8
+    epic_id: "EPIC-002"
+    priority: "must"
+    tasks:
+      total: 8
+      completed: 0
+      list: [TASK-109, TASK-110, TASK-111, TASK-112, TASK-113, TASK-114, TASK-115, TASK-116]
+      status:
+        TASK-109: to-do
+        TASK-110: to-do
+        TASK-111: to-do
+        TASK-112: to-do
+        TASK-113: to-do
+        TASK-114: to-do
+        TASK-115: to-do
+        TASK-116: to-do
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-26T16:40:03Z"
+        note: "Story created for sprint 4, visual reconvergence"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-26T16:40:03Z"
+        note: "Selected for sprint 4"
+  US-037:
+    title: "La fiche porte les quatre cartes decidees"
+    status: ready-for-dev
+    story_points: 3
+    epic_id: "EPIC-002"
+    priority: "must"
+    tasks:
+      total: 4
+      completed: 0
+      list: [TASK-125, TASK-126, TASK-127, TASK-128]
+      status:
+        TASK-125: to-do
+        TASK-126: to-do
+        TASK-127: to-do
+        TASK-128: to-do
+    acceptance_criteria:
+      total: 5
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-26T16:40:03Z"
+        note: "Story created for sprint 4, visual reconvergence"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-26T16:40:03Z"
+        note: "Selected for sprint 4"
 cross_cutting_tasks:
+  TASK-129:
+    title: "Contrôle de composition en intégration continue"
+    status: to-do
   TASK-101:
     title: "Régénérer le contrat OpenAPI et le commiter"
     status: done
@@ -761,6 +864,15 @@ cross_cutting_tasks:
     estimated_hours: 3
 
 archived_sprints:
+  sprint-3-portefeuille_et_saisie:
+    stories:
+      US-009: {status: "done", points: 5}
+      US-011: {status: "done", points: 5}
+      US-012: {status: "done", points: 5}
+      US-013: {status: "done", points: 5}
+      US-016: {status: "done", points: 3}
+    cross_cutting_tasks:
+      TASK-101: {status: "done", title: "Garde-fou de la couverture des scenarios"}
   sprint-2-statuts_et_explication:
     stories:
       US-002: {status: "done", points: 3}
