@@ -287,11 +287,11 @@ stories:
 
   US-011:
     title: "Saisie du reste à faire par lot, historisée"
-    status: ready-for-dev
+    status: in-progress
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
-      total: 7
+      total: 8
       completed: 0
       list:
         - TASK-079
@@ -301,6 +301,7 @@ stories:
         - TASK-083
         - TASK-084
         - TASK-085
+        - TASK-102
       status:
         TASK-079: to-do
         TASK-080: to-do
@@ -309,11 +310,13 @@ stories:
         TASK-083: to-do
         TASK-084: to-do
         TASK-085: to-do
+        TASK-102: to-do
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T09:23:30Z", note: "Vague 3, avec TASK-102 ajoutee apres audit" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
