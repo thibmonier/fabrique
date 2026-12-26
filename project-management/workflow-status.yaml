@@ -83,7 +83,7 @@ phases:
       - "ADR-09 : accepté pour le prototype ; comparaison des bibliothèques CSS rouverte pour la v0"
   implementation:
     status: in_progress
-    current_sprint: "sprint-1-walking_skeleton"
+    current_sprint: "sprint-2-statuts_et_explication"
     sprint_ready_gate:
       run_at: "2026-12-24T10:06:30Z"
       score: "100/100"
@@ -98,6 +98,29 @@ phases:
         porte : 125 h estimées pour 9 jours ouvrés, soit environ 14 h par jour.
         Les points disent la taille, les heures disent la charge. Sortir US-010
         ramènerait le sprint à 26 points et 106 h sans casser le squelette.
+    sprints:
+      sprint-1-walking_skeleton:
+        status: done
+        points: "31/31"
+        tasks: "37/37"
+        merged: "PR #2, puis les correctifs de maquette par la PR #3"
+      sprint-2-statuts_et_explication:
+        status: review
+        points: "24/24"
+        tasks: "34/34"
+        audit:
+          run_at: "2026-12-26T06:42:19Z"
+          score: "95/100"
+          report: project-management/sprints/sprint-2-statuts_et_explication/audit.md
+        ceremonies:
+          review: project-management/sprints/sprint-2-statuts_et_explication/sprint-review.md
+          retro: project-management/sprints/sprint-2-statuts_et_explication/sprint-retro.md
+        note: >-
+          Livré et mesuré, non fusionné. US-004 est terminée au regard de ses
+          tâches et non de ses critères : la table de correspondance tenue à la
+          main et GET /api/correspondances manquent, parce que mes fiches ne les
+          couvraient pas. US-006 ne satisfait pas « disponible par l'API » : un
+          test reste ignoré et marque l'écart.
 
 # La spécification de ce projet existe déjà et fait autorité : docs/01 à 06.
 # Les artefacts ci-dessus la reprennent, ils ne la remplacent pas.
@@ -108,5 +131,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Sprint 2 démarré et décomposé en 34 tâches : vérifier la porte Sprint Ready, puis lancer l'implémentation en TDD"
-next_command: "/bear-gate:check sprint 2"
+next_action: "Sprint 2 livré, audité (95/100), revu et rétrospecté : ouvrir la PR vers main pour relecture humaine avant fusion"
+next_command: "gh pr create --draft --base main --head feature/sprint-2-statuts_et_explication"
