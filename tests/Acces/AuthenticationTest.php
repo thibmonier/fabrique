@@ -111,7 +111,7 @@ final class AuthenticationTest extends AccesWebTestCase
 
     public function testLoginFormLogsInAndLandsOnTheProfileHome(): void
     {
-        foreach ([[self::MANAGER_C01, 'Accueil du chef de projet'], [self::DIRECTOR, 'Accueil du directeur']] as [$email, $title]) {
+        foreach ([[self::MANAGER_C01, 'sur vos 4 projets'], [self::DIRECTOR, 'Accueil du directeur']] as [$email, $title]) {
             $this->logoutClient();
             $this->submitLoginForm($email, $this->password);
             self::assertResponseRedirects('/accueil');

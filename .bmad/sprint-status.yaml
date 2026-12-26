@@ -557,31 +557,39 @@ stories:
         note: "Story created"
   US-023:
     title: "Accueil du chef de projet : alertes classées et expliquées"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-004"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list: [TASK-117, TASK-118, TASK-119, TASK-120, TASK-121, TASK-122, TASK-123, TASK-124]
       status:
-        TASK-117: to-do
-        TASK-118: to-do
-        TASK-119: to-do
-        TASK-120: to-do
-        TASK-121: to-do
-        TASK-122: to-do
-        TASK-123: to-do
-        TASK-124: to-do
+        TASK-117: done
+        TASK-118: done
+        TASK-119: done
+        TASK-120: done
+        TASK-121: done
+        TASK-122: done
+        TASK-123: done
+        TASK-124: done
     acceptance_criteria:
       total: 5
-      validated: 0
+      validated: 5
     blocked_reason: null
     history:
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-26T23:29:28Z"
+        note: "Wave 3 of sprint 4"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-26T23:29:28Z"
+        note: "Home screen rebuilt on its validated mockup: alerts, weekly actions, four figures"
   US-024:
     title: "Page utile sans alerte"
     status: backlog

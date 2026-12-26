@@ -27,7 +27,7 @@ final class LoginTest extends AccesWebTestCase
         $this->client->followRedirect();
 
         self::assertRouteSame('app_home');
-        self::assertSelectorTextContains('h1', 'Accueil du chef de projet');
+        self::assertSelectorTextContains('h1', 'sur vos 4 projets'); // US-023: the title states a fact, not the name of the screen
         self::assertCount(4, $this->client->getCrawler()->filter('tbody tr'));
         self::assertSelectorNotExists('a[href="/couts-profils"]');
     }

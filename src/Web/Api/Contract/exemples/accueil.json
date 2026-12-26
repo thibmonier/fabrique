@@ -1,0 +1,94 @@
+{
+    "id": "chef-de-projet",
+    "titre": "3 alertes sur vos 4 projets",
+    "date_reference": "2027-01-18",
+    "nombre_projets": 4,
+    "alertes": {
+        "total": 3,
+        "masquees": 0,
+        "liste": "/projets",
+        "membres": [
+            {
+                "projet_id": "P001",
+                "projet": "Portail adhérents",
+                "gravite": "rouge",
+                "libelle": "Critique",
+                "critere": "derive",
+                "regle": "Dérive",
+                "constat": "Atterrissage à 360 jours pour 320 vendus, soit +12,5 %.",
+                "valeur": 12.5,
+                "seuil": 10,
+                "unite": "%",
+                "seuil_texte": "Seuil critique : 10 % · dépassé cette semaine",
+                "depuis": "2027-01-18",
+                "action": {
+                    "libelle": "Revoir le reste à faire",
+                    "chemin": "/projets/P001#reste-saisie"
+                }
+            },
+            {
+                "projet_id": "P002",
+                "projet": "Refonte intranet",
+                "gravite": "orange",
+                "libelle": "À surveiller",
+                "critere": "derive",
+                "regle": "Dérive",
+                "constat": "Atterrissage à 190 jours pour 180 vendus, soit +5,6 %.",
+                "valeur": 5.56,
+                "seuil": 5,
+                "unite": "%",
+                "seuil_texte": "Seuil : 5 % · dépassé cette semaine",
+                "depuis": "2027-01-18",
+                "action": {
+                    "libelle": "Revoir le reste à faire",
+                    "chemin": "/projets/P002#reste-saisie"
+                }
+            },
+            {
+                "projet_id": "P004",
+                "projet": "TMA catalogue",
+                "gravite": "orange",
+                "libelle": "À surveiller",
+                "critere": "echeance_non_facturee",
+                "regle": "Échéance non facturée",
+                "constat": "Échéance de 14 400 € à facturer depuis 8 jours.",
+                "valeur": 8,
+                "seuil": 5,
+                "unite": "jours",
+                "seuil_texte": "Seuil : 5 jours de retard · dépassé cette semaine",
+                "depuis": "2027-01-18",
+                "action": {
+                    "libelle": "Voir l’échéancier",
+                    "chemin": "/echeancier/P004"
+                }
+            }
+        ]
+    },
+    "a_faire": [],
+    "indicateurs": [
+        {
+            "cle": "derive",
+            "libelle": "Dérive de mes projets",
+            "valeur": "+4,5 %",
+            "sous_ligne": "1 087 jours à terminaison pour 1 040 vendus"
+        },
+        {
+            "cle": "marge",
+            "libelle": "Marge à terminaison",
+            "valeur": "31,1 %",
+            "sous_ligne": "Vendue à 34,0 % · écart de −3,0 points"
+        },
+        {
+            "cle": "facture",
+            "libelle": "Facturé sur contrat",
+            "valeur": "58,7 %",
+            "sous_ligne": "379 550 € sur 646 400 €"
+        },
+        {
+            "cle": "temps",
+            "libelle": "Temps saisis, semaine 2",
+            "valeur": "38 j",
+            "sous_ligne": "Les jours attendus ne figurent pas dans les données : aucun manque n’est calculé"
+        }
+    ]
+}
