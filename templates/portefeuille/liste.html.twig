@@ -30,7 +30,7 @@
         {% endif %}
     {% else %}
     <div class="table-scroll">
-    <table class="project-list">
+    <table class="project-list" data-controller="clickable-row" data-action="click->clickable-row#open">
         <caption class="sr-only">Projets visibles, triés par {{ sort.label }}</caption>
         <thead>
             <tr>
@@ -45,7 +45,7 @@
         </thead>
         <tbody>
         {% for line in lines %}
-            <tr data-project="{{ line.id }}">
+            <tr data-project="{{ line.id }}" data-href="{{ path('app_project', {id: line.id}) }}">
                 <th scope="row"><a href="{{ path('app_project', {id: line.id}) }}">{{ line.name }}</a><br><span class="hint">{{ line.client }}</span></th>
                 <td><span class="pill pill-{{ line.status.value }}" data-status="{{ line.status.value }}">{{ line.statusWord }}</span></td>
                 <td class="num">{{ line.consumedOverSold }}</td>

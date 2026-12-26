@@ -123,7 +123,7 @@ en héritent.
 | --- | --- |
 | Navigation latérale | Nom du produit, puis les entrées autorisées, **chacune précédée d'une icône** décorative (`aria-hidden`) prise dans le jeu Lucide par Symfony UX Icons — jamais un tracé écrit à la main, qui n'aurait ni la qualité ni la lisibilité d'un jeu entretenu. Une entrée que le profil ne peut pas utiliser est absente, jamais désactivée. |
 | Barre supérieure, à gauche | Champ de recherche d'un projet ou d'un client, qui filtre le portefeuille déjà restreint aux droits de la personne. |
-| Barre supérieure, au centre | Rappel de l'origine des données : « Données fictives », suivi de la date de référence du jeu, celle que l'application considère comme aujourd'hui. |
+| Barre supérieure, au centre | Rappel de l'origine des données : « Données fictives », suivi de la date et de l'heure du dernier import, au format « import du 18/01 à 06:00 ». C'est le libellé des maquettes validées le 24/12/2026 et ce qu'exige INT-02 ; sans aucun import, la mention le dit. |
 | Barre supérieure, à droite | Bascule clair / sombre, puis la personne connectée : **avatar à initiales, nom, profil**. |
 | Contenu | Un titre de page unique, et un fil d'Ariane dès qu'un écran est atteint depuis un autre. |
 

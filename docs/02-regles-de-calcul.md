@@ -52,6 +52,8 @@ Le reste à faire est saisi par lot, sans profil. Il est valorisé au coût jour
 | Intercontrat sur plusieurs semaines | Σ sans mission ÷ Σ disponibles, jamais la moyenne des taux |
 | Besoin non couvert | Σ par projet, semaine et profil de (besoin − affecté), si positif |
 
+Un besoin non couvert est **critique** dès le premier jour : la semaine manque de personnes, et aucune marge ne rattrape un jour non staffé. Les maquettes validées le 24/12/2026 l'écrivent dans la couleur critique ; la couleur d'avertissement y est réservée au sur-effectif, qui annonce de l'intercontrat. Un besoin couvert est une valeur neutre et ne reçoit aucune couleur.
+
 Classement d'une personne pour une semaine, dans cet ordre : en congés si 5 jours d'absence, ferme si au moins une affectation ferme, provisoire si seulement des affectations provisoires, sans mission sinon.
 
 Simplification assumée : le taux d'intercontrat compte des personnes entières. L'outil complet le calculera en jours pour traiter les temps partiels et les absences de quelques jours.

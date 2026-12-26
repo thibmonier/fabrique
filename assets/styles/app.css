@@ -189,3 +189,6 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 .remaining-feedback .message { margin: 0; }
 .remaining-work caption { text-align: left; font-weight: 600; padding: 8px 0; }
 .remaining-work .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* US-009 / L1 — la ligne entière ouvre la fiche : le curseur annonce ce que le survol promettait déjà. */
+.project-list tbody tr[data-href] { cursor: pointer; }

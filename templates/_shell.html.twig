@@ -44,7 +44,7 @@
                 <input type="search" id="recherche" name="q" value="{{ app.request.query.get('q') }}"
                        placeholder="Projet ou client" autocomplete="off">
             </form>
-            <p class="origin">Données fictives · données au {{ reference_date|date('d/m/Y') }}</p>
+            <p class="origin">Données fictives · {{ data_origin }}</p>
             {# One control, one mechanism, on every screen: the import pages used to carry their own. #}
             <div class="theme" role="group" aria-label="Thème" {{ stimulus_controller('theme') }}>
                 <button type="button" data-theme-choice="light" aria-current="false"

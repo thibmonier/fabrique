@@ -272,4 +272,22 @@ final class ProjectListScreenTest extends PantherTestCase
 
         return $connection;
     }
+    /**
+     * L1 — docs/04 ("Tableau : tri, ligne cliquable") and US-009 both ask for a clickable row, and
+     * only the project name was a link. The row changed background on hover without being clickable,
+     * which promises a click that never happened. The name stays a link so the keyboard keeps one
+     * stop per row rather than gaining a second way to the same page.
+     */
+    public function testTheWholeRowOpensTheProjectSheet(): void
+    {
+        $client = $this->signedIn();
+        $client->request('GET', '/projets');
+
+        $row = $client->getWebDriver()->findElement(WebDriverBy::cssSelector('tbody tr[data-project="P001"]'));
+        $row->findElement(WebDriverBy::cssSelector('td'))->click();
+        $client->waitForVisibility('main h1', 5);
+
+        self::assertStringContainsString('/projets/P001', $client->getCurrentURL(), 'clicking a cell opens the sheet');
+    }
+
 }

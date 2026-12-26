@@ -16,7 +16,7 @@
     {% if week.uncovered.zero %}
         {% if week.needed.zero %}—{% else %}Couvert{% endif %}
     {% else %}
-        <strong class="num-warning" data-uncovered>Manque {{ week.uncovered|days }} j</strong>
+        <strong class="num-critical" data-uncovered>Manque {{ week.uncovered|days }} j</strong>
     {% endif %}
 {% endmacro %}
 
@@ -50,7 +50,7 @@
             <tr data-row="non-couvert">
                 <th scope="row">Besoin non couvert</th>
                 {% for total in view.totals %}
-                    <td class="num" data-week="{{ total.week|date('Y-m-d') }}">{% if total.uncovered.zero %}Couvert{% else %}<strong class="num-warning" data-uncovered>Manque {{ total.uncovered|days }} j</strong>{% endif %}</td>
+                    <td class="num" data-week="{{ total.week|date('Y-m-d') }}">{% if total.uncovered.zero %}Couvert{% else %}<strong class="num-critical" data-uncovered>Manque {{ total.uncovered|days }} j</strong>{% endif %}</td>
                 {% endfor %}
             </tr>
             <tr data-row="absences">

@@ -67,6 +67,28 @@ final class StaffingTest extends AccesWebTestCase
         }
     }
 
+    /**
+     * S12 — docs/02 now says an uncovered need is critical from the first day, which is the colour
+     * the mockups validated on 2026-12-24 give it (#B3261E on "−4 j"); they keep the warning colour
+     * for a surplus, which announces bench time. The code used the warning colour for a shortfall,
+     * so a week missing people read like a week with too many.
+     */
+    public function testAnUncoveredNeedCarriesTheCriticalColourAndNotTheWarningOne(): void
+    {
+        $this->loginAs(self::MANAGER_C01);
+
+        $crawler = $this->client->request('GET', '/staffing/P001');
+
+        $flagged = $crawler->filter('[data-uncovered]');
+        self::assertGreaterThan(0, $flagged->count(), 'the fixture must carry at least one uncovered week');
+        self::assertSame(
+            $flagged->count(),
+            $flagged->filter('.num-critical')->count(),
+            'docs/02: an uncovered need is critical from the first day.',
+        );
+        self::assertCount(0, $flagged->filter('.num-warning'), 'the warning colour belongs to a surplus.');
+    }
+
     /** Scénario : Huit semaines de staffing -- the difference between firm and provisional is not the colour alone. */
     public function testAProvisionalAssignmentIsToldFromAFirmOneByItsWordsAndNotByItsColourAlone(): void
     {
