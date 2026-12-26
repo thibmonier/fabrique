@@ -3,7 +3,7 @@
 project: fabrique
 track: enterprise
 initialized_at: 2026-12-24T08:27:14Z
-updated_at: 2026-12-26T12:14:54Z
+updated_at: 2026-12-26T13:54:17Z
 current_phase: implementation
 
 # Track imposé par l'option --enterprise, et confirmé par le score de
@@ -146,5 +146,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Ouvrir la PR du sprint 3, la faire relire, puis arbitrer les 49 ecarts de maquette"
-next_command: "gh pr create --draft --base main --head feature/sprint-3-portefeuille_et_saisie"
+next_action: "Arbitrer les ecarts de maquette restants, puis demarrer le sprint 4"
+next_command: "/bear-workflow:start 4"

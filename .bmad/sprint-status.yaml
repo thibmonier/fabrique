@@ -210,7 +210,7 @@ stories:
 
   US-009:
     title: "Liste des projets triée par dérive"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
@@ -287,7 +287,7 @@ stories:
 
   US-011:
     title: "Saisie du reste à faire par lot, historisée"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
@@ -325,7 +325,7 @@ stories:
         note: "Story created"
   US-012:
     title: "Échéancier de facturation et alerte de retard"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
@@ -359,7 +359,7 @@ stories:
         note: "Story created"
   US-013:
     title: "Staffing prévu à 8 semaines, ferme et provisoire"
-    status: review
+    status: done
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
@@ -427,7 +427,7 @@ stories:
         note: "Story created"
   US-016:
     title: "Thème clair par défaut et choix conservé"
-    status: review
+    status: done
     story_points: 3
     epic_id: "EPIC-002"
     tasks:
