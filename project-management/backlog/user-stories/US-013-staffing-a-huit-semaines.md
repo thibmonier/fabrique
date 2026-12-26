@@ -71,7 +71,7 @@ Scénario: Aucune affectation
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Vue hebdomadaire, ferme et provisoire distingués visuellement, conforme à staffing-projet.html et staffing-projet-sombre.html |
+| Interface | Vue hebdomadaire, ferme et provisoire distingués visuellement. En-têtes de semaine au format **« S3 », sans zéro de remplissage**, comme `dashboard-staffing.html`. Référence du contenu : la carte de staffing de `fiche-projet.html`, **validée le 24/12/2026** ; `staffing-projet.html` et `-sombre` ne servent que l'intégration |
 | API | GET /api/projets/{id}/staffing |
 | Persistance | Index sur (semaine_du, statut) de la table affectation |
 

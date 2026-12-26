@@ -70,7 +70,7 @@ Scénario: Aucune échéance
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Tableau des échéances, alerte liée à l'action, conforme à echeancier-projet.html et echeancier-projet-sombre.html |
+| Interface | Tableau des échéances et **quatre grandeurs : montant du contrat, CA produit avec son avancement, facturé, reste à facturer**. Alerte liée à l'action : l'échéance nommée, sa valeur, son seuil et le lien vers l'échéancier, sur le motif de `accueil-chef-de-projet.html`. Référence du contenu : la carte « Échéancier » de `fiche-projet.html` et le montant du contrat (« 60 % du contrat de 204 800 € »), **validées le 24/12/2026** ; `echeancier-projet.html` et `-sombre` ne servent que l'intégration |
 | API | GET /api/projets/{id}/echeances |
 | Persistance | Clé (projet_id, libelle, date_prevue), index sur (projet_id, date_prevue) |
 

@@ -201,6 +201,23 @@ final class StaffingTest extends AccesWebTestCase
     }
 
     /** Scénario : Aucune affectation. */
+    /**
+     * dashboard-staffing.html, validated on 24/12/2026, heads its columns "S4 S5 S6 S7 S8 S9":
+     * no padding zero. The code wrote "S03" (gap S8).
+     */
+    public function testAWeekIsHeadedWithoutAPaddingZero(): void
+    {
+        $this->loginAs(self::MANAGER_C01);
+
+        $crawler = $this->client->request('GET', '/staffing/P001');
+
+        $heads = $crawler->filter('thead th.num')->each(static fn($th) => trim(explode("\n", $th->text())[0]));
+        self::assertNotEmpty($heads);
+        foreach ($heads as $head) {
+            self::assertMatchesRegularExpression('/^S[1-9]/', $head, sprintf('En-tête « %s » : le zéro de remplissage est proscrit.', $head));
+        }
+    }
+
     public function testAProjectWithoutAnyAssignmentGetsAnExplicitEmptyState(): void
     {
         $this->connection()->beginTransaction();
@@ -212,6 +229,15 @@ final class StaffingTest extends AccesWebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('Aucune affectation', $crawler->filter('section[data-project="P004"] [data-empty]')->text());
         self::assertCount(0, $crawler->filter('tr[data-person]'));
+
+        // docs/04, precision of 26/12/2026 (gap S11): no "Personne" header above nothing, and no
+        // empty Ferme / Provisoire rows; the declared need is data, so it stays.
+        $table = $crawler->filter('section[data-project="P004"] table.staffing');
+        self::assertStringNotContainsString('Personne', $table->filter('thead')->text());
+        self::assertCount(0, $table->filter('tr[data-row="ferme"]'));
+        self::assertCount(0, $table->filter('tr[data-row="provisoire"]'));
+        self::assertCount(1, $table->filter('tr[data-row="besoin"]'));
+        self::assertCount(1, $table->filter('tr[data-row="non-couvert"]'));
     }
 
     public function testAnonymousVisitorIsSentToTheLogin(): void

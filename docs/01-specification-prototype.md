@@ -55,7 +55,7 @@ Règles :
 
 | Réf. | Exigence | Critère d'acceptation |
 | --- | --- | --- |
-| PRJ-01 | Lister les projets avec santé, dérive, marge et prochain jalon | Un chef de projet ne voit que les siens ; tri par dérive par défaut |
+| PRJ-01 | Lister les projets avec, dans cet ordre : projet, chef de projet, santé, vendu, consommé, reste, atterrissage, dérive, atterrissage des huit dernières semaines, marge finale et prochain jalon | Un chef de projet ne voit que les siens ; tri par dérive par défaut. Colonnes et ordre repris du tableau « Les 12 projets actifs » de `dashboard-projets.html`, validée le 24/12/2026 |
 | PRJ-02 | Afficher vendu, consommé, reste à faire et atterrissage, en jours | Valeurs égales à `resultats_attendus.json` |
 | PRJ-03 | Saisir le reste à faire par lot | Chaque valeur est historisée avec auteur et date ; une valeur négative est refusée sans rien perdre ; deux saisies simultanées sur le même lot et la même date sont signalées, jamais écrasées en silence |
 | PRJ-04 | Comparer marge vendue et marge à terminaison | Le détail du calcul s'ouvre depuis le chiffre |

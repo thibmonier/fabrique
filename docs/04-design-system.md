@@ -78,11 +78,11 @@ du code déjà livré est un constat, et le dit.
 | Connexion | `/connexion` | *aucune* | US-008 |
 | Accueil du chef de projet | `/accueil` | `accueil-chef-de-projet.html` + `-sombre` | US-023 |
 | Accueil du directeur | `/accueil` | `accueil-directeur.html` | US-025 |
-| Liste des projets | `/projets` | `dashboard-projets.html` | US-009 |
-| Fiche projet | `/projets/{id}` | `fiche-projet.html` + `-sombre` | US-010, US-005, US-006, US-007 |
-| Saisie du reste à faire | `/projets/{id}` | `saisie-reste-a-faire.html` + `-sombre` | US-011 |
-| Échéancier | `/echeancier`, `/echeancier/{id}` | `echeancier-projet.html` + `-sombre` | US-012 |
-| Staffing | `/staffing`, `/staffing/{id}` | `staffing-projet.html` + `-sombre` | US-013 |
+| Liste des projets | `/projets` | **`dashboard-projets.html`** (24/12), tableau « Les 12 projets actifs » ; `liste-projets.html` + `-sombre` (26/12) | US-009 |
+| Fiche projet | `/projets/{id}` | **`fiche-projet.html`** + `-sombre` (24/12) | US-010, US-005, US-006, US-007 |
+| Saisie du reste à faire | `/projets/{id}` | **`point-hebdomadaire.html`** (24/12), bloc « 1. Reste à faire » ; `saisie-reste-a-faire.html` + `-sombre` (26/12) | US-011 |
+| Échéancier | `/echeancier`, `/echeancier/{id}` | **`fiche-projet.html`** (24/12), carte « Échéancier » ; `echeancier-projet.html` + `-sombre` (26/12) | US-012 |
+| Staffing | `/staffing`, `/staffing/{id}` | **`fiche-projet.html`** (24/12), carte de staffing ; `staffing-projet.html` + `-sombre` (26/12) | US-013 |
 | Import et compte rendu | `/imports`, `/imports/{reference}` | *aucune* | US-003, US-004 |
 | Coûts par profil | `/couts-profils` | *aucune* | US-005 |
 | Point hebdomadaire | *à venir* | `point-hebdomadaire.html` | US-018, US-019, US-020, US-022, US-030 |
@@ -97,6 +97,14 @@ Les maquettes `dashboard-finance.html`, `dashboard-staffing.html` et
 première et la deuxième sont des vues d'entité, la troisième est une variante de thème pour
 les graphiques (US-017).
 
+**Deux générations de maquettes, deux autorités.** Les maquettes validées le 24/12/2026 l'ont
+été avant la moindre ligne de code : leur contenu fait référence, et un écart du code est un
+défaut du code. Les maquettes du 26/12/2026, dessinées après coup pour les quatre écrans nés
+sans référence, n'ont pas cette autorité : elles servent l'intégration, et là où elles
+dépassent une maquette validée, c'est la maquette qui se corrige. Décision du Product Owner
+du 26/12/2026. Quand aucune maquette validée ne porte l'écran, l'étape 1 de l'ordre de travail
+s'applique : la conception fonctionnelle tranche, et la maquette suit.
+
 ### Écarts enregistrés
 
 | Date | Écran | Écart | Décision |
@@ -110,6 +118,12 @@ les graphiques (US-017).
 | 26/12/2026 | Connexion, import, coûts par profil | Écrans livrés aux sprints 1 et 2, avant la règle, sans maquette | Dérogation datée dans le contrôle ; maquettes à faire |
 | 26/12/2026 | Liste des projets | La colonne « Atterrissage » écrit « — j » pour une valeur non calculable, au lieu de « non calculable » | Mesuré par `ProjectListScreenTest`, marqué incomplet, à arbitrer |
 | 26/12/2026 | Les quatre écrans | Les contrastes sans texte ne sont pas testés (bordures de champs, WCAG 1.4.11), mesurés à 3,19:1 en clair par la maquette | Test à écrire |
+| 26/12/2026 | Liste des projets | Le code rend cinq colonnes là où la maquette validée en porte onze (écarts L3, L4, L5, L6, L11) | Spécifié dans PRJ-01 et US-009 ; page partielle acceptée, le reste est du travail de sprint 4 |
+| 26/12/2026 | Fiche projet | Le code rend six cartes sans Facturé ni Avancement, et ni graphiques, ni échéancier, ni notes, ni bouton de point (écarts R3, R4) | Spécifié dans US-010 ; morceaux portés par US-012, US-017, US-018, US-021 |
+| 26/12/2026 | Saisie du reste à faire | Le lot se saisit en texte libre, sans préremplissage ni total (écart R1) | Spécifié dans US-011 : liste fermée, prérempli, total. À coder |
+| 26/12/2026 | Échéancier | Le montant du contrat n'est pas affiché (écart E3) | Spécifié dans US-012. À coder |
+| 26/12/2026 | Liste des projets | « Marge finale » (maquette validée) contre « Marge à terminaison » (`docs/02`) | **Contradiction signalée, non tranchée** : la règle 3 du CLAUDE.md donne la spécification gagnante, le Product Owner n'a pas confirmé |
+| 26/12/2026 | Échéancier, staffing | Les en-têtes nom + pastille + méta sont transposés de l'en-tête de `fiche-projet.html` ; aucune maquette validée ne porte ces écrans | Motif adopté pour tout sous-écran d'un projet |
 | 26/12/2026 | Staffing | Aucun test d'état vide ni de rôle directeur | Test à écrire |
 | 26/12/2026 | Tous | Niveau d'accessibilité visé | **AA confirmé** : hors marché public, sans public à accessibilité renforcée. AAA hors périmètre |
 
@@ -124,8 +138,8 @@ en héritent.
 | Navigation latérale | Nom du produit, puis les entrées autorisées, **chacune précédée d'une icône** décorative (`aria-hidden`) prise dans le jeu Lucide par Symfony UX Icons — jamais un tracé écrit à la main, qui n'aurait ni la qualité ni la lisibilité d'un jeu entretenu. Une entrée que le profil ne peut pas utiliser est absente, jamais désactivée. |
 | Barre supérieure, à gauche | Champ de recherche d'un projet ou d'un client, qui filtre le portefeuille déjà restreint aux droits de la personne. |
 | Barre supérieure, au centre | Rappel de l'origine des données : « Données fictives », suivi de la date et de l'heure du dernier import, au format « import du 18/01 à 06:00 ». C'est le libellé des maquettes validées le 24/12/2026 et ce qu'exige INT-02 ; sans aucun import, la mention le dit. |
-| Barre supérieure, à droite | Bascule clair / sombre, puis la personne connectée : **avatar à initiales, nom, profil**. |
-| Contenu | Un titre de page unique, et un fil d'Ariane dès qu'un écran est atteint depuis un autre. |
+| Barre supérieure, à droite | Bascule clair / sombre, puis la personne connectée : **avatar à initiales, nom, profil**, puis **se déconnecter**. Aucune maquette ne porte la déconnexion ; la règle 11 (A07, « sessions invalidées à la déconnexion ») l'exige, et le cadre la rend donc disponible partout. |
+| Contenu | Un titre de page unique, et un fil d'Ariane dès qu'un écran est atteint depuis un autre. **Son parent est l'entrée de menu dont l'écran dépend**, pas l'accueil : `Projets › <projet>`, puis `Projets › <projet> › Échéancier`. Aucune maquette validée le 24/12/2026 ne porte de fil d'Ariane, y compris la fiche atteinte depuis la liste : la règle vient d'ici, et la hiérarchie des routes la rend vérifiable. |
 
 ## Chiffres et couleur
 
@@ -238,6 +252,12 @@ Ajouté avec la liste des projets (US-009). L'écran a révélé deux cas que le
 ### État vide
 
 - Quand il n'y a aucune ligne, **aucun tableau n'est affiché**, pas même ses en-têtes : une phrase explique pourquoi et ce qui fera apparaître des lignes (« Aucun projet ne vous est attribué pour le moment… »).
+- « Aucune ligne » veut dire aucune donnée, pas aucune ligne d'un seul genre. Un tableau dont les
+  lignes de personnes sont vides mais dont le besoin est déclaré **porte toujours une donnée** : la
+  phrase d'état s'affiche, les lignes de besoin restent, et c'est l'en-tête des lignes absentes qui
+  disparaît — jamais un en-tête « Personne » au-dessus de rien. Précision du 26/12/2026, née de
+  l'écart S11 : la règle générale, prise au mot, aurait caché le besoin non couvert que US-013 existe
+  pour montrer.
 - Une recherche sans résultat n'a pas le même texte qu'un périmètre vide : dire « aucun projet ne vous est attribué » à quelqu'un qui vient de chercher laisserait croire que ses projets ont disparu.
 - Le texte est du texte courant, couleur secondaire, sans pastille ni icône.
 

@@ -10,9 +10,11 @@
             {{ ux_icon('lucide:banknote', {class: 'icone'}) }}Coût journalier par profil
         </a>
     {% endif %}
-    <a href="{{ path('integration_imports') }}"{% if app.current_route starts with 'integration_' %} aria-current="page"{% endif %}>
-        {{ ux_icon('lucide:upload', {class: 'icone'}) }}Imports
-    </a>
+    {% if is_granted('import.run') %}
+        <a href="{{ path('integration_imports') }}"{% if app.current_route starts with 'integration_' %} aria-current="page"{% endif %}>
+            {{ ux_icon('lucide:upload', {class: 'icone'}) }}Imports
+        </a>
+    {% endif %}
 {% endblock %}
 
 {% block identity_actions %}

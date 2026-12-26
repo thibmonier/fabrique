@@ -73,7 +73,7 @@ Scénario: Dérive non calculable
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Tableau trié, ligne cliquable, état vide, conforme à liste-projets.html et liste-projets-sombre.html, repris du tableau « Les 12 projets actifs » de dashboard-projets.html |
+| Interface | Tableau trié, ligne cliquable, état vide. **Onze colonnes, dans cet ordre** : Projet, Chef de projet (avec le type de contrat dessous), Santé, Vendu, Consommé, Reste, Atterrissage, Dérive, 8 semaines (mini-courbe avec le budget vendu en pointillé), Marge finale (la marge vendue dessous), Prochain jalon. Les cellules numériques portent le nombre nu, l'unité se dit une fois dans l'en-tête. Référence : le tableau « Les 12 projets actifs » de `dashboard-projets.html`, **validée le 24/12/2026, qui fait autorité** ; `liste-projets.html` et `liste-projets-sombre.html` ne servent que l'intégration |
 | API | GET /api/projets?tri=derive, paginé |
 | Persistance | Index sur chef_de_projet_id pour le filtrage des droits |
 

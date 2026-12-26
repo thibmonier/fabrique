@@ -70,7 +70,7 @@ Scénario: Projet d'un autre chef de projet
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Conforme à fiche-projet.html et fiche-projet-sombre.html, utilisable au clavier |
+| Interface | Conforme à `fiche-projet.html` et `fiche-projet-sombre.html`, **validées le 24/12/2026 avant tout code, donc référence**, utilisable au clavier. La page porte **quatre cartes** : Atterrissage (avec vendu, consommé et reste en sous-ligne), Marge à terminaison (avec la marge vendue et l'écart en points), Facturé (avec sa part du contrat) et Avancement (consommé rapporté à l'atterrissage) — écart R3. Elle porte aussi, dans cet ordre, les graphiques de consommation et de staffing, l'échéancier, le détail du calcul de marge, les notes et le bouton « Remplir le point hebdomadaire » — écart R4, dont les morceaux relèvent de US-017 (graphiques), US-012 (échéancier), PRJ-04 (calcul), US-021 (notes) et US-018 (point). **Une page partielle est acceptable** ; une page qui remplace un élément validé par un autre ne l'est pas |
 | API | GET /api/projets/{id} |
 | Persistance | Aucun indicateur stocké : calcul à la lecture (ADR-03) |
 

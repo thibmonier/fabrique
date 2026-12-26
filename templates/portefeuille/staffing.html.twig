@@ -8,7 +8,7 @@
    An absence shows its days and nothing else: no reason is read, stored or shown (NFR-007). #}
 {% macro week_head(weeks) %}
     {% for week in weeks %}
-        <th scope="col" class="num" data-week="{{ week|date('Y-m-d') }}">S{{ week|date('W') }}<br><span class="hint"><time datetime="{{ week|date('Y-m-d') }}">{{ week|date('d/m') }}</time></span></th>
+        <th scope="col" class="num" data-week="{{ week|date('Y-m-d') }}">S{{ week|date('W')|trim('0', 'left') }}<br><span class="hint"><time datetime="{{ week|date('Y-m-d') }}">{{ week|date('d/m') }}</time></span></th>
     {% endfor %}
 {% endmacro %}
 
@@ -19,6 +19,18 @@
         <strong class="num-critical" data-uncovered>Manque {{ week.uncovered|days }} j</strong>
     {% endif %}
 {% endmacro %}
+
+{% block breadcrumb %}
+{% if single %}
+{# docs/04: the parent is the menu entry this screen depends on, here Staffing (gap S1). #}
+<nav class="breadcrumb" aria-label="Fil d'Ariane">
+    <ol>
+        <li><a href="{{ path('app_staffing') }}">Staffing</a></li>
+        <li aria-current="page">{{ view.projects|first.name }}</li>
+    </ol>
+</nav>
+{% endif %}
+{% endblock %}
 
 {% block body %}
 {% import _self as staffing %}
@@ -74,7 +86,10 @@
     <div class="table-scroll">
     <table class="staffing">
         <caption class="sr-only">Staffing de {{ project.name }}, semaine par semaine</caption>
-        <thead><tr><th scope="col">Personne</th>{{ staffing.week_head(view.weeks) }}</tr></thead>
+        {# docs/04 (26/12/2026, gap S11): no "Personne" header above nothing. The declared need is
+           data, so its rows stay; the rows that have none disappear with their header. #}
+        <thead><tr><th scope="col">{{ project.empty ? 'Semaine' : 'Personne' }}</th>{{ staffing.week_head(view.weeks) }}</tr></thead>
+        {% if not project.empty %}
         <tbody>
         {% for person in project.people %}
             <tr data-person="{{ person.id }}">
@@ -89,9 +104,12 @@
             </tr>
         {% endfor %}
         </tbody>
+        {% endif %}
         <tfoot>
+            {% if not project.empty %}
             <tr data-row="ferme"><th scope="row">Ferme (jours)</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ w.firm|days }}</td>{% endfor %}</tr>
             <tr data-row="provisoire"><th scope="row">Provisoire (jours)</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ w.provisional|days }}</td>{% endfor %}</tr>
+            {% endif %}
             <tr data-row="besoin"><th scope="row">Besoin (jours)</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ w.needed|days }}</td>{% endfor %}</tr>
             <tr data-row="non-couvert"><th scope="row">Besoin non couvert</th>{% for w in project.weeks %}<td class="num" data-week="{{ w.week|date('Y-m-d') }}">{{ staffing.gap(w) }}</td>{% endfor %}</tr>
         </tfoot>

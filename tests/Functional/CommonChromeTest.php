@@ -23,6 +23,33 @@ final class CommonChromeTest extends AccesWebTestCase
         yield 'imports' => ['/imports'];
     }
 
+    /**
+     * docs/04: "Une entree que le profil ne peut pas utiliser est absente, jamais desactivee."
+     * The Imports entry carried no rights condition, so a project manager saw a link that
+     * answered 403 (gap C1, 26/12/2026).
+     */
+    public function testTheImportsEntryIsAbsentForAProfileThatMayNotImport(): void
+    {
+        $this->loginAs(self::MANAGER_C01);
+        $crawler = $this->client->request('GET', '/accueil');
+
+        self::assertResponseIsSuccessful();
+        self::assertSame(
+            0,
+            $crawler->filter('nav a:contains("Imports")')->count(),
+            "L'entree Imports doit etre absente pour un chef de projet, pas seulement refusee.",
+        );
+    }
+
+    public function testTheImportsEntryIsPresentForAProfileThatMayImport(): void
+    {
+        $this->loginAs(self::DIRECTOR);
+        $crawler = $this->client->request('GET', '/accueil');
+
+        self::assertResponseIsSuccessful();
+        self::assertSame(1, $crawler->filter('nav a:contains("Imports")')->count());
+    }
+
     #[DataProvider('connectedScreens')]
     public function testEveryNavigationEntryCarriesAnIcon(string $path): void
     {
@@ -153,15 +180,31 @@ final class CommonChromeTest extends AccesWebTestCase
         self::assertStringContainsString('Critique', $badge->text());
     }
 
-    public function testTheProjectSheetSaysWhereItSitsWithABreadcrumb(): void
+    /**
+     * docs/04: the breadcrumb's parent is the menu entry the screen depends on, not the home.
+     * The sheet used to name "Accueil", which told the reader nothing about where it sits
+     * (gaps S1 and R11, 26/12/2026).
+     *
+     * @return iterable<string, array{string, string, string}>
+     */
+    public static function screensReachedFromAnother(): iterable
+    {
+        yield 'fiche projet' => ['/projets/P001', 'Projets', 'Portail adhérents'];
+        yield 'échéancier du projet' => ['/echeancier/P001', 'Échéancier', 'Portail adhérents'];
+        yield 'staffing du projet' => ['/staffing/P001', 'Staffing', 'Portail adhérents'];
+    }
+
+    #[DataProvider('screensReachedFromAnother')]
+    public function testAScreenReachedFromAnotherSaysWhereItSitsWithABreadcrumb(string $path, string $parent, string $page): void
     {
         $this->loginAs(self::MANAGER_C01);
 
-        $crawler = $this->client->request('GET', '/projets/P001');
+        $crawler = $this->client->request('GET', $path);
 
+        self::assertResponseIsSuccessful();
         $breadcrumb = $crawler->filter('nav[aria-label="Fil d\'Ariane"]');
-        self::assertCount(1, $breadcrumb);
-        self::assertStringContainsString('Accueil', $breadcrumb->text());
-        self::assertStringContainsString('Portail adhérents', $breadcrumb->text());
+        self::assertCount(1, $breadcrumb, 'Un écran atteint depuis un autre porte un fil d\'Ariane.');
+        self::assertSame($parent, trim($breadcrumb->filter('li')->eq(0)->text()));
+        self::assertSame($page, trim($breadcrumb->filter('li[aria-current="page"]')->text()));
     }
 }

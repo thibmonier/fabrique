@@ -72,7 +72,7 @@ Scénario: Saisie concurrente
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Champ nombre par lot, recalcul visible sans rechargement, conforme à saisie-reste-a-faire.html et saisie-reste-a-faire-sombre.html |
+| Interface | **Un champ nombre par lot d'une liste fermée** — jamais un lot saisi en texte libre, qu'une faute de frappe créerait — **prérempli avec la dernière saisie, chaque champ rappelant sa valeur précédente**, et un **total** qui dit l'atterrissage et la dérive qui en découlent. Recalcul visible sans rechargement. Référence : le bloc « 1. Reste à faire » de `point-hebdomadaire.html`, **validée le 24/12/2026, qui fait autorité** ; `saisie-reste-a-faire.html` et `-sombre` ne servent que l'intégration |
 | API | PUT /api/projets/{id}/lots/{lot}/reste-a-faire |
 | Persistance | Clé (projet_id, lot, date_saisie) ; auteur conservé |
 
