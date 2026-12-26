@@ -748,6 +748,146 @@ paths:
       security:
         -
           session: []
+  '/api/projets/{id}/lots/{lot}/reste-a-faire':
+    put:
+      operationId: api_projets_idlots_lotreste-a-faire_put
+      tags:
+        - ResteAFaire
+      responses:
+        '200':
+          description: 'ResteAFaire resource updated'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResteAFaire'
+              example:
+                id: P001
+                lot: Recette
+                date_saisie: '2027-01-18'
+                jours: 42.5
+                auteur_id: C01
+                indicateurs:
+                  consomme: 214.0
+                  reste_a_faire: 160.5
+                  atterrissage: { calculable: true, valeur: 374.5, unite: jours }
+                  derive: { calculable: true, valeur: 17.03, unite: pourcent }
+                  avancement: { calculable: true, valeur: 57.14, unite: pourcent }
+                  ca_produit: { calculable: true, valeur: 117028.57, unite: euros }
+                  marge_vendue: { calculable: true, valeur: 35.94, unite: pourcent }
+                  marge_terminaison: { calculable: true, valeur: 25.03, unite: pourcent }
+                  marge_perdue: { calculable: true, valeur: 22345.0, unite: euros }
+                  facture: 122880.0
+                  statut_minimal: vert
+                  demandes: []
+                  statut_calcule: { statut: rouge, libelle: Critique, depuis: '2027-01-18', critere_declencheur: derive, motifs: [{ critere: derive, libelle: Dérive, statut: rouge, valeur: 17.03, seuil: 10.0, unite: '%', texte: 'Dérive : +17,0 % pour un seuil critique de 10 %.' }, { critere: ecart_marge, libelle: 'Écart entre marge vendue et marge à terminaison', statut: rouge, valeur: 10.91, seuil: 8.0, unite: points, texte: 'Écart entre marge vendue et marge à terminaison : 10,91 points pour un seuil critique de 8 points.' }], relances: [], non_evaluables: [] }
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/ResteAFaire.jsonld'
+          links: {}
+        '400':
+          description: 'Requête illisible ou incomplète.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/requete-invalide
+                title: 'Requête invalide'
+                status: 400
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+        '404':
+          description: "La ressource n'existe pas, ou n'est pas visible pour ce profil : les deux cas ont la même réponse."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/introuvable
+                title: Introuvable
+                status: 404
+        '409':
+          description: "La ressource a été modifiée entre-temps : rien n'a été écrasé, relire la valeur enregistrée avant de saisir à nouveau."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/conflit
+                title: 'Conflit de saisie'
+                status: 409
+        '422':
+          description: "Données refusées, avec une violation par champ. Rien n'est enregistré."
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/validation
+                title: 'Données refusées'
+                status: 422
+                violations:
+                  - { propertyPath: fichier, message: 'Le fichier est obligatoire.', code: null }
+                detail: 'fichier: Le fichier est obligatoire.'
+      summary: "Saisit le reste à faire d'un lot."
+      description: |-
+        Enregistre, pour la date du jour et avec votre nom, les jours restant à faire sur un lot ; une saisie d'un autre jour s'ajoute à l'historique, une saisie du même jour remplace celle que vous avez lue. Le chef de projet saisit sur ses projets, le directeur ajuste sur tous : un ajustement fait par le directeur est tracé comme venant de lui. Une valeur négative ou illisible répond 422 en français et la valeur précédente est conservée. `valeur_precedente` est ce que le lot valait pour aujourd'hui quand vous l'avez lu (null s'il n'avait pas de saisie) : si une autre saisie est passée entre-temps, la réponse est 409 et rien n'est écrasé. La réponse porte les indicateurs et le statut recalculés. Un projet inexistant et un projet d'un autre chef de projet répondent le même 404.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Identifiant du projet, par exemple `P001`.'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+        -
+          name: lot
+          in: path
+          description: 'Nom du lot, par exemple `Recette` ; un lot encore inconnu du projet est créé par sa première saisie.'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+      requestBody:
+        description: 'The updated ResteAFaire resource'
+        content:
+          application/json:
+            example:
+              jours: 42.5
+              valeur_precedente: 28
+            schema:
+              type: object
+              required:
+                - jours
+              properties:
+                jours:
+                  type: number
+                  minimum: 0
+                  maximum: 99999.99
+                  description: 'Jours restant à faire sur le lot : zéro ou plus, deux décimales au plus.'
+                valeur_precedente:
+                  type: number
+                  nullable: true
+                  description: "Ce que le lot valait pour la date du jour quand vous l'avez lu, null s'il n'avait pas de saisie ce jour-là. Si le lot vaut autre chose, la saisie est refusée en conflit."
+        required: true
+      security:
+        -
+          session: []
   '/api/projets/{id}/staffing':
     get:
       operationId: api_projets_idstaffing_get
@@ -1360,6 +1500,50 @@ components:
               type: array
               items: {}
       description: 'Les projets visibles : les siens pour un chef de projet, tous pour le directeur.'
+    ResteAFaire:
+      type: object
+      description: |-
+        PUT /api/projets/{id}/lots/{lot}/reste-a-faire (US-011). Same service, hence the same rights,
+        the same refusals and the same messages as the project sheet's form. The body is read by hand
+        (deserialize: false) so every refusal is the French one of the domain, not a serializer's.
+      properties:
+        id:
+          type: string
+        lot:
+          type: string
+        date_saisie:
+          type: string
+        jours:
+          type: number
+        auteur_id:
+          type: string
+        indicateurs:
+          type: array
+          items: {}
+    ResteAFaire.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              type: string
+            lot:
+              type: string
+            date_saisie:
+              type: string
+            jours:
+              type: number
+            auteur_id:
+              type: string
+            indicateurs:
+              type: array
+              items: {}
+      description: |-
+        PUT /api/projets/{id}/lots/{lot}/reste-a-faire (US-011). Same service, hence the same rights,
+        the same refusals and the same messages as the project sheet's form. The body is read by hand
+        (deserialize: false) so every refusal is the French one of the domain, not a serializer's.
     Staffing:
       type: object
       description: "Le staffing prévu d'un projet sur huit semaines, ferme et provisoire distingués, avec le besoin non couvert. 404 si le projet n'existe pas ou n'est pas le vôtre."
@@ -1674,6 +1858,12 @@ tags:
   -
     name: Projet
     description: 'GET /api/projets/{id}. Not found and not visible are the same 404 (api.md).'
+  -
+    name: ResteAFaire
+    description: |-
+      PUT /api/projets/{id}/lots/{lot}/reste-a-faire (US-011). Same service, hence the same rights,
+      the same refusals and the same messages as the project sheet's form. The body is read by hand
+      (deserialize: false) so every refusal is the French one of the domain, not a serializer's.
   -
     name: Staffing
     description: |-

@@ -746,7 +746,7 @@ stories:
 cross_cutting_tasks:
   TASK-101:
     title: "Régénérer le contrat OpenAPI et le commiter"
-    status: to-do
+    status: done
     sprint_id: "sprint-3-portefeuille_et_saisie"
     estimated_hours: 1
   TASK-071:
