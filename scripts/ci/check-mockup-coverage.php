@@ -8,7 +8,7 @@ declare(strict_types=1);
  *
  * Four screens of sprint 3 were coded with no mockup at all, and a fifth was coded against the wrong
  * one because a task file of mine pointed elsewhere than the story did. The Product Owner made
- * "mockup before code" a project rule on 2026-12-27; this check is what holds it, since the sprint
+ * "mockup before code" a project rule on 2026-12-26; this check is what holds it, since the sprint
  * showed four times over that what nobody verifies ends up missing.
  *
  * Definition of Ready: a story carrying a screen does not reach ready-for-dev without its mockup.
@@ -29,16 +29,16 @@ $root = \dirname(__DIR__, 2);
  * here is how the debt gets paid.
  */
 const EXEMPT = [
-    'US-001' => '2026-12-27 — page de santé, écran technique sans identité visuelle',
-    'US-003' => '2026-12-27 — écran d\'import livré au sprint 1, avant la règle ; maquette à faire',
-    'US-004' => '2026-12-27 — rapport d\'anomalies livré au sprint 2, avant la règle ; maquette à faire',
-    'US-005' => '2026-12-27 — enrichit la fiche projet, dont la maquette existe (fiche-projet.html)',
-    'US-006' => '2026-12-27 — enrichit la fiche projet, dont la maquette existe (fiche-projet.html)',
-    'US-007' => '2026-12-27 — enrichit la fiche projet et la liste, dont les maquettes existent',
-    'US-008' => '2026-12-27 — écran de connexion livré au sprint 1, avant la règle ; maquette à faire',
-    'US-016' => '2026-12-27 — bascule de thème, décision datée du 26/12 dans docs/04',
-    'US-017' => '2026-12-27 — palette de graphiques, porte sur theme.css et non sur un écran',
-    'US-034' => '2026-12-27 — parité écran/API, aucun écran propre',
+    'US-001' => '2026-12-26 — page de santé, écran technique sans identité visuelle',
+    'US-003' => '2026-12-26 — écran d\'import livré au sprint 1, avant la règle ; maquette à faire',
+    'US-004' => '2026-12-26 — rapport d\'anomalies livré au sprint 2, avant la règle ; maquette à faire',
+    'US-005' => '2026-12-26 — enrichit la fiche projet, dont la maquette existe (fiche-projet.html)',
+    'US-006' => '2026-12-26 — enrichit la fiche projet, dont la maquette existe (fiche-projet.html)',
+    'US-007' => '2026-12-26 — enrichit la fiche projet et la liste, dont les maquettes existent',
+    'US-008' => '2026-12-26 — écran de connexion livré au sprint 1, avant la règle ; maquette à faire',
+    'US-016' => '2026-12-26 — bascule de thème, décision datée du 26/12 dans docs/04',
+    'US-017' => '2026-12-26 — palette de graphiques, porte sur theme.css et non sur un écran',
+    'US-034' => '2026-12-26 — parité écran/API, aucun écran propre',
 ];
 
 $status = Yaml::parseFile($root . '/.bmad/sprint-status.yaml');

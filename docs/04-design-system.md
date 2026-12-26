@@ -6,7 +6,7 @@ Les couleurs actuelles viennent des maquettes validées. Elles doivent pouvoir c
 
 ## Ordre de travail d'un écran
 
-Décision du Product Owner du 27/12/2026, après que quatre écrans du sprint 3 ont été codés
+Décision du Product Owner du 26/12/2026, après que quatre écrans du sprint 3 ont été codés
 sans référence. C'est une règle du projet, pas une préférence. Elle complète les règles déjà
 en place : analyse avant le code (règle 01), TDD (règle 07), changement minimal (règle 24),
 sécurité (règle 11), et les portes de `/bear-gate:check`.
@@ -103,11 +103,14 @@ les graphiques (US-017).
 | --- | --- | --- | --- |
 | 26/12/2026 | Tous | L'application ouvre en thème clair même si le système est en sombre | Acceptée, `docs/01` l'emporte sur le comportement du sprint 2 |
 | 26/12/2026 | Fiche projet | Le scénario « les graphiques gardent leur fond clair » n'est pas testé : aucun graphique n'existe | Reporté à US-017 |
-| 27/12/2026 | Dashboard Projets | `dashboard-projets.html` n'a pas de version sombre, alors que la règle en exige une | À produire avant US-014 |
-| 27/12/2026 | Activité à 4 semaines | `dashboard-activite.html`, nommée par US-026, n'existe pas | US-026 bloquée jusqu'à sa création |
-| 27/12/2026 | Fil de notes, journal de coût | US-021 et US-031 portent un écran et ne nomment aucune maquette | Bloquées jusqu'à leur maquette |
-| 27/12/2026 | Page utile sans alerte | `accueil-chef-de-projet.html` ne montre aucun état sans alerte, que US-024 exige | À ajouter à la maquette avant US-024 |
-| 27/12/2026 | Connexion, import, coûts par profil | Écrans livrés aux sprints 1 et 2, avant la règle, sans maquette | Dérogation datée dans le contrôle ; maquettes à faire |
+| 26/12/2026 | Dashboard Projets | `dashboard-projets.html` n'a pas de version sombre, alors que la règle en exige une | À produire avant US-014 |
+| 26/12/2026 | Activité à 4 semaines | `dashboard-activite.html`, nommée par US-026, n'existe pas | US-026 bloquée jusqu'à sa création |
+| 26/12/2026 | Fil de notes, journal de coût | US-021 et US-031 portent un écran et ne nomment aucune maquette | Bloquées jusqu'à leur maquette |
+| 26/12/2026 | Page utile sans alerte | `accueil-chef-de-projet.html` ne montre aucun état sans alerte, que US-024 exige | À ajouter à la maquette avant US-024 |
+| 26/12/2026 | Connexion, import, coûts par profil | Écrans livrés aux sprints 1 et 2, avant la règle, sans maquette | Dérogation datée dans le contrôle ; maquettes à faire |
+| 26/12/2026 | Liste des projets | La colonne « Atterrissage » écrit « — j » pour une valeur non calculable, au lieu de « non calculable » | Mesuré par `ProjectListScreenTest`, marqué incomplet, à arbitrer |
+| 26/12/2026 | Les quatre écrans | Les contrastes sans texte ne sont pas testés (bordures de champs, WCAG 1.4.11), mesurés à 3,19:1 en clair par la maquette | Test à écrire |
+| 26/12/2026 | Staffing | Aucun test d'état vide ni de rôle directeur | Test à écrire |
 
 ## Cadre commun
 
