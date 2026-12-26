@@ -789,26 +789,26 @@ stories:
         note: "Selected for sprint 4"
   US-036:
     title: "Les deux graphiques de la fiche, en SVG servi par le serveur"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-002"
     priority: "must"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list: [TASK-109, TASK-110, TASK-111, TASK-112, TASK-113, TASK-114, TASK-115, TASK-116]
       status:
-        TASK-109: to-do
-        TASK-110: to-do
-        TASK-111: to-do
-        TASK-112: to-do
-        TASK-113: to-do
-        TASK-114: to-do
-        TASK-115: to-do
-        TASK-116: to-do
+        TASK-109: done
+        TASK-110: done
+        TASK-111: done
+        TASK-112: done
+        TASK-113: done
+        TASK-114: done
+        TASK-115: done
+        TASK-116: done
     acceptance_criteria:
       total: 5
-      validated: 0
+      validated: 5
     blocked_reason: null
     history:
       - from: "none"
@@ -819,6 +819,14 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-26T16:40:03Z"
         note: "Selected for sprint 4"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-26T23:28:53Z"
+        note: "Wave 3 of sprint 4"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-26T23:28:53Z"
+        note: "Two charts written as inline SVG by the server, contrasts measured in both themes"
 cross_cutting_tasks:
   TASK-129:
     title: "Contrôle de composition en intégration continue"

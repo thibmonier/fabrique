@@ -254,6 +254,10 @@ texte accompagne le fichier.
 - Valeur exacte au survol et au clavier.
 - Tableau des données accessible depuis chaque graphique.
 - Dans le thème sombre, les graphiques gardent leur fond clair par défaut (DES-03).
+- Un graphique est écrit par le serveur en SVG inline, sans script ni bibliothèque. Son titre énonce un constat chiffré par le calcul, son `aria-label` le répète avec les chiffres, et un tableau « Voir les données du graphique » donne les mêmes valeurs en texte (US-036).
+- Sans donnée à tracer, la carte reste, dit pourquoi et ce qui fera apparaître le graphique.
+- La courbe de consommation s'arrête à la date de référence : la maquette prolonge le consommé jusqu'à l'atterrissage à une date de fin qu'aucune donnée ne porte. Question ouverte de US-036 pour le Product Owner.
+- Les pastilles du staffing, posées sur la surface de la page, lisent les jetons `--mark-*` : un jeu par thème, mesuré dans le navigateur (3:1 au moins pour le ferme et le provisoire, même ordre de contraste en clair et en sombre).
 
 ## Accessibilité
 

@@ -1,0 +1,45 @@
+{# The staffing chart of fiche-projet.html (validated 24/12/2026), written by the server: no script, no canvas, no library (US-036).
+   `chart` is a StaffingChart already placed in pixels; the template only lays it out. #}
+<section class="card chart" aria-labelledby="chart-staffing" data-chart="staffing">
+{% if chart is null %}
+    <h2 id="chart-staffing">Aucun staffing à afficher</h2>
+    <p class="muted" data-chart-empty>Aucun besoin ni affectation sur les huit prochaines semaines : le graphique apparaîtra dès qu’un besoin ou une affectation y sera saisi.</p>
+{% else %}
+    <h2 id="chart-staffing">{{ chart.title }}</h2>
+    <p class="muted chart-subtitle">En jours par semaine</p>
+    {# Two bars and a line: the legend names all three, the need by its shape (a line) as well as by its colour. #}
+    <ul class="chart-legend" data-legend>
+        <li><span class="chart-swatch chart-f-ferme" aria-hidden="true"></span>Ferme</li>
+        <li><span class="chart-swatch chart-f-provisoire" aria-hidden="true"></span>Provisoire</li>
+        <li><span class="chart-swatch chart-swatch-line" aria-hidden="true"></span>Besoin</li>
+    </ul>
+    <svg class="chart-svg" role="img" aria-label="{{ chart.summary }}" viewBox="0 0 520 250" data-chart-svg>
+        {% for tick in chart.yTicks %}
+        <line class="{{ tick.value == 0 ? 'chart-axis' : 'chart-grid' }}" data-tick="{{ tick.value }}" x1="{{ chart.left }}" x2="{{ chart.right }}" y1="{{ tick.y|round(1) }}" y2="{{ tick.y|round(1) }}"/>
+        <text class="chart-text" x="{{ chart.left - 6 }}" y="{{ (tick.y + 4)|round(1) }}" text-anchor="end" font-size="14">{{ tick.value }}</text>
+        {% endfor %}
+        {% for bar in chart.bars %}
+        <g data-week="{{ bar.date }}">
+            <title>{{ bar.title }}</title>
+            {% if bar.firmHeight > 0 %}<rect class="chart-f-ferme" data-series="ferme" x="{{ bar.x }}" y="{{ bar.firmY|round(1) }}" width="{{ chart.barWidth }}" height="{{ bar.firmHeight|round(1) }}"/>{% endif %}
+            {% if bar.provisionalHeight > 0 %}<rect class="chart-f-provisoire" data-series="provisoire" x="{{ bar.x }}" y="{{ bar.provisionalY|round(1) }}" width="{{ chart.barWidth }}" height="{{ bar.provisionalHeight|round(1) }}" rx="3"/>{% endif %}
+            {% if bar.needY is not null %}<line class="chart-need" data-series="besoin" x1="{{ bar.x - 7 }}" x2="{{ bar.x + chart.barWidth + 7 }}" y1="{{ bar.needY|round(1) }}" y2="{{ bar.needY|round(1) }}" stroke-width="2.4"/>{% endif %}
+            <text class="chart-text" data-week-label x="{{ bar.x + chart.barWidth / 2 }}" y="232" text-anchor="middle" font-size="14">{{ bar.label }}</text>
+        </g>
+        {% endfor %}
+    </svg>
+    {# The same figures as text: a chart never replaces a number (CLAUDE.md rule 6, docs/04). #}
+    <details class="chart-data">
+        <summary>Voir les données du graphique</summary>
+        <table data-chart-data>
+            <caption class="sr-only">Jours ferme, provisoire, besoin et besoin non couvert, par semaine</caption>
+            <thead><tr><th scope="col">Semaine</th><th scope="col" class="num">Ferme</th><th scope="col" class="num">Provisoire</th><th scope="col" class="num">Besoin</th><th scope="col" class="num">Manque</th></tr></thead>
+            <tbody>
+            {% for row in chart.rows %}
+                <tr data-date="{{ row.date }}"><th scope="row">{{ row.label }}</th><td class="num">{{ row.firm }}</td><td class="num">{{ row.provisional }}</td><td class="num">{{ row.need }}</td><td class="num">{{ row.uncovered }}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </details>
+{% endif %}
+</section>

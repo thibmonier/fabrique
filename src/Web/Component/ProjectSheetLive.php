@@ -7,10 +7,14 @@ namespace App\Web\Component;
 use App\Pilotage\Ratio;
 use App\Projet\RemainingWork\InvalidRemainingWork;
 use App\Projet\RemainingWork\RemainingWorkConflict;
+use App\Web\Portfolio\ConsumptionChart;
+use App\Web\Portfolio\ConsumptionChartBuilder;
 use App\Web\Portfolio\NumberFormat;
 use App\Web\Portfolio\ProjectSheet;
 use App\Web\Portfolio\ProjectSheetService;
 use App\Web\Portfolio\RemainingWorkLot;
+use App\Web\Portfolio\StaffingChart;
+use App\Web\Portfolio\StaffingChartBuilder;
 use App\Web\Portfolio\RemainingWorkService;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
@@ -60,10 +64,21 @@ final class ProjectSheetLive
 
     public ProjectSheet $sheet;
 
+    /** Null when no week is consumed: the sheet then says what will make the chart appear. */
+    public ?ConsumptionChart $consumptionChart = null;
+
+    /** Null when the project has no need and no assignment on the eight weeks. */
+    public ?StaffingChart $staffingChart = null;
+
     /** @var list<RemainingWorkLot> */
     public array $history = [];
 
-    public function __construct(private readonly ProjectSheetService $sheets, private readonly RemainingWorkService $remainingWork) {}
+    public function __construct(
+        private readonly ProjectSheetService $sheets,
+        private readonly RemainingWorkService $remainingWork,
+        private readonly ConsumptionChartBuilder $consumption,
+        private readonly StaffingChartBuilder $staffing,
+    ) {}
 
     /**
      * Loaded before each render rather than from the template: Twig wraps what a template throws,
@@ -75,6 +90,8 @@ final class ProjectSheetLive
     {
         $this->sheet = $this->sheets->forProject($this->projectId);
         $this->history = $this->remainingWork->history($this->projectId);
+        $this->consumptionChart = $this->consumption->forProject($this->sheet->project);
+        $this->staffingChart = $this->staffing->forProject($this->projectId);
     }
 
     public function getExpectedLabel(): string

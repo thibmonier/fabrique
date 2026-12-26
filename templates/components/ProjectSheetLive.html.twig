@@ -65,5 +65,10 @@
 <div class="figures-secondaires">
     {% for figure in sheet.margins %}{{ include('components/_figure_card.html.twig') }}{% endfor %}
 </div>
+{# The two charts of fiche-projet.html: two thirds, one third (docs/04, Composition). #}
+<div class="split charts">
+    {{ include('components/ConsumptionChart.html.twig', {chart: this.consumptionChart}) }}
+    {{ include('components/StaffingChart.html.twig', {chart: this.staffingChart}) }}
+</div>
 {{ include('components/_remaining_work.html.twig') }}
 </div>
