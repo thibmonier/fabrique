@@ -578,8 +578,10 @@ final class ChannelParityTest extends AccesWebTestCase
     {
         $this->loginAs(self::MANAGER_C01);
         $this->client->request('GET', '/api/projets/P001');
-        $indicators = $this->json()['indicateurs'];
-        self::assertIsArray($indicators);
+        $payload = $this->json()['indicateurs'];
+        self::assertIsArray($payload);
+        /** @var array<string, mixed> $indicators */
+        $indicators = $payload;
         $crawler = $this->client->request('GET', '/projets/P001');
 
         self::assertSame(['atterrissage', 'marge_terminaison', 'facture', 'avancement'], $crawler->filter('.figures [data-figure]')->extract(['data-figure']));
