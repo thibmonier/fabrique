@@ -26,6 +26,7 @@
         "symfony/yaml": "8.2.*"
     },
     "require-dev": {
+        "composer/semver": "^3.6",
         "deptrac/deptrac": "^4.7",
         "friendsofphp/php-cs-fixer": "^3.95",
         "phpstan/phpstan": "^2.4",

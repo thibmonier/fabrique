@@ -7,6 +7,7 @@ namespace App\Tests\Pilotage;
 use App\Pilotage\ConsumedLine;
 use App\Pilotage\ProjectFacts;
 use App\Pilotage\Ratio;
+use App\Pilotage\StatusFacts;
 
 /**
  * Builds the facts of a project straight from the fictional CSV files, independently of the
@@ -56,6 +57,40 @@ final class DatasetFacts
             $this->remaining($projectId),
             $this->invoicedCents($projectId),
         );
+    }
+
+    /**
+     * The dates the status criteria read (docs/02, "Statut d'un projet"), selected the way the
+     * database repository selects them: only what is dated before the reference date counts.
+     */
+    public function statusFacts(string $projectId): StatusFacts
+    {
+        $today = new \DateTimeImmutable($this->referenceDate);
+        $overdue = [];
+        foreach ($this->table('echeances') as $row) {
+            if ($row['projet_id'] === $projectId && 'à facturer' === $row['etat'] && $row['date_prevue'] < $this->referenceDate) {
+                $overdue[] = new \DateTimeImmutable($row['date_prevue']);
+            }
+        }
+        $entries = $this->dates('reste_a_faire', 'date_saisie', $projectId, true);
+        $reportWeeks = array_filter($this->table('points_hebdomadaires'), static fn(array $r): bool => 'publié' === $r['etat']);
+        $reports = array_map(static fn(array $r): \DateTimeImmutable => (new \DateTimeImmutable())->setISODate((int) substr($r['semaine'], 0, 4), (int) substr($r['semaine'], 6))->setTime(0, 0), array_filter($reportWeeks, static fn(array $r): bool => $r['projet_id'] === $projectId));
+        $weeks = $this->dates('temps', 'semaine_du', $projectId, true);
+
+        return new StatusFacts($today, $overdue, [] === $entries ? null : max($entries), [] === $reports ? null : max($reports), [] === $weeks ? null : min($weeks));
+    }
+
+    /** @return list<\DateTimeImmutable> */
+    private function dates(string $table, string $column, string $projectId, bool $preferEdgeCases): array
+    {
+        $dates = [];
+        foreach ($this->table($table, $preferEdgeCases) as $row) {
+            if ($row['projet_id'] === $projectId && $row[$column] <= $this->referenceDate) {
+                $dates[] = new \DateTimeImmutable($row[$column]);
+            }
+        }
+
+        return $dates;
     }
 
     /** @return array<string, string> */

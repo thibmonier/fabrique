@@ -91,10 +91,7 @@ jobs:
       - name: Branch coverage threshold on access control (85 %, src/Acces)
         run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Acces 85
 
-      - name: Generate the OpenAPI contract
-        run: $RUN php bin/console api:openapi:export --yaml --output=var/openapi.yaml
-
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: openapi-contract
-          path: var/openapi.yaml
+      # docs/openapi.yaml is the committed contract. The step regenerates it from the code and fails,
+      # with the diff and the command that fixes it, when the two differ.
+      - name: OpenAPI contract matches the committed one (docs/openapi.yaml)
+        run: $RUN scripts/ci/check-openapi-contract.sh

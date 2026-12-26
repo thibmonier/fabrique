@@ -74,3 +74,20 @@ se relit pas au milieu d'une dizaine d'autres.
 dépendances à chaque livraison (NFR-009) : celle-ci bloque une livraison
 vulnérable, celui-là entretient la pile sans attendre qu'une livraison la
 révèle. Les deux coexistent.
+
+## Mise en œuvre (US-002)
+
+| Élément | Choix |
+| --- | --- |
+| Relevé | `Tools/veille/releve.sh`, dans Docker uniquement (il refuse de tourner ailleurs) : `composer outdated --direct --locked`, `composer audit --locked`, `importmap:outdated` et `importmap:audit`, tags publiés de l'image sur Docker Hub. Il rend un seul document JSON ; une étape en échec y figure sous `erreurs`, jamais en silence. |
+| `npm audit` | Sans objet : le dépôt n'a pas de `package.json`. Les dépendances front vivent dans `importmap.php` ; les commandes `importmap:audit` et `importmap:outdated` de `symfony/asset-mapper`, déjà installé, jouent ce rôle. |
+| Analyse | `Tools/veille/analyse.php` : criticité (avis de sécurité, remontés en tête quel que soit l'écart), compatibilité PHP 8.6 (exigence `php` de la dernière version, contre la cible), risque de rupture (écart de version), contrainte de `composer.json` à modifier. Ne lance aucune mise à jour. |
+| Restitution | Une seule issue, étiquette `veille`, mise à jour en place (`.github/workflows/veille.yml`). |
+| Fréquence | Hebdomadaire (lundi). Choix provisoire : la question reste ouverte avec le Product Owner (US-002). |
+| Test | `tests/Veille/AnalyseTest.php`, sur des relevés figés (`tests/fixtures/veille/`), sans réseau. |
+
+Limites assumées : une montée majeure dont l'exigence PHP est illisible n'est pas proposée à la mise à jour immédiate ; seules les 100 dernières étiquettes de l'image sont lues ; les actions d'intégration continue citées par `docs/05-architecture.md` ne sont pas couvertes.
+
+## Renovate, pour l'architecture définitive
+
+Renovate **reste candidat pour l'architecture définitive**, écarté pour le prototype seulement. Son tableau de bord (« Dependency Dashboard ») est une issue unique native, qui répond à l'exigence sans script à maintenir ; il couvre aussi les actions d'intégration continue. À rouvrir au passage en v0, quand le nombre de dépendances ou la durée de vie du dépôt le justifiera : `Tools/veille/` serait alors supprimé.

@@ -25,6 +25,12 @@ final readonly class ImportHistory
         return $this->entityManager->find(Import::class, $id);
     }
 
+    /** @param string $reference as shown by the API and the screen, e.g. "IMP-0042" */
+    public function findByReference(string $reference): ?Import
+    {
+        return preg_match('/^IMP-(\d+)$/', $reference, $parts) === 1 ? $this->find((int) $parts[1]) : null;
+    }
+
     /** @return list<Import> most recent first */
     public function latest(int $limit): array
     {

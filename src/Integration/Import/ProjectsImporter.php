@@ -29,6 +29,11 @@ final readonly class ProjectsImporter implements RowImporter
         return ['id'];
     }
 
+    public function references(): array
+    {
+        return [];
+    }
+
     public function import(array $cells): WriteOutcome
     {
         $row = new RowReader($cells);

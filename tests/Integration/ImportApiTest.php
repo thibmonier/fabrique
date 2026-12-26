@@ -133,7 +133,8 @@ final class ImportApiTest extends AccesWebTestCase
         $post = $this->walk($contract, 'paths', '/api/imports', 'post');
         $get = $this->walk($contract, 'paths', '/api/imports/{id}', 'get');
         self::assertArrayHasKey('multipart/form-data', $this->walk($post, 'requestBody', 'content'));
-        self::assertEqualsCanonicalizing(['200', '400', '422'], array_keys($this->walk($post, 'responses')));
+        // 401 and 403: the import is the director's (US-008, ImportAccessListener), and the contract says so (US-034).
+        self::assertEqualsCanonicalizing(['200', '400', '401', '403', '422'], array_keys($this->walk($post, 'responses')));
         self::assertArrayHasKey('example', $this->walk($post, 'responses', '200', 'content', 'application/json'));
         self::assertArrayHasKey('violations', $this->walk($post, 'responses', '422', 'content', 'application/problem+json', 'schema', 'properties'));
         self::assertArrayHasKey('application/problem+json', $this->walk($get, 'responses', '404', 'content'));

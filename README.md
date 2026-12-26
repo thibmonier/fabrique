@@ -104,6 +104,20 @@ docker compose exec app php scripts/ci/check-branch-coverage.php var/coverage/co
 
 Xdebug est installé dans l'image mais désactivé par défaut. `pathCoverage="true"` est activé dans `phpunit.xml.dist` : il fournit la couverture de branches et de chemins. La CI applique le seuil de 90 % des lignes sur l'ensemble (`scripts/ci/check-line-coverage.php`) et le seuil de 90 % des branches sur `src/Pilotage` (`scripts/ci/check-branch-coverage.php`, qui lit le rapport `--coverage-php`, le seul à garder les branches). Tant que Pilotage ne contient aucun fichier, ce second contrôle réussit en le disant (« ensemble vide ») ; il s'applique dès la première règle de calcul. `src/Migrations` est exclu de la mesure.
 
+## Mise à jour des dépendances
+
+Un passage hebdomadaire (`.github/workflows/veille.yml`, le lundi à 6 h UTC, ou à la demande depuis l'onglet Actions) relève les versions en retard et les avis de sécurité, puis ouvre **une seule issue** (étiquette `veille`) ou met à jour celle qui est ouverte (US-002, ADR-08). Il classe et explique ; il ne met jamais rien à jour lui-même. Le workflow ne tourne qu'une fois présent sur `main`.
+
+1. **Lire l'issue.** Trois sections, dans cet ordre : *Avis de sécurité* (le plus critique en tête, quel que soit l'écart de version), *Mises à jour correctives*, *Montées majeures*. Chaque ligne donne la version actuelle, la disponible, la compatibilité avec PHP 8.6, la criticité et le risque de rupture. « Incompatible avec PHP 8.6 » ou « annonce non confirmée » : ne pas monter maintenant.
+2. **Traiter dans l'ordre** : les avis d'abord, puis **une seule PR** pour toutes les mises à jour correctives, puis **une PR par montée majeure**. Une montée majeure ne se relit pas au milieu d'une dizaine d'autres.
+3. **Appliquer**, dans Docker : `docker compose exec app composer update vendor/paquet …` (modifier d'abord la contrainte de `composer.json` si l'issue l'indique) ; pour l'image, changer `FRANKENPHP_TAG` dans le `Dockerfile` puis `docker compose build`.
+4. **Vérifier** : les quatre contrôles de « Tests et contrôles qualité » doivent rester propres, et `docker compose exec app composer audit` ne doit plus rien signaler.
+5. **Refermer** l'issue à la main une fois tout traité : le passage suivant en rouvre une nouvelle s'il reste quelque chose. Si rien n'est à signaler, il n'ouvre ni ne modifie rien.
+
+**Avis de sécurité critique, hors passage planifié.** Ne pas attendre le lundi : lancer le workflow à la demande (Actions → *Veille des versions* → *Run workflow*) ou, en local, `docker compose exec -T app bash Tools/veille/releve.sh | docker compose exec -T app php Tools/veille/analyse.php`. Corriger dans une PR dédiée, avec le seul changement nécessaire, et vérifier comme à l'étape 4. S'il n'existe pas de version corrigée, le noter dans l'issue et décider de l'atténuation (désactiver la fonction, restreindre l'accès) avant de la rouvrir au passage suivant.
+
+Le relevé (`Tools/veille/releve.sh`) et l'analyse (`Tools/veille/analyse.php`) sont deux étapes séparées : l'analyse est testée sur des relevés figés, sans réseau (`tests/Veille/`).
+
 ## Limites constatées
 
 Mesurées le 24 décembre 2026 sur `dunglas/frankenphp:1.14.2-php8.6.1-trixie` :

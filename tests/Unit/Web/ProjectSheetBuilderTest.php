@@ -4,12 +4,18 @@ declare(strict_types=1);
 
 namespace App\Tests\Unit\Web;
 
+use App\Acces\Masking\MaskedTotal;
 use App\Pilotage\ConsumedLine;
 use App\Pilotage\ProjectCalculator;
 use App\Pilotage\ProjectFacts;
+use App\Pilotage\ProjectStatusCalculator;
 use App\Pilotage\Ratio;
 use App\Pilotage\Reason;
+use App\Pilotage\Status;
+use App\Pilotage\StatusFacts;
 use App\Projet\Repository\ProjectSummary;
+use App\Tests\Pilotage\ReferenceResults;
+use App\Web\Portfolio\ProjectHealth;
 use App\Web\Portfolio\ProjectSheet;
 use App\Web\Portfolio\ProjectSheetBuilder;
 use App\Web\Portfolio\SheetFigure;
@@ -31,7 +37,9 @@ final class ProjectSheetBuilderTest extends TestCase
         self::assertSame('+12,5 %', $this->figure($sheet, 'atterrissage')->badge);
         self::assertSame('214 consommés + 146 restants, pour 320 vendus', $this->figure($sheet, 'atterrissage')->hint);
         self::assertSame([], $sheet->notices);
-        self::assertFalse($sheet->needsAttention);
+        self::assertSame([Status::Red, 'Critique'], [$sheet->health->status, $sheet->health->word], 'a drift of 12.5 % is past the red threshold');
+        self::assertSame(Status::Red, $this->figure($sheet, 'atterrissage')->badgeStatus);
+        self::assertSame('derive', $sheet->health->reasons[0]->criterion);
     }
 
     public function testPrj02WithoutRemainingWorkTheLandingIsNotComputableAndTheManagerIsAskedToEnterIt(): void
@@ -42,7 +50,8 @@ final class ProjectSheetBuilderTest extends TestCase
         self::assertSame(Reason::RemainingMissing->message(), $this->figure($sheet, 'reste')->hint);
         self::assertSame(Reason::RemainingMissing->message(), $this->figure($sheet, 'atterrissage')->hint);
         self::assertSame(['Saisir le reste à faire du projet.'], array_map(static fn($n): string => $n->text, $sheet->notices));
-        self::assertTrue($sheet->needsAttention);
+        self::assertSame(Status::Orange, $sheet->health->status);
+        self::assertSame('À surveiller', $sheet->health->word);
     }
 
     public function testPrj02WithoutSoldDaysTheSoldFigureIsMissingAndNeverZero(): void
@@ -54,7 +63,8 @@ final class ProjectSheetBuilderTest extends TestCase
             self::assertSame('360 j', $this->figure($sheet, 'atterrissage')->value);
             self::assertNull($this->figure($sheet, 'atterrissage')->badge, 'no drift without sold days');
             self::assertSame(['Corriger les jours vendus du projet.'], array_map(static fn($n): string => $n->text, $sheet->notices));
-            self::assertTrue($sheet->needsAttention);
+            self::assertSame(Status::Orange, $sheet->health->status);
+            self::assertContains('derive', array_map(static fn($r) => $r->criterion, $sheet->health->unknown), 'the drift is reported as not evaluable, not as green');
         }
     }
 
@@ -63,7 +73,7 @@ final class ProjectSheetBuilderTest extends TestCase
         $sheet = $this->sheet(sold: null, facts: $this->facts(null, null, contractCents: 0));
 
         self::assertContains('Corriger les jours vendus du projet.', array_map(static fn($n): string => $n->text, $sheet->notices));
-        self::assertTrue($sheet->needsAttention);
+        self::assertSame(Status::Orange, $sheet->health->status);
     }
 
     public function testPrj02WithNoTimeEnteredTheNoticeIsInformativeAndTheProjectIsNotFlagged(): void
@@ -75,7 +85,8 @@ final class ProjectSheetBuilderTest extends TestCase
         self::assertCount(1, $sheet->notices);
         self::assertFalse($sheet->notices[0]->requiresAction);
         self::assertSame(Reason::CostBasisMissing->message(), $sheet->notices[0]->text);
-        self::assertFalse($sheet->needsAttention);
+        self::assertSame(Status::Green, $sheet->health->status);
+        self::assertSame('Sous contrôle', $sheet->health->word);
     }
 
     public function testInt02TheSheetCarriesTheDateOfTheLastImportAndTheReferenceDate(): void
@@ -92,7 +103,12 @@ final class ProjectSheetBuilderTest extends TestCase
     {
         $project = new ProjectSummary('T1', 'Projet de test', 'Client de test', 'Forfait', 'C01', $sold, 204800.0, 'actif', 'Recette', '2027-02-05');
 
-        return (new ProjectSheetBuilder())->build($project, (new ProjectCalculator())->calculate($facts), $import, new \DateTimeImmutable(self::REFERENCE));
+        $today = new \DateTimeImmutable(self::REFERENCE);
+        $indicators = (new ProjectCalculator())->calculate($facts);
+        // Thresholds from the reference file, never rewritten here; the dates are those of a project in order.
+        $status = (new ProjectStatusCalculator(ReferenceResults::thresholds()))->calculate($indicators, new StatusFacts($today, [], $today, $today, null));
+
+        return (new ProjectSheetBuilder())->build($project, new ProjectHealth($indicators, $status, $today), MaskedTotal::visible(0), $import, $today);
     }
 
     private function facts(?string $sold, ?string $remaining, int $contractCents = 20480000): ProjectFacts

@@ -75,6 +75,35 @@ abstract class AccesWebTestCase extends WebTestCase
         return $decoded;
     }
 
+    /**
+     * The calculated status of the last single-project answer (GET /api/projets/{id}).
+     *
+     * @return array<string, mixed>
+     */
+    protected function statusPayload(): array
+    {
+        $indicators = $this->json()['indicateurs'] ?? null;
+        $status = \is_array($indicators) ? ($indicators['statut_calcule'] ?? null) : null;
+        self::assertIsArray($status, 'the answer carries no calculated status');
+
+        return array_filter($status, \is_string(...), ARRAY_FILTER_USE_KEY);
+    }
+
+    /**
+     * One field of every reason of a list of the calculated status ("motifs", "relances", ...).
+     *
+     * @param array<string, mixed> $status
+     *
+     * @return list<mixed>
+     */
+    protected static function reasonField(array $status, string $list, string $field): array
+    {
+        $reasons = $status[$list] ?? null;
+        self::assertIsArray($reasons);
+
+        return array_values(array_map(static fn(mixed $r): mixed => \is_array($r) ? ($r[$field] ?? null) : null, $reasons));
+    }
+
     protected static function text(mixed $value): string
     {
         self::assertIsString($value);

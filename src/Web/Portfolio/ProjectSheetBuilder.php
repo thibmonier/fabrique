@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace App\Web\Portfolio;
 
+use App\Acces\Masking\MaskedTotal;
 use App\Pilotage\Computed;
-use App\Pilotage\DriftThreshold;
+use App\Pilotage\CriterionKey;
 use App\Pilotage\ProjectIndicators;
 use App\Pilotage\Ratio;
 use App\Pilotage\Reason;
@@ -18,8 +19,11 @@ use App\Projet\Repository\ProjectSummary;
  */
 final class ProjectSheetBuilder
 {
-    public function build(ProjectSummary $project, ProjectIndicators $indicators, ?\DateTimeImmutable $lastImportAt, \DateTimeImmutable $referenceDate): ProjectSheet
+    public function __construct(private StatusPresenter $statuses = new StatusPresenter(), private MarginFigures $margins = new MarginFigures()) {}
+
+    public function build(ProjectSummary $project, ProjectHealth $health, MaskedTotal $consumedCost, ?\DateTimeImmutable $lastImportAt, \DateTimeImmutable $referenceDate): ProjectSheet
     {
+        $indicators = $health->indicators;
         $sold = $this->soldDays($project);
         $reasons = $this->reasons($indicators, null === $sold);
         $reference = $referenceDate->format('d/m/Y');
@@ -30,10 +34,11 @@ final class ProjectSheetBuilder
                 $this->sold($sold),
                 new SheetFigure('consomme', 'Consommé', NumberFormat::days($indicators->consumedDays) . ' j', 'Temps des semaines commencées avant le ' . $reference),
                 $this->remaining($indicators),
-                $this->landing($indicators, $sold),
+                $this->landing($indicators, $sold, $health->status->result(CriterionKey::Drift)->status),
             ],
+            $this->margins->build($health, $consumedCost),
             array_map(static fn(Reason $r): SheetNotice => new SheetNotice($r->request() ?? $r->message(), $r->requestsCorrection()), $reasons),
-            Status::Orange === $indicators->minimumStatus() || in_array(Reason::SoldDaysMissing, $reasons, true),
+            $this->statuses->present($health),
             $lastImportAt,
             $reference,
         );
@@ -65,7 +70,7 @@ final class ProjectSheetBuilder
         return new SheetFigure('reste', 'Reste à faire', NumberFormat::days($indicators->remainingDays) . ' j', 'Dernière saisie, tous lots confondus');
     }
 
-    private function landing(ProjectIndicators $indicators, ?Ratio $sold): SheetFigure
+    private function landing(ProjectIndicators $indicators, ?Ratio $sold, ?Status $driftStatus): SheetFigure
     {
         $landing = $indicators->landing;
         $remaining = $indicators->remainingDays;
@@ -75,10 +80,9 @@ final class ProjectSheetBuilder
         $drift = $indicators->drift;
         $driftPercent = $drift instanceof Computed ? $drift->value->percent() : null;
         $badge = null === $driftPercent ? null : NumberFormat::signedPercent($driftPercent);
-        $badgeStatus = null === $driftPercent ? null : DriftThreshold::of($driftPercent);
         $hint = NumberFormat::days($indicators->consumedDays) . ' consommés + ' . NumberFormat::days($remaining) . ' restants';
 
-        return new SheetFigure('atterrissage', 'Atterrissage', NumberFormat::days($landing->value) . ' j', null === $sold ? $hint : $hint . ', pour ' . NumberFormat::days($sold) . ' vendus', $badge, $badgeStatus);
+        return new SheetFigure('atterrissage', 'Atterrissage', NumberFormat::days($landing->value) . ' j', null === $sold ? $hint : $hint . ', pour ' . NumberFormat::days($sold) . ' vendus', $badge, $driftStatus, 'Dérive par rapport au vendu : ');
     }
 
     /**

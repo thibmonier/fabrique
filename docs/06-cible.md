@@ -9,6 +9,13 @@ Ce document évite les impasses techniques. **Rien de ce qui suit n'est à déve
 | 3 | Facturation, mois clos, budget de l'année suivante | Figer un résultat à une date |
 | 4 | Compétences, formation, recrutement | Isoler les données sensibles dans un module aux droits séparés |
 
+## Reste de US-007 hors périmètre du lot en cours
+
+- Mention « Aucune analyse du chef de projet » quand un seuil est franchi sans cotation, et règle « une cotation ne masque pas le rouge » sur les saisies de Suivi.
+- Recalcul et historisation du statut à l'import et à la saisie : aujourd'hui le statut est calculé et enregistré à la lecture de la fiche et de `GET /api/projets/{id}`.
+- Statut dans `GET /api/projets` (liste) et description OpenAPI du bloc `statut_calcule`.
+- Seuils modifiables par un utilisateur, avec historique des changements de seuil.
+
 ## Dashboards déjà maquettés
 
 - `dashboard-staffing.html` : charge et capacité à 12 semaines, personnes libres ou en surcharge, écarts par profil.

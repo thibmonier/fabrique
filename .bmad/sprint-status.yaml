@@ -63,24 +63,26 @@ stories:
 
   US-002:
     title: "Veille des versions et des avis de sécurité"
-    status: ready-for-dev
+    status: review
     story_points: 3
     epic_id: "EPIC-001"
     tasks:
       total: 5
-      completed: 0
+      completed: 5
       list: ["TASK-061", "TASK-062", "TASK-063", "TASK-064", "TASK-065"]
       status:
-        TASK-061: to-do
-        TASK-062: to-do
-        TASK-063: to-do
-        TASK-064: to-do
-        TASK-065: to-do
+        TASK-061: done
+        TASK-062: done
+        TASK-063: done
+        TASK-064: done
+        TASK-065: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T19:08:49Z", note: "5 taches livrees, quatre controles verts" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -140,25 +142,27 @@ stories:
 
   US-004:
     title: "Correspondance d'identifiants et anomalies"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
       total: 6
-      completed: 0
+      completed: 6
       list: ["TASK-048", "TASK-049", "TASK-050", "TASK-051", "TASK-052", "TASK-053"]
       status:
-        TASK-048: to-do
-        TASK-049: to-do
-        TASK-050: to-do
-        TASK-051: to-do
-        TASK-052: to-do
-        TASK-053: to-do
+        TASK-048: done
+        TASK-049: done
+        TASK-050: done
+        TASK-051: done
+        TASK-052: done
+        TASK-053: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T23:56:00Z", note: "6 taches livrees ; la table de correspondance des AC n'est couverte par aucune fiche" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T20:31:00Z", note: "Vague 3 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -206,53 +210,57 @@ stories:
 
   US-006:
     title: "Marges vendue et à terminaison, avec détail du calcul"
-    status: ready-for-dev
+    status: review
     story_points: 3
     epic_id: "EPIC-001"
     tasks:
       total: 5
-      completed: 0
+      completed: 5
       list: ["TASK-066", "TASK-067", "TASK-068", "TASK-069", "TASK-070"]
       status:
-        TASK-066: to-do
-        TASK-067: to-do
-        TASK-068: to-do
-        TASK-069: to-do
-        TASK-070: to-do
+        TASK-066: done
+        TASK-067: done
+        TASK-068: done
+        TASK-069: done
+        TASK-070: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T20:00:35Z", note: "5 taches livrees ; fuite de cout journalier signalee, non tranchee" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
   US-007:
     title: "Statut d'un projet : seuils paramétrables et historisation"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-001"
     tasks:
       total: 10
-      completed: 0
+      completed: 10
       list: ["TASK-038", "TASK-039", "TASK-040", "TASK-041", "TASK-042", "TASK-043", "TASK-044", "TASK-045", "TASK-046", "TASK-047"]
       status:
-        TASK-038: to-do
-        TASK-039: to-do
-        TASK-040: to-do
-        TASK-041: to-do
-        TASK-042: to-do
-        TASK-043: to-do
-        TASK-044: to-do
-        TASK-045: to-do
-        TASK-046: to-do
-        TASK-047: to-do
+        TASK-038: done
+        TASK-039: done
+        TASK-040: done
+        TASK-041: done
+        TASK-042: done
+        TASK-043: done
+        TASK-044: done
+        TASK-045: done
+        TASK-046: done
+        TASK-047: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T19:43:43Z", note: "10 taches livrees, 630 tests, 3 seuils tenus" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -761,26 +769,28 @@ stories:
         note: "Story created"
   US-034:
     title: "Parité écran / API et contrat OpenAPI à jour"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-001"
     tasks:
       total: 7
-      completed: 0
+      completed: 7
       list: ["TASK-054", "TASK-055", "TASK-056", "TASK-057", "TASK-058", "TASK-059", "TASK-060"]
       status:
-        TASK-054: to-do
-        TASK-055: to-do
-        TASK-056: to-do
-        TASK-057: to-do
-        TASK-058: to-do
-        TASK-059: to-do
-        TASK-060: to-do
+        TASK-054: done
+        TASK-055: done
+        TASK-056: done
+        TASK-057: done
+        TASK-058: done
+        TASK-059: done
+        TASK-060: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: "in-progress", to: "review", at: "2026-12-25T20:29:57Z", note: "7 taches ; TASK-059 sans objet (aucun export) ; une mutation survit" }
+      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -788,7 +798,7 @@ stories:
 cross_cutting_tasks:
   TASK-071:
     title: "La CI echoue si le contrat OpenAPI diverge du code"
-    status: to-do
+    status: done
     sprint_id: "sprint-2-statuts_et_explication"
     estimated_hours: 3
   TASK-037:

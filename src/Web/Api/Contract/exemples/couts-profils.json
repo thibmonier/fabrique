@@ -1,0 +1,34 @@
+{
+    "profils": [
+        {
+            "profil": "Chef de projet",
+            "cout_journalier": 410.0,
+            "valable_a_partir_du": "2026-01-01"
+        },
+        {
+            "profil": "DevOps",
+            "cout_journalier": 410.0,
+            "valable_a_partir_du": "2026-01-01"
+        },
+        {
+            "profil": "Dév. back",
+            "cout_journalier": 410.0,
+            "valable_a_partir_du": "2026-01-01"
+        },
+        {
+            "profil": "Dév. front",
+            "cout_journalier": 410.0,
+            "valable_a_partir_du": "2026-01-01"
+        },
+        {
+            "profil": "QA",
+            "cout_journalier": 410.0,
+            "valable_a_partir_du": "2026-01-01"
+        },
+        {
+            "profil": "UX / UI",
+            "cout_journalier": 410.0,
+            "valable_a_partir_du": "2026-01-01"
+        }
+    ]
+}

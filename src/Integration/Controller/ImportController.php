@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Integration\Controller;
 
 use App\Integration\Entity\Import;
+use App\Integration\Import\AnomalyReport;
 use App\Integration\Import\ImporterRegistry;
 use App\Integration\Import\ImportHistory;
 use App\Integration\Import\InvalidImportFile;
@@ -64,6 +65,7 @@ final class ImportController extends AbstractController
 
         return $this->render('integration/report.html.twig', [
             'import' => $import,
+            'report' => AnomalyReport::of($import),
             'imported_at' => $this->label($import),
             'type_label' => self::TYPE_LABELS[$import->type] ?? $import->type,
         ]);

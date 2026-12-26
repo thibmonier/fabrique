@@ -45,6 +45,7 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
                                     'type' => ['type' => 'string', 'enum' => ['collaborateurs', 'projets', 'temps'], 'description' => 'Nature du fichier, qui détermine ses colonnes et sa clé d\'unicité (docs/03).'],
                                 ],
                             ],
+                            'example' => ['fichier' => '(contenu de temps.csv)', 'type' => 'temps'],
                         ],
                     ]),
                 ),
@@ -93,7 +94,7 @@ final class ImportResource
         #[ApiProperty(
             description: 'Clés présentes au précédent import du même type et absentes de celui-ci. Rien n\'est supprimé.',
             schema: ['type' => 'array', 'items' => ['type' => 'object', 'properties' => ['cle' => ['type' => 'string'], 'motif' => ['type' => 'string']]]],
-            example: [['cle' => 'T-0311', 'motif' => 'Présente au précédent import, absente de celui-ci.']],
+            example: [['cle' => 'T-0311', 'motif' => 'La ligne « T-0311 » figurait au précédent import et manque à celui-ci. Elle reste en base : un import ne supprime rien.']],
         )]
         public array $lignesAbsentesSignalees,
     ) {}

@@ -1,0 +1,68 @@
+name: Veille des versions
+
+# US-002, NFR-026, ADR-08. Weekly pass over the versions and security advisories, summed up in
+# ONE issue that is updated in place, never one issue per dependency.
+# Scheduled workflows only run from the default branch: this file does nothing before it is on main.
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Monday, 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+# Two overlapping runs could each find "no open issue" and open two.
+concurrency:
+  group: veille
+  cancel-in-progress: false
+
+jobs:
+  veille:
+    name: Relevé, analyse, issue unique
+    runs-on: ubuntu-latest
+    env:
+      # Every command runs in the project image, never on the runner's own PHP (as in ci.yml).
+      # The token is the run's own, scoped to this repository, and is not a stored secret.
+      COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+      RUN: docker run --rm -i -e COMPOSER_AUTH -v ${{ github.workspace }}:/app -w /app fabrique-dev
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_TITLE: Veille des versions et des avis de sécurité
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build the project image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: dev
+          load: true
+          tags: fabrique-dev
+          # Read-only: ci.yml owns the cache, a second writer would only fight it.
+          cache-from: type=gha
+
+      - name: Install the locked dependencies (needed by bin/console and the analysis)
+        run: $RUN composer install --no-interaction --no-progress --no-scripts
+
+      - name: Collect the versions and advisories
+        run: $RUN bash Tools/veille/releve.sh > "$RUNNER_TEMP/releve.json"
+
+      - name: Analyse
+        run: $RUN php Tools/veille/analyse.php < "$RUNNER_TEMP/releve.json" > "$RUNNER_TEMP/issue.md"
+
+      - name: Open the issue, or update the one that is open
+        run: |
+          if [ ! -s "$RUNNER_TEMP/issue.md" ]; then
+            echo "Rien à signaler : aucune issue n'est ouverte ni modifiée."
+            exit 0
+          fi
+          number="$(gh issue list --label veille --state open --limit 1 --json number --jq '.[0].number // empty')"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file "$RUNNER_TEMP/issue.md"
+            echo "Issue #$number mise à jour."
+          else
+            gh label create veille --description "Veille des versions" --force
+            gh issue create --title "$ISSUE_TITLE" --label veille --body-file "$RUNNER_TEMP/issue.md"
+          fi

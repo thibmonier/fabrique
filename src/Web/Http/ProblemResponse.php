@@ -8,7 +8,7 @@ use App\Acces\Domain\Decision;
 use Symfony\Component\HttpFoundation\JsonResponse;
 
 /**
- * RFC 7807 problem documents with the project's error types (api.md, "Codes d'erreur").
+ * RFC 9457 problem documents (which obsoletes RFC 7807: same media type, same members) with the project's error types (api.md, "Codes d'erreur").
  * A refusal carries no detail and no instance: nothing that could tell a hidden project from an
  * absent one.
  */

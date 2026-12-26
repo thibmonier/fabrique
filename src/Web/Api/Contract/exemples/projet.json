@@ -1,0 +1,84 @@
+{
+    "id": "P001",
+    "nom": "Portail adhérents",
+    "client": "Mutuelle Armor",
+    "type": "Forfait",
+    "chef_de_projet_id": "C01",
+    "jours_vendus": 320.0,
+    "montant_contrat": 204800.0,
+    "statut": "actif",
+    "prochain_jalon": {
+        "libelle": "Recette usager",
+        "date": "2027-02-05"
+    },
+    "indicateurs": {
+        "consomme": 214.0,
+        "reste_a_faire": 146.0,
+        "atterrissage": {
+            "calculable": true,
+            "valeur": 360.0,
+            "unite": "jours"
+        },
+        "derive": {
+            "calculable": true,
+            "valeur": 12.5,
+            "unite": "pourcent"
+        },
+        "avancement": {
+            "calculable": true,
+            "valeur": 59.44,
+            "unite": "pourcent"
+        },
+        "ca_produit": {
+            "calculable": true,
+            "valeur": 121742.22,
+            "unite": "euros"
+        },
+        "marge_vendue": {
+            "calculable": true,
+            "valeur": 35.94,
+            "unite": "pourcent"
+        },
+        "marge_terminaison": {
+            "calculable": true,
+            "valeur": 27.93,
+            "unite": "pourcent"
+        },
+        "marge_perdue": {
+            "calculable": true,
+            "valeur": 16400.0,
+            "unite": "euros"
+        },
+        "facture": 122880.0,
+        "statut_minimal": "vert",
+        "demandes": [],
+        "statut_calcule": {
+            "statut": "rouge",
+            "libelle": "Critique",
+            "depuis": "2027-01-18",
+            "critere_declencheur": "derive",
+            "motifs": [
+                {
+                    "critere": "derive",
+                    "libelle": "Dérive",
+                    "statut": "rouge",
+                    "valeur": 12.5,
+                    "seuil": 10.0,
+                    "unite": "%",
+                    "texte": "Dérive : +12,5 % pour un seuil critique de 10 %."
+                },
+                {
+                    "critere": "ecart_marge",
+                    "libelle": "Écart entre marge vendue et marge à terminaison",
+                    "statut": "rouge",
+                    "valeur": 8.01,
+                    "seuil": 8.0,
+                    "unite": "points",
+                    "texte": "Écart entre marge vendue et marge à terminaison : 8,01 points pour un seuil critique de 8 points."
+                }
+            ],
+            "relances": [],
+            "non_evaluables": []
+        }
+    }
+}

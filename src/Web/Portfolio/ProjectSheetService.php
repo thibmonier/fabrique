@@ -9,15 +9,16 @@ use App\Shared\ReferenceDate;
 
 /**
  * What the project sheet reads (US-010). Rights and figures come from the services the API uses
- * (PortfolioService, ProjectIndicatorsService), so screen and API cannot diverge (FR-014).
+ * (PortfolioService, ProjectStatusService), so screen and API cannot diverge (FR-014).
  */
 final readonly class ProjectSheetService
 {
     public function __construct(
         private PortfolioService $portfolio,
-        private ProjectIndicatorsService $indicators,
+        private ProjectStatusService $statuses,
         private ImportHistory $imports,
         private ReferenceDate $referenceDate,
+        private ProjectCostVisibility $costs,
         private ProjectSheetBuilder $builder,
     ) {}
 
@@ -26,6 +27,6 @@ final readonly class ProjectSheetService
         $project = $this->portfolio->project($id);
         $lastImport = $this->imports->latest(1)[0] ?? null;
 
-        return $this->builder->build($project, $this->indicators->forProject($id), $lastImport?->importedAt, $this->referenceDate->value);
+        return $this->builder->build($project, $this->statuses->forProject($id), $this->costs->consumedCost($id, $project->chefDeProjetId), $lastImport?->importedAt, $this->referenceDate->value);
     }
 }

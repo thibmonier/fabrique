@@ -34,6 +34,11 @@ services:
         arguments:
             $dataDirectory: '%kernel.project_dir%/data'
 
+    # Built here, from the parameters, so that Pilotage stays plain PHP without the container.
+    App\Pilotage\StatusThresholds:
+        factory: ['App\Pilotage\StatusThresholds', 'fromArray']
+        arguments: ['%pilotage.status_thresholds%']
+
     App\Acces\Journal\AccessJournal:
         arguments:
             $secret: '%kernel.secret%'
@@ -46,5 +51,19 @@ when@test:
     services:
         # Integration tests fetch the import service from the container.
         App\Integration\Import\ImportService:
+            autowire: true
+            public: true
+
+        # The history tests fetch the write and read sides of Suivi from the container.
+        App\Suivi\Status\StatusHistoryWriter:
+            alias: App\Suivi\Status\DbalStatusHistoryWriter
+            public: true
+
+        App\Suivi\Status\StatusHistoryReader:
+            autowire: true
+            public: true
+
+        # The status access tests call the service without any HTTP gate in front of it.
+        App\Web\Portfolio\ProjectStatusService:
             autowire: true
             public: true

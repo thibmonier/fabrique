@@ -77,8 +77,17 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .figure-value-missing { color: var(--color-text-muted); }
 .figure-hint { font-size: 12.5px; line-height: 1.45; color: var(--color-text-muted); }
 .pill { display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding: 3px 9px; border-radius: var(--radius-chip); font-size: 12px; font-weight: 600; letter-spacing: 0; vertical-align: 4px; white-space: nowrap; }
-.pill-warning { background: var(--color-warning-soft); color: var(--color-warning); }
-.pill-warning::before { content: ''; width: 10px; height: 9px; background: currentColor; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+/* Status pastille (docs/04, "Statuts"): the word always comes with a shape, so colour is never the only signal. */
+.pill::before { content: ''; flex: none; width: 10px; height: 9px; background: currentColor; }
+.pill-orange { background: var(--color-warning-soft); color: var(--color-warning); }
+.pill-orange::before { clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.pill-rouge { background: var(--color-critical-soft); color: var(--color-critical); }
+.pill-rouge::before { width: 9px; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.pill-vert { background: var(--color-good-soft); color: var(--color-good); }
+.pill-vert::before { width: 9px; border-radius: 50%; }
+.status-reasons h2 { margin: 0 0 10px; }
+.status-reasons h3 { margin: 14px 0 6px; font-size: 14px; }
+.status-reasons li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 .notices { background: var(--color-warning-soft); border-color: var(--color-warning); }
 .notices li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -122,3 +131,17 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 .icone { flex: none; }
 .theme button { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 12px; border: 0; border-radius: var(--radius-chip); background: transparent; color: var(--color-text-muted); font: 600 13px var(--font-sans); cursor: pointer; }
 .theme button[aria-current='true'] { background: var(--color-surface); color: var(--color-text); box-shadow: 0 0 0 1px var(--color-border); }
+
+/* The calculation behind a margin opens from the figure itself (US-006). The native summary keeps
+   the keyboard behaviour; only the marker is replaced, by text, so nothing depends on a glyph. */
+.calculation summary { display: block; cursor: pointer; list-style: none; border-radius: var(--radius-control); }
+.calculation summary::-webkit-details-marker { display: none; }
+.calculation .figure-value { display: block; }
+.calculation-toggle { display: inline-block; font-size: 12.5px; font-weight: 600; color: var(--color-accent-text); text-decoration: underline; }
+.calculation[open] .calculation-toggle { text-decoration: none; }
+.calculation-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--color-text-muted); }
+.terms { margin: 10px 0 0; }
+.terms div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-top: 1px solid var(--color-border); font-size: 13px; }
+.terms dt { color: var(--color-text-muted); }
+.terms dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.terms [data-term="resultat"] { font-weight: 700; }

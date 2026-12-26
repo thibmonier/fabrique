@@ -1,0 +1,12 @@
+# Thresholds of the project status (docs/02, "Statut d'un projet"): parameters, not constants in
+# the code. src/Pilotage receives them as an argument and never reads this file (CT-03).
+# Each criterion has an "orange" and a "rouge" limit, in the unit noted beside it. "Plus de" limits
+# are exclusive; the weekly report is the one criterion that is reached ("1 semaine", "2 semaines").
+# The consumed-above-sold criterion is immediate and has no threshold to configure.
+parameters:
+    pilotage.status_thresholds:
+        derive: { orange: 5, rouge: 10 }                          # percent of drift
+        ecart_marge: { orange: 3, rouge: 8 }                      # points of margin
+        echeance_non_facturee: { orange: 5, rouge: 15 }           # days late
+        reste_a_faire_non_actualise: { orange: 2, rouge: 4 }      # weeks without update
+        point_hebdomadaire_manquant: { orange: 1, rouge: 2 }      # full weeks without a report

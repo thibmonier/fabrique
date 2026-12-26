@@ -182,7 +182,7 @@ final class ImportTest extends KernelTestCase
 
         $report = $this->importContent('temps', "id;collaborateur_id;projet_id;semaine_du;jours;valide\nT1;C09;P003;2026-07-20;5;oui\n");
 
-        self::assertSame([['T2', 'Présente au précédent import, absente de celui-ci.']], $this->absences($report));
+        self::assertSame([['T2', 'La ligne « T2 » figurait au précédent import et manque à celui-ci. Elle reste en base : un import ne supprime rien.']], $this->absences($report));
         self::assertSame(2, $this->rowCount('temps'));
     }
 

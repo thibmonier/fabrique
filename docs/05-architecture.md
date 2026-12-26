@@ -53,7 +53,14 @@ Règles :
 
 ## API
 
-- Contrat OpenAPI généré et vérifié en intégration continue.
+- Contrat OpenAPI généré et vérifié en intégration continue. Le contrat de référence est
+  commité dans `docs/openapi.yaml` : la CI le régénère à chaque exécution et le compare,
+  et toute divergence fait échouer l'étape, avec le diff dans la sortie. Pour mettre le
+  contrat à jour après un changement voulu de l'API :
+  `docker compose exec app php bin/console api:openapi:export --yaml --output=docs/openapi.yaml`,
+  puis commiter le fichier. La génération est déterministe (aucun horodatage, aucun
+  identifiant aléatoire, mêmes octets d'une exécution et d'un environnement à l'autre),
+  sans quoi cette étape échouerait sur des branches propres.
 - Mêmes règles et mêmes droits que l'interface.
 - Pagination et filtres sur toutes les listes.
 - Un champ interdit au profil est absent de la réponse, pas mis à `null`.

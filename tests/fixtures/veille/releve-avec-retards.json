@@ -1,0 +1,52 @@
+{
+    "genere_le": "2027-01-04T06:00:00Z",
+    "php_cible": "8.6",
+    "composer": {
+        "outdated": {
+            "locked": [
+                {"name": "exemple/majeure-incompatible", "version": "2.1.0", "latest": "3.0.0", "latest-status": "update-possible"},
+                {"name": "exemple/majeure-compatible", "version": "1.4.0", "latest": "2.0.0", "latest-status": "update-possible"},
+                {"name": "exemple/mineure", "version": "4.2.0", "latest": "4.3.1", "latest-status": "semver-safe-update"},
+                {"name": "exemple/correctif-securite", "version": "1.2.0", "latest": "1.2.1", "latest-status": "semver-safe-update"},
+                {"name": "exemple/exigence-illisible", "version": "5.0.0", "latest": "5.0.1", "latest-status": "semver-safe-update"}
+            ]
+        },
+        "audit": {
+            "advisories": {
+                "exemple/correctif-securite": [
+                    {"advisoryId": "EXEMPLE-0001", "packageName": "exemple/correctif-securite", "title": "Exécution de code à distance", "cve": "CVE-2027-0001", "link": "https://exemple.invalid/avis/1", "severity": "critical"}
+                ]
+            },
+            "abandoned": {"exemple/ancienne": null}
+        },
+        "declare": {
+            "exemple/majeure-incompatible": "^2.1",
+            "exemple/majeure-compatible": "^1.4",
+            "exemple/mineure": "^4.2"
+        },
+        "exigences_php": {
+            "exemple/majeure-incompatible": ">=8.1 <8.6",
+            "exemple/majeure-compatible": ">=8.4",
+            "exemple/mineure": "^8.4",
+            "exemple/correctif-securite": ">=8.2"
+        }
+    },
+    "importmap": {
+        "outdated": [{"name": "exemple-front", "current": "1.0.0", "latest": "1.0.2", "latest-status": "semver-safe-update"}],
+        "audit": {
+            "packages": [
+                {"package": "exemple-front", "version": "1.0.0", "vulnerabilities": [
+                    {"ghsa_id": "GHSA-exem-ple0-0002", "cve_id": null, "url": "https://exemple.invalid/avis/2", "summary": "Script intersite", "severity": "medium", "vulnerable_version_range": "<1.0.1", "first_patched_version": "1.0.1"}
+                ]}
+            ],
+            "summary": {"critical": 0, "high": 0, "medium": 1, "low": 0, "unknown": 0}
+        }
+    },
+    "npm": null,
+    "image": {
+        "nom": "exemple/image",
+        "actuelle": "1.14.2-php8.6.1-trixie",
+        "publiees": ["1.14.3-php8.6.1-trixie", "1.14.3-php8-trixie", "1.14.3-builder-php8-trixie", "1.14.2-php8.6.1-trixie"]
+    },
+    "erreurs": ["hub : sortie illisible (vide)"]
+}

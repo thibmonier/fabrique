@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Integration\Entity;
 
+use App\Integration\Import\Finding;
+use App\Integration\Import\FindingType;
 use App\Projet\Write\WriteOutcome;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -79,15 +81,18 @@ class Import
         };
     }
 
-    public function reject(int $line, string $reason): void
+    public function record(Finding $finding): void
     {
-        ++$this->linesRejected;
-        $this->findings->add(new ImportFinding($this, FindingKind::Rejection, $line, null, $reason));
+        if ($finding->type->turnsTheLineDown()) {
+            ++$this->linesRejected;
+        }
+        $this->findings->add(new ImportFinding($this, $finding->type, $finding->line, $finding->key, $finding->message));
     }
 
-    public function signalAbsent(string $rowKey): void
+    /** @return list<Finding> every anomaly of the import, in the order it was found */
+    public function findings(): array
     {
-        $this->findings->add(new ImportFinding($this, FindingKind::Absence, null, $rowKey, 'Présente au précédent import, absente de celui-ci.'));
+        return array_values($this->findings->map(static fn(ImportFinding $f): Finding => $f->toFinding())->toArray());
     }
 
     /** @param list<string> $keys */
@@ -105,18 +110,12 @@ class Import
     /** @return list<ImportFinding> */
     public function rejections(): array
     {
-        return $this->findingsOf(FindingKind::Rejection);
+        return array_values($this->findings->filter(static fn(ImportFinding $f): bool => $f->type->turnsTheLineDown())->toArray());
     }
 
     /** @return list<ImportFinding> */
     public function absences(): array
     {
-        return $this->findingsOf(FindingKind::Absence);
-    }
-
-    /** @return list<ImportFinding> */
-    private function findingsOf(FindingKind $kind): array
-    {
-        return array_values($this->findings->filter(static fn(ImportFinding $f): bool => $f->kind === $kind)->toArray());
+        return array_values($this->findings->filter(static fn(ImportFinding $f): bool => $f->type === FindingType::AbsentLine)->toArray());
     }
 }

@@ -6,7 +6,7 @@ namespace App\Pilotage;
 
 /**
  * The calculated figures of one project. Units: days; fractions (0.125 is 12.5 %); cents.
- * The status floor is what these figures alone impose; thresholds are added by US-007.
+ * The status floor is what these figures alone impose; the thresholds are applied by ProjectStatusCalculator.
  */
 final readonly class ProjectIndicators
 {
@@ -22,6 +22,10 @@ final readonly class ProjectIndicators
         public Indicator $completionMargin,
         public Indicator $lostMargin,
         public int $invoicedCents,
+        /** The sold days as a divisor: not computable when absent, zero or negative (docs/02). */
+        public Indicator $sold,
+        /** What the margins are made of, for the calculation shown to the project manager (US-006). */
+        public MarginTerms $marginTerms,
     ) {}
 
     /** @return list<Reason> each reason once, in order of first appearance */

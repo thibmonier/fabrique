@@ -24,6 +24,7 @@ final readonly class ImportService
         private ImporterRegistry $importers,
         private ImportHistory $history,
         private AnomalyRecorder $anomalies,
+        private IdentifierMatcher $matcher,
     ) {}
 
     /** @throws InvalidImportFile when the file as a whole cannot be imported */
@@ -47,7 +48,7 @@ final readonly class ImportService
         }
 
         foreach (array_diff($this->history->lastSeenKeys($submission->type), $seen->keys()) as $missing) {
-            $import->signalAbsent($missing);
+            $import->record(Finding::absent($missing));
         }
         $import->rememberKeys($seen->keys());
         $this->entityManager->persist($import);
@@ -59,7 +60,7 @@ final readonly class ImportService
     private function importLine(Import $import, RowImporter $importer, SeenRows $seen, CsvRecord $record): void
     {
         if ($record->problem !== null) {
-            $import->reject($record->line, $record->problem);
+            $import->record(new Finding(FindingType::InvalidLine, $record->line, null, $record->problem));
 
             return;
         }
@@ -68,13 +69,38 @@ final readonly class ImportService
         try {
             $key = $this->keyOf($importer, $record->cells);
             $seen->register($key, $record->line, $record->cells);
-            $import->countWritten($importer->import($record->cells));
+            $import->countWritten($importer->import($this->matched($import, $importer, $record)));
         } catch (UnknownReference $unknown) {
             $this->anomalies->record($import, (string) $key, $unknown);
-            $import->reject($record->line, $unknown->getMessage());
+            $import->record(Finding::ofLine($record->line, $unknown));
         } catch (InvalidRow $invalid) {
-            $import->reject($record->line, $invalid->getMessage());
+            $import->record(Finding::ofLine($record->line, $invalid));
         }
+    }
+
+    /**
+     * The cells with each reference replaced by the identifier of the referential (docs/03). A match
+     * by normalization is recorded, never silent.
+     *
+     * @return array<string, string>
+     * @throws UnknownReference when a reference matches nothing
+     */
+    private function matched(Import $import, RowImporter $importer, CsvRecord $record): array
+    {
+        $cells = $record->cells;
+        foreach ($importer->references() as $column => $kind) {
+            $written = trim($cells[$column] ?? '');
+            if ($written === '') {
+                continue;
+            }
+            $known = $this->matcher->match($kind, $cells[$column]) ?? throw new UnknownReference($kind, mb_substr(IdentifierMatcher::normalize($written), 0, 80));
+            if ($known !== $cells[$column]) {
+                $import->record(Finding::matched($record->line, $kind, $written, $known));
+            }
+            $cells[$column] = $known;
+        }
+
+        return $cells;
     }
 
     /** @param array<string, string> $cells */
