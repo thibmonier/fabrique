@@ -1,11 +1,11 @@
 # .bmad/sprint-status.yaml
 version: "1.0"
 metadata:
-  sprint_id: "sprint-2-statuts_et_explication"
-  name: "Les chiffres s'expliquent"
-  start_date: "2026-12-25"
-  end_date: "2027-01-08"
-  goal: "Un chef de projet voit le statut de chacun de ses projets, comprend d'ou vient chaque chiffre, et obtient la meme reponse a l'ecran et par l'API"
+  sprint_id: "sprint-3-portefeuille_et_saisie"
+  name: "Le portefeuille, et les chiffres qu'on y saisit"
+  start_date: "2026-12-26"
+  end_date: "2027-01-09"
+  goal: "Un chef de projet lit tout son portefeuille d'un ecran, et saisit dans l'application les chiffres dont le statut depend"
   capacity_points: 24
 stories:
   US-001:
@@ -61,33 +61,6 @@ stories:
         at: "2026-12-24T12:09:34Z"
         note: "squash-merged into main as ae2fadc, CI green; merged on the user's explicit GO, without a separate human code review"
 
-  US-002:
-    title: "Veille des versions et des avis de sécurité"
-    status: done
-    story_points: 3
-    epic_id: "EPIC-001"
-    tasks:
-      total: 5
-      completed: 5
-      list: ["TASK-061", "TASK-062", "TASK-063", "TASK-064", "TASK-065"]
-      status:
-        TASK-061: done
-        TASK-062: done
-        TASK-063: done
-        TASK-064: done
-        TASK-065: done
-    acceptance_criteria:
-      total: 5
-      validated: 0
-    blocked_reason: null
-    history:
-      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
-      - { from: "in-progress", to: "review", at: "2026-12-25T19:08:49Z", note: "5 taches livrees, quatre controles verts" }
-      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
-      - from: "none"
-        to: "backlog"
-        at: "2026-12-24T09:11:23Z"
-        note: "Story created"
   US-003:
     title: "Import CSV rejouable, erreurs ligne par ligne"
     status: done
@@ -141,34 +114,6 @@ stories:
         at: "2026-12-24T12:09:34Z"
         note: "squash-merged into main as ae2fadc, CI green; merged on the user's explicit GO, without a separate human code review"
 
-  US-004:
-    title: "Correspondance d'identifiants et anomalies"
-    status: done
-    story_points: 5
-    epic_id: "EPIC-001"
-    tasks:
-      total: 6
-      completed: 6
-      list: ["TASK-048", "TASK-049", "TASK-050", "TASK-051", "TASK-052", "TASK-053"]
-      status:
-        TASK-048: done
-        TASK-049: done
-        TASK-050: done
-        TASK-051: done
-        TASK-052: done
-        TASK-053: done
-    acceptance_criteria:
-      total: 5
-      validated: 0
-    blocked_reason: null
-    history:
-      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
-      - { from: "in-progress", to: "review", at: "2026-12-25T23:56:00Z", note: "6 taches livrees ; la table de correspondance des AC n'est couverte par aucune fiche" }
-      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T20:31:00Z", note: "Vague 3 de l'auto-sprint 2" }
-      - from: "none"
-        to: "backlog"
-        at: "2026-12-24T09:11:23Z"
-        note: "Story created"
   US-005:
     title: "Calculs d'un projet : atterrissage, dérive, avancement"
     status: done
@@ -210,65 +155,6 @@ stories:
         at: "2026-12-24T12:41:28Z"
         note: "6/6 tasks done; ADR-03 measured at 7.7 ms p50 against a 2000 ms target, so the decision stands"
 
-  US-006:
-    title: "Marges vendue et à terminaison, avec détail du calcul"
-    status: done
-    story_points: 3
-    epic_id: "EPIC-001"
-    tasks:
-      total: 5
-      completed: 5
-      list: ["TASK-066", "TASK-067", "TASK-068", "TASK-069", "TASK-070"]
-      status:
-        TASK-066: done
-        TASK-067: done
-        TASK-068: done
-        TASK-069: done
-        TASK-070: done
-    acceptance_criteria:
-      total: 5
-      validated: 0
-    blocked_reason: null
-    history:
-      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
-      - { from: "in-progress", to: "review", at: "2026-12-25T20:00:35Z", note: "5 taches livrees ; fuite de cout journalier signalee, non tranchee" }
-      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
-      - from: "none"
-        to: "backlog"
-        at: "2026-12-24T09:11:23Z"
-        note: "Story created"
-  US-007:
-    title: "Statut d'un projet : seuils paramétrables et historisation"
-    status: done
-    story_points: 8
-    epic_id: "EPIC-001"
-    tasks:
-      total: 10
-      completed: 10
-      list: ["TASK-038", "TASK-039", "TASK-040", "TASK-041", "TASK-042", "TASK-043", "TASK-044", "TASK-045", "TASK-046", "TASK-047"]
-      status:
-        TASK-038: done
-        TASK-039: done
-        TASK-040: done
-        TASK-041: done
-        TASK-042: done
-        TASK-043: done
-        TASK-044: done
-        TASK-045: done
-        TASK-046: done
-        TASK-047: done
-    acceptance_criteria:
-      total: 5
-      validated: 0
-    blocked_reason: null
-    history:
-      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
-      - { from: "in-progress", to: "review", at: "2026-12-25T19:43:43Z", note: "10 taches livrees, 630 tests, 3 seuils tenus" }
-      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T18:55:07Z", note: "Vague 1 de l'auto-sprint 2" }
-      - from: "none"
-        to: "backlog"
-        at: "2026-12-24T09:11:23Z"
-        note: "Story created"
   US-008:
     title: "Connexion et droits des deux profils, écran et API"
     status: done
@@ -324,17 +210,34 @@ stories:
 
   US-009:
     title: "Liste des projets triée par dérive"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
-      total: 0
+      total: 7
       completed: 0
+      list:
+        - TASK-072
+        - TASK-073
+        - TASK-074
+        - TASK-075
+        - TASK-076
+        - TASK-077
+        - TASK-078
+      status:
+        TASK-072: to-do
+        TASK-073: to-do
+        TASK-074: to-do
+        TASK-075: to-do
+        TASK-076: to-do
+        TASK-077: to-do
+        TASK-078: to-do
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -382,51 +285,98 @@ stories:
 
   US-011:
     title: "Saisie du reste à faire par lot, historisée"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
-      total: 0
+      total: 7
       completed: 0
+      list:
+        - TASK-079
+        - TASK-080
+        - TASK-081
+        - TASK-082
+        - TASK-083
+        - TASK-084
+        - TASK-085
+      status:
+        TASK-079: to-do
+        TASK-080: to-do
+        TASK-081: to-do
+        TASK-082: to-do
+        TASK-083: to-do
+        TASK-084: to-do
+        TASK-085: to-do
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
   US-012:
     title: "Échéancier de facturation et alerte de retard"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
-      total: 0
+      total: 6
       completed: 0
+      list:
+        - TASK-086
+        - TASK-087
+        - TASK-088
+        - TASK-089
+        - TASK-090
+        - TASK-091
+      status:
+        TASK-086: to-do
+        TASK-087: to-do
+        TASK-088: to-do
+        TASK-089: to-do
+        TASK-090: to-do
+        TASK-091: to-do
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
   US-013:
     title: "Staffing prévu à 8 semaines, ferme et provisoire"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
-      total: 0
+      total: 6
       completed: 0
+      list:
+        - TASK-092
+        - TASK-093
+        - TASK-094
+        - TASK-095
+        - TASK-096
+        - TASK-097
+      status:
+        TASK-092: to-do
+        TASK-093: to-do
+        TASK-094: to-do
+        TASK-095: to-do
+        TASK-096: to-do
+        TASK-097: to-do
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -467,17 +417,26 @@ stories:
         note: "Story created"
   US-016:
     title: "Thème clair par défaut et choix conservé"
-    status: backlog
+    status: ready-for-dev
     story_points: 3
     epic_id: "EPIC-002"
     tasks:
-      total: 0
+      total: 3
       completed: 0
+      list:
+        - TASK-098
+        - TASK-099
+        - TASK-100
+      status:
+        TASK-098: to-do
+        TASK-099: to-do
+        TASK-100: to-do
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
@@ -771,36 +730,13 @@ stories:
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
-  US-034:
-    title: "Parité écran / API et contrat OpenAPI à jour"
-    status: done
-    story_points: 5
-    epic_id: "EPIC-001"
-    tasks:
-      total: 7
-      completed: 7
-      list: ["TASK-054", "TASK-055", "TASK-056", "TASK-057", "TASK-058", "TASK-059", "TASK-060"]
-      status:
-        TASK-054: done
-        TASK-055: done
-        TASK-056: done
-        TASK-057: done
-        TASK-058: done
-        TASK-059: done
-        TASK-060: done
-    acceptance_criteria:
-      total: 5
-      validated: 0
-    blocked_reason: null
-    history:
-      - { from: review, to: done, at: "2026-12-26T07:55:10Z", note: "Fusionnée dans main par 3d5d7a7 (PR #5)" }
-      - { from: "in-progress", to: "review", at: "2026-12-25T20:29:57Z", note: "7 taches ; TASK-059 sans objet (aucun export) ; une mutation survit" }
-      - { from: "ready-for-dev", to: "in-progress", at: "2026-12-25T19:45:50Z", note: "Vague 2 de l'auto-sprint 2" }
-      - from: "none"
-        to: "backlog"
-        at: "2026-12-24T09:11:23Z"
-        note: "Story created"
+# Taches transverses : rattachees a aucune story, cle racine du schema.
 cross_cutting_tasks:
+  TASK-101:
+    title: "Régénérer le contrat OpenAPI et le commiter"
+    status: to-do
+    sprint_id: "sprint-3-portefeuille_et_saisie"
+    estimated_hours: 1
   TASK-071:
     title: "La CI echoue si le contrat OpenAPI diverge du code"
     status: done
@@ -811,7 +747,17 @@ cross_cutting_tasks:
     status: to-do
     sprint_id: "sprint-1-walking_skeleton"
     estimated_hours: 3
+
 archived_sprints:
+  sprint-2-statuts_et_explication:
+    stories:
+      US-002: {status: "done", points: 3}
+      US-004: {status: "done", points: 5}
+      US-006: {status: "done", points: 3}
+      US-007: {status: "done", points: 8}
+      US-034: {status: "done", points: 5}
+    cross_cutting_tasks:
+      TASK-071: {status: "done", title: "Garde-fou du contrat OpenAPI"}
   sprint-1-walking_skeleton:
     stories:
       US-001: { status: "done", points: 5 }
