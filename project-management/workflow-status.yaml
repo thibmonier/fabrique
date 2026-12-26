@@ -3,7 +3,7 @@
 project: fabrique
 track: enterprise
 initialized_at: 2026-12-24T08:27:14Z
-updated_at: "2026-12-26T08:44:50Z"
+updated_at: 2026-12-26T12:14:54Z
 current_phase: implementation
 
 # Track imposé par l'option --enterprise, et confirmé par le score de
@@ -146,5 +146,5 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Sprint 3 décomposé en 30 tâches et vérifié : fusionner la PR #6 pour que main porte les tâches et le garde-fou, puis lancer l'implémentation"
-next_command: "gh pr merge 6 --squash"
+next_action: "Ouvrir la PR du sprint 3, la faire relire, puis arbitrer les 49 ecarts de maquette"
+next_command: "gh pr create --draft --base main --head feature/sprint-3-portefeuille_et_saisie"
