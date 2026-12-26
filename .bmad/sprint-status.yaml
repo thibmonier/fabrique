@@ -210,12 +210,12 @@ stories:
 
   US-009:
     title: "Liste des projets triée par dérive"
-    status: ready-for-dev
+    status: review
     story_points: 5
     epic_id: "EPIC-002"
     tasks:
       total: 7
-      completed: 0
+      completed: 7
       list:
         - TASK-072
         - TASK-073
@@ -225,18 +225,20 @@ stories:
         - TASK-077
         - TASK-078
       status:
-        TASK-072: to-do
-        TASK-073: to-do
-        TASK-074: to-do
-        TASK-075: to-do
-        TASK-076: to-do
-        TASK-077: to-do
-        TASK-078: to-do
+        TASK-072: done
+        TASK-073: done
+        TASK-074: done
+        TASK-075: done
+        TASK-076: done
+        TASK-077: done
+        TASK-078: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: in-progress, to: review, at: "2026-12-26T09:01:43Z", note: "Vague 1 integree et verifiee" }
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T08:49:08Z", note: "Vague 1 de l'auto-sprint 3" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"
@@ -417,25 +419,27 @@ stories:
         note: "Story created"
   US-016:
     title: "Thème clair par défaut et choix conservé"
-    status: ready-for-dev
+    status: review
     story_points: 3
     epic_id: "EPIC-002"
     tasks:
       total: 3
-      completed: 0
+      completed: 3
       list:
         - TASK-098
         - TASK-099
         - TASK-100
       status:
-        TASK-098: to-do
-        TASK-099: to-do
-        TASK-100: to-do
+        TASK-098: done
+        TASK-099: done
+        TASK-100: done
     acceptance_criteria:
       total: 5
       validated: 0
     blocked_reason: null
     history:
+      - { from: in-progress, to: review, at: "2026-12-26T09:01:43Z", note: "Vague 1 integree et verifiee" }
+      - { from: ready-for-dev, to: in-progress, at: "2026-12-26T08:49:08Z", note: "Vague 1 de l'auto-sprint 3" }
       - { from: backlog, to: ready-for-dev, at: "2026-12-26T08:01:00Z", note: "Selectionnee pour le sprint 3" }
       - from: "none"
         to: "backlog"

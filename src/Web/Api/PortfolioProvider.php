@@ -9,10 +9,13 @@ use ApiPlatform\State\ProviderInterface;
 use App\Acces\Domain\AccessPolicy;
 use App\Acces\Http\AccessGate;
 use App\Finance\Cost\CostFilter;
-use App\Projet\Repository\ProjectSummary;
 use App\Web\Portfolio\PortfolioService;
+use App\Web\Portfolio\ProjectListRepository;
+use App\Web\Portfolio\ProjectListRow;
+use App\Web\Portfolio\ProjectSort;
 use App\Web\Portfolio\ProjectStatusService;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  * Read side of the API. Everything it returns comes from PortfolioService, the same service the
@@ -27,6 +30,7 @@ final readonly class PortfolioProvider implements ProviderInterface
 
     public function __construct(
         private PortfolioService $portfolio,
+        private ProjectListRepository $list,
         private ProjectStatusService $statuses,
         private StatusPayload $statusPayload,
         private AccessGate $gate,
@@ -40,7 +44,7 @@ final readonly class PortfolioProvider implements ProviderInterface
 
         return match ($operation->getClass()) {
             Me::class => Me::fromActor($this->gate->authorizeAuthenticated(), $this->policy),
-            ProjectList::class => $this->projectList((int) ($request?->query->get('page') ?? 1), (int) ($request?->query->get('par_page') ?? self::DEFAULT_PAGE_SIZE), $this->param($request?->query->get('q')) ?? ''),
+            ProjectList::class => $this->projectList((int) ($request?->query->get('page') ?? 1), (int) ($request?->query->get('par_page') ?? self::DEFAULT_PAGE_SIZE), $this->param($request?->query->get('q')) ?? '', $this->sort($request)),
             ProjectView::class => $this->projectView($this->identifier($uriVariables)),
             ProfileCostRates::class => new ProfileCostRates($this->portfolio->dailyCostRates()),
             CostTotal::class => $this->costTotal($request),
@@ -57,20 +61,35 @@ final readonly class PortfolioProvider implements ProviderInterface
         return ProjectView::fromSummary($project, IndicatorsPayload::from($health->indicators) + ['statut_calcule' => $this->statusPayload->from($health)]);
     }
 
-    private function projectList(int $page, int $perPage, string $search): ProjectList
+    private function projectList(int $page, int $perPage, string $search, ProjectSort $sort): ProjectList
     {
         $page = max(1, $page);
         $perPage = min(self::MAX_PAGE_SIZE, max(1, $perPage));
-        $visible = $this->portfolio->visibleProjects()->matching($search);
-        $slice = array_slice($visible->projects, ($page - 1) * $perPage, $perPage);
+        $view = $this->list->list($sort, $search);
+        $rows = $view->rows;
 
         return new ProjectList(
-            array_map(fn(ProjectSummary $p): ProjectView => ProjectView::fromSummary($p, ['statut_calcule' => $this->statusPayload->from($this->statuses->forProject($p->id))]), $slice),
-            count($visible->projects),
+            array_map($this->member(...), array_slice($rows, ($page - 1) * $perPage, $perPage)),
+            count($rows),
             $page,
             $perPage,
-            ['jours_vendus' => $visible->soldDays, 'montant_contrat' => $visible->contractAmount],
+            ['jours_vendus' => $view->soldDays, 'montant_contrat' => $view->contractAmount],
         );
+    }
+
+    private function member(ProjectListRow $row): ProjectView
+    {
+        return ProjectView::fromSummary($row->project, ['statut_calcule' => $this->statusPayload->from($row->health)]);
+    }
+
+    /** An unknown sort is a 400, as on the screen: a typo must not silently give another order. */
+    private function sort(?Request $request): ProjectSort
+    {
+        try {
+            return ProjectSort::fromQuery($this->param($request?->query->get('tri')));
+        } catch (\InvalidArgumentException $e) {
+            throw new BadRequestHttpException($e->getMessage(), $e);
+        }
     }
 
     private function costTotal(?Request $request): CostTotal

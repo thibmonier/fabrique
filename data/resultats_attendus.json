@@ -323,5 +323,23 @@
       "L005": "reste_a_faire_non_actualise",
       "L006": "reste_a_faire_non_actualise"
     }
+  },
+  "liste_projets": {
+    "source": "US-009 : écrit à la main depuis `projets` ci-dessus (dérive décroissante, égalités départagées par identifiant) et depuis data/projets.csv (date de jalon). Jamais produit par l'application.",
+    "chef_C01": {
+      "ordre_derive": ["P001", "P002", "P003", "P004"],
+      "ordre_jalon": ["P003", "P004", "P002", "P001"]
+    },
+    "directeur": {
+      "ordre_derive": ["P001", "P005", "P008", "P002", "P010", "P007", "P012", "P011", "P006", "P009", "P003", "P004"],
+      "ordre_jalon": ["P012", "P003", "P011", "P004", "P010", "P006", "P002", "P007", "P001", "P005", "P008", "P009"]
+    },
+    "affichage": {
+      "P001": {"derive": "+12,5 %", "marge_vendue": "35,9 %", "sante": "rouge", "jalon": "Recette usager"},
+      "P002": {"derive": "+5,6 %", "marge_vendue": "34,9 %", "sante": "orange", "jalon": "Version bêta"},
+      "P003": {"derive": "\u22120,5 %", "marge_vendue": "32,8 %", "sante": "vert", "jalon": "Version 2.4"},
+      "P004": {"derive": "\u22120,8 %", "marge_vendue": "31,7 %", "sante": "orange", "jalon": "Revue mensuelle"}
+    },
+    "jours_vendus_a_zero": {"projet": "P003", "derive": "non calculable", "sante": "orange"}
   }
 }

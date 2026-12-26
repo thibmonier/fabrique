@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Tests\Acces;
 
+use App\Tests\Web\ExpectedProjectList;
 use PHPUnit\Framework\Attributes\DataProvider;
 
 /**
@@ -230,6 +231,10 @@ final class ChannelParityTest extends AccesWebTestCase
             $screenIds = $crawler->filter('tbody a[href^="/projets/"]')->each(static fn($a): string => substr((string) $a->attr('href'), strlen('/projets/')));
 
             self::assertCount($count, $apiIds, $email);
+            // The same projects: the order is no longer shared with /accueil, since the API sorts by drift
+            // by default (US-009). The order is asserted against /projets in the list test below.
+            sort($apiIds);
+            sort($screenIds);
             self::assertSame($apiIds, $screenIds, $email);
         }
     }
@@ -328,5 +333,38 @@ final class ChannelParityTest extends AccesWebTestCase
         }
 
         return $response->getStatusCode();
+    }
+
+
+    /** @return iterable<string, array{string, string}> */
+    public static function listSorts(): iterable
+    {
+        foreach ([self::MANAGER_C01, self::MANAGER_C02, self::DIRECTOR] as $email) {
+            foreach (['derive', 'jalon'] as $sort) {
+                yield sprintf('%s / %s', $email, $sort) => [$email, $sort];
+            }
+        }
+    }
+
+    /**
+     * US-009 / TASK-074: the list of projects holds the same projects, in the same order, on the
+     * screen and in the API, for either sort. The expected order is the hand-written one.
+     */
+    #[DataProvider('listSorts')]
+    public function testTheListOfProjectsIsTheSameAndInTheSameOrderOnBothChannels(string $email, string $sort): void
+    {
+        $this->loginAs($email);
+
+        $this->client->request('GET', '/api/projets?tri=' . $sort . '&par_page=100');
+        $api = array_map(static fn(mixed $m): mixed => \is_array($m) ? $m['id'] : null, (array) $this->json()['membres']);
+        $crawler = $this->client->request('GET', '/projets?tri=' . $sort);
+        $screen = $crawler->filter('tbody tr[data-project]')->extract(['data-project']);
+
+        self::assertSame($screen, $api);
+        if (self::DIRECTOR === $email) {
+            self::assertSame(ExpectedProjectList::order('directeur', $sort), $api);
+        } elseif (self::MANAGER_C01 === $email) {
+            self::assertSame(ExpectedProjectList::order('chef_C01', $sort), $api);
+        }
     }
 }

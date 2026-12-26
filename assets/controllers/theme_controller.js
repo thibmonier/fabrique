@@ -4,6 +4,9 @@ import { Controller } from '@hotwired/stimulus';
  * Theme choice (DES-02), kept from one visit to the next in localStorage. Only the theme name is
  * stored there; no token or personal data ever goes to localStorage (rule 11).
  *
+ * Light unless the user chose otherwise, whatever the system prefers (US-016, decided by the
+ * Product Owner on 2026-12-26): the tool opens in the theme of its mockups.
+ *
  * One controller for every screen. The import pages used to drive the theme through a query
  * string, so the same control behaved differently depending on where you stood.
  */
@@ -11,7 +14,7 @@ export default class extends Controller {
     static targets = ['choice'];
 
     connect() {
-        this.apply(this.stored() ?? (this.prefersDark() ? 'dark' : 'light'));
+        this.apply(this.stored() ?? 'light');
     }
 
     choose(event) {
@@ -39,9 +42,5 @@ export default class extends Controller {
         } catch (e) {
             return null;
         }
-    }
-
-    prefersDark() {
-        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
     }
 }

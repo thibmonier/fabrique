@@ -145,3 +145,13 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 .terms dt { color: var(--color-text-muted); }
 .terms dd { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .terms [data-term="resultat"] { font-weight: 700; }
+
+/* US-009 — liste des projets */
+.project-list th[scope='row'] { font-weight: 600; }
+.project-list .pill { margin-left: 0; }
+.project-list thead th a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; min-height: var(--target-min); }
+.project-list thead th[aria-sort] a { color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; }
+.project-list thead th a:hover { color: var(--color-accent-text); }
+.project-list tbody tr:hover { background: var(--color-surface-alt); }
+.num-critical { color: var(--color-critical); }
+.num-warning { color: var(--color-warning); }

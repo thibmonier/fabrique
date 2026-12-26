@@ -112,3 +112,32 @@ Le poste de travail est prioritaire. Le point hebdomadaire et les notes doivent 
 - Dans les maquettes, l'entrée « Projets » du chef de projet ouvre la version du directeur. L'application doit la limiter à ses projets.
 - Le thème sombre n'est dessiné que pour deux écrans. Les autres suivent `theme.css`.
 - Les maquettes chargent la police depuis Google Fonts ; l'application l'hébergera elle-même.
+
+## Thème par défaut et choix conservé
+
+- L'application ouvre en **thème clair**, quel que soit le réglage du système (`prefers-color-scheme`). Décision du Product Owner du 26/12/2026 (US-016, FR-030). Raison : un outil de pilotage s'ouvre dans le thème de ses maquettes, pas dans celui du système d'exploitation ; deux utilisateurs ne voient pas deux produits différents selon leur poste.
+- Le thème sombre n'est appliqué que sur choix explicite de l'utilisateur (choix segmenté, DES-02). Ce choix est conservé par navigateur (`localStorage`, le nom du thème seul) et réutilisé aux visites suivantes.
+- Une préférence absente, illisible ou inconnue donne le thème clair, sans message d'erreur.
+- **Scénario reporté à US-017** : « Les graphiques ne suivent pas le thème sombre » (DES-03). Aucun graphique n'existe encore dans l'application ; un test écrit aujourd'hui passerait sans son objet. US-016 n'est donc couverte que par quatre scénarios sur cinq, vérifiés dans un vrai navigateur (`tests/Panther/ThemeTest.php`).
+
+## Tableaux : état vide et valeur non calculable
+
+Ajouté avec la liste des projets (US-009). L'écran a révélé deux cas que le cadre commun ne décrivait pas.
+
+### État vide
+
+- Quand il n'y a aucune ligne, **aucun tableau n'est affiché**, pas même ses en-têtes : une phrase explique pourquoi et ce qui fera apparaître des lignes (« Aucun projet ne vous est attribué pour le moment… »).
+- Une recherche sans résultat n'a pas le même texte qu'un périmètre vide : dire « aucun projet ne vous est attribué » à quelqu'un qui vient de chercher laisserait croire que ses projets ont disparu.
+- Le texte est du texte courant, couleur secondaire, sans pastille ni icône.
+
+### Valeur non calculable dans un tableau
+
+- La cellule écrit « non calculable » en toutes lettres. Jamais « 0 », « — » seul ou une cellule vide : un zéro serait un chiffre faux.
+- Elle n'a **pas de couleur de statut** : la valeur n'a pas de sens à colorer. Le motif de correction attendu (« Corriger les jours vendus du projet. ») est écrit sous la valeur, en texte secondaire.
+- La pastille de santé de la ligne reste celle que calcule l'application. Un projet dont les jours vendus valent zéro est au moins orange (docs/02, cas limites).
+- Dans un tri, une valeur non calculable vient **après** toutes les valeurs calculées, quel que soit le sens du tri. Elle n'est jamais classée comme un zéro.
+
+### Tri
+
+- Un en-tête triable est un lien : il s'atteint au clavier et s'active avec Entrée. La colonne triée porte `aria-sort` et son tri est dit aux lecteurs d'écran.
+- Le tri choisi est dans l'adresse (`?tri=jalon`) : il se partage et le bouton Précédent y revient. Un tri inconnu est refusé, pas ignoré.
