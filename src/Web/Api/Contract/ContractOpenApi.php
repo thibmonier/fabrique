@@ -38,7 +38,11 @@ final readonly class ContractOpenApi implements OpenApiFactoryInterface
             $operation = null === $item ? null : self::operationOf($item, $contract->method);
             if (null !== $item && null !== $operation) {
                 $documented = $this->document($operation, $contract);
-                $paths->addPath($contract->path, 'post' === $contract->method ? $item->withPost($documented) : $item->withGet($documented));
+                $paths->addPath($contract->path, match ($contract->method) {
+                    'post' => $item->withPost($documented),
+                    'put' => $item->withPut($documented),
+                    default => $item->withGet($documented),
+                });
             }
         }
 
@@ -47,7 +51,11 @@ final readonly class ContractOpenApi implements OpenApiFactoryInterface
 
     private static function operationOf(PathItem $item, string $method): ?Operation
     {
-        return 'post' === $method ? $item->getPost() : $item->getGet();
+        return match ($method) {
+            'post' => $item->getPost(),
+            'put' => $item->getPut(),
+            default => $item->getGet(),
+        };
     }
 
     private function document(Operation $operation, OperationContract $contract): Operation
@@ -65,7 +73,7 @@ final readonly class ContractOpenApi implements OpenApiFactoryInterface
     private function parameters(Operation $operation, OperationContract $contract): array
     {
         return array_values(array_map(
-            static fn(Parameter $p): Parameter => 'path' === $p->getIn() && null !== $contract->idDescription ? $p->withDescription($contract->idDescription) : $p,
+            static fn(Parameter $p): Parameter => 'path' === $p->getIn() && null !== ($description = 'lot' === $p->getName() ? $contract->lotDescription : $contract->idDescription) ? $p->withDescription($description) : $p,
             $operation->getParameters() ?? [],
         ));
     }

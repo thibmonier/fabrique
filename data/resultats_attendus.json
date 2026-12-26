@@ -623,5 +623,56 @@
       "projet": "P012",
       "message": "Aucune échéance n'est enregistrée pour ce projet. Elles apparaîtront ici dès qu'une échéance de facturation sera importée."
     }
+  },
+  "reste_a_faire": {
+    "source": "US-011 : écrit à la main depuis data/reste_a_faire.csv, data/projets.csv et docs/02 (consommé et reste à faire d'un projet, coût journalier de 410 € pour tous les profils, seuils du statut). Jamais produit par l'application. Date de saisie : la date de référence, 2027-01-18.",
+    "saisie_du_chef_de_projet": {
+      "projet": "P001",
+      "lot": "Recette",
+      "auteur_id": "C01",
+      "valeur_precedente": 28.0,
+      "jours": 42.5,
+      "reste_a_faire": 160.5,
+      "atterrissage": 374.5,
+      "derive_pct": 17.03,
+      "marge_terminaison_pct": 25.03,
+      "sante": "rouge",
+      "sante_avant": "rouge"
+    },
+    "ajustement_du_directeur": {
+      "projet": "P006",
+      "lot": "Global",
+      "auteur_id": "U09",
+      "auteur_nom": "Direction (compte fictif)",
+      "valeur_precedente": 255.0,
+      "jours": 300.0,
+      "reste_a_faire": 300.0,
+      "atterrissage": 610.0,
+      "derive_pct": 8.93,
+      "marge_terminaison_pct": 27.97,
+      "sante": "orange",
+      "sante_avant": "vert"
+    },
+    "historique": {
+      "projet": "P001",
+      "lot": "Recette",
+      "avant_la_saisie": [
+        {"date": "2027-01-18", "jours": 28.0, "auteur_nom": "Camille Roux"},
+        {"date": "2027-01-11", "jours": 29.0, "auteur_nom": "Camille Roux"}
+      ],
+      "nouvelle_saisie": {"date": "2027-01-25", "jours": 21.5, "auteur_id": "C01"}
+    },
+    "valeurs_refusees": {
+      "negative": {"saisie": "-3", "message": "Le reste à faire ne peut pas être négatif : saisissez zéro ou plus."},
+      "illisible": {"saisie": "beaucoup", "message": "Le reste à faire doit être un nombre de jours, avec au plus deux décimales, par exemple 42,5."},
+      "vide": {"saisie": "", "message": "Saisissez un nombre de jours, par exemple 42,5."}
+    },
+    "conflit": {
+      "projet": "P006",
+      "lot": "Global",
+      "valeur_en_base": 255.0,
+      "premiere_saisie": 260.0,
+      "seconde_saisie": 270.0
+    }
   }
 }

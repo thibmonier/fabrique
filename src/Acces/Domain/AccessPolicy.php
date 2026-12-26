@@ -28,6 +28,16 @@ final class AccessPolicy
     }
 
     /**
+     * The action by which a role writes remaining work: a project manager enters it, the director
+     * adjusts it (docs/01, "Reste à faire"). Read from the table, so the policy stays its only
+     * source: a role granted neither writes nothing.
+     */
+    public function remainingWorkWriteAction(Role $role): Action
+    {
+        return Grant::None === $this->grant($role, Action::RemainingWorkEnter) ? Action::RemainingWorkAdjust : Action::RemainingWorkEnter;
+    }
+
+    /**
      * @param ?string $projectOwnerId collaborator id of the project's manager, when the action targets one project
      */
     public function decide(?Actor $actor, Action $action, ?string $projectOwnerId = null): Decision

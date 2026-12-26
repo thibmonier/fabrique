@@ -65,6 +65,18 @@ final class OperationCatalog
                 null,
                 'Identifiant du projet, par exemple `P001`.',
             ),
+            new OperationContract(
+                'put',
+                '/api/projets/{id}/lots/{lot}/reste-a-faire',
+                Access::Session,
+                [400 => null, 401 => null, 404 => null, 409 => null, 422 => null],
+                'Saisit le reste à faire d\'un lot.',
+                'Enregistre, pour la date du jour et avec votre nom, les jours restant à faire sur un lot ; une saisie d\'un autre jour s\'ajoute à l\'historique, une saisie du même jour remplace celle que vous avez lue. Le chef de projet saisit sur ses projets, le directeur ajuste sur tous : un ajustement fait par le directeur est tracé comme venant de lui. Une valeur négative ou illisible répond 422 en français et la valeur précédente est conservée. `valeur_precedente` est ce que le lot valait pour aujourd\'hui quand vous l\'avez lu (null s\'il n\'avait pas de saisie) : si une autre saisie est passée entre-temps, la réponse est 409 et rien n\'est écrasé. La réponse porte les indicateurs et le statut recalculés. Un projet inexistant et un projet d\'un autre chef de projet répondent le même 404.',
+                'reste-a-faire',
+                ['jours' => 42.5, 'valeur_precedente' => 28],
+                'Identifiant du projet, par exemple `P001`.',
+                'Nom du lot, par exemple `Recette` ; un lot encore inconnu du projet est créé par sa première saisie.',
+            ),
             new OperationContract('get', '/api/couts-profils', Access::Director, [401 => null, 403 => null], 'Coût journalier par profil.', 'La donnée la plus sensible du prototype : réservée au directeur.', 'couts-profils'),
             new OperationContract(
                 'get',

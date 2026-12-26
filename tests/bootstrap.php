@@ -14,3 +14,12 @@ $_SERVER['APP_DEBUG'] ??= '1';
 if ($_SERVER['APP_DEBUG']) {
     umask(0000);
 }
+
+// A Live Component signs its state with the application secret and refuses an empty one. The
+// container entrypoint generates one at start, but `docker compose exec` does not go through it:
+// do the same here (a fresh random value per run, nothing written down), and export it so that the
+// web server Panther starts as a child process signs with the same one.
+if ('' === ($_SERVER['APP_SECRET'] ?? '')) {
+    $_SERVER['APP_SECRET'] = $_ENV['APP_SECRET'] = bin2hex(random_bytes(32));
+    putenv('APP_SECRET=' . $_SERVER['APP_SECRET']);
+}

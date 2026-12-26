@@ -15,6 +15,7 @@ final readonly class OperationContract
      * @param ?string             $example  file of exemples/ holding the answer of the success status
      * @param ?array<string, mixed> $request example of the request body
      * @param ?string $idDescription what the `{id}` of the path designates
+     * @param ?string $lotDescription what the `{lot}` of the path designates
      */
     public function __construct(
         public string $method,
@@ -26,5 +27,6 @@ final readonly class OperationContract
         public ?string $example = null,
         public ?array $request = null,
         public ?string $idDescription = null,
+        public ?string $lotDescription = null,
     ) {}
 }

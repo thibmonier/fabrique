@@ -24,6 +24,23 @@ final class ReferenceResults
         return \is_array($node) ? $node : throw new \UnexpectedValueException('Section absente de resultats_attendus.json : ' . implode('.', $path));
     }
 
+    /**
+     * The remaining-work scenarios of US-011 (data/resultats_attendus.json, "reste_a_faire").
+     *
+     */
+    public static function remainingWork(string ...$path): ExpectedValues
+    {
+        return new ExpectedValues(self::section('reste_a_faire', ...$path));
+    }
+
+    /** The reference date of the dataset, as written in the file. */
+    public static function date(): string
+    {
+        $root = json_decode((string) file_get_contents(DatasetFacts::dataPath() . '/resultats_attendus.json'), true, 512, JSON_THROW_ON_ERROR);
+
+        return \is_array($root) && \is_string($root['date_reference'] ?? null) ? $root['date_reference'] : throw new \UnexpectedValueException('date_reference');
+    }
+
     public static function thresholds(): StatusThresholds
     {
         return StatusThresholds::fromArray(self::thresholdValues());

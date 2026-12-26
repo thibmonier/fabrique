@@ -4,9 +4,12 @@ declare(strict_types=1);
 
 namespace App\Tests\Acces;
 
+use App\Tests\Pilotage\ExpectedValues;
+use App\Tests\Pilotage\ReferenceResults;
 use App\Tests\Web\ExpectedProjectList;
 use App\Tests\Web\ExpectedStaffing;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\UX\LiveComponent\Test\InteractsWithLiveComponents;
 
 /**
  * US-008 / FR-028, API-02, NFR-004: the rights matrix on BOTH accesses. For each operation that
@@ -18,6 +21,9 @@ use PHPUnit\Framework\Attributes\DataProvider;
  */
 final class ChannelParityTest extends AccesWebTestCase
 {
+    use InteractsWithLiveComponents;
+    use RestoresRemainingWork;
+
     private const ANONYMOUS = null;
 
     /** @return iterable<string, array{string, ?string, string, string, int}> */
@@ -508,6 +514,39 @@ final class ChannelParityTest extends AccesWebTestCase
             }
             self::assertDoesNotMatchRegularExpression('/motif|raison|cause|maladie|cong[ée]/iu', (string) $this->client->getResponse()->getContent());
         });
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function refusedRemainingWork(): iterable
+    {
+        foreach (ReferenceResults::remainingWork('valeurs_refusees')->keys() as $name) {
+            yield $name => [$name];
+        }
+    }
+
+    /**
+     * US-011 / TASK-102: the entry of remaining work on the form (a Live Component) and on
+     * PUT /api/projets/{id}/lots/{lot}/reste-a-faire refuse the same values with the same French
+     * sentence, and keep the previous value on both. The rights of the two doors are in RemainingWorkAccessTest.
+     */
+    #[DataProvider('refusedRemainingWork')]
+    public function testARefusedRemainingWorkEntryReadsTheSameOnTheScreenAndTheApi(string $name): void
+    {
+        $refused = ReferenceResults::remainingWork('valeurs_refusees', $name);
+        $this->snapshotRemainingWork();
+        $this->loginAs(self::MANAGER_C01);
+
+        try {
+            $this->client->request('PUT', '/api/projets/P001/lots/Recette/reste-a-faire', [], [], ['CONTENT_TYPE' => 'application/json'], json_encode(['jours' => $refused->string('saisie')], JSON_THROW_ON_ERROR));
+            $api = $this->json();
+            $screen = $this->createLiveComponent('ProjectSheetLive', ['projectId' => 'P001'], $this->client)->set('lot', 'Recette')->set('days', $refused->string('saisie'))->call('save')->render()->toString();
+
+            self::assertResponseStatusCodeSame(200, 'the screen answers with the form and its message');
+            self::assertSame($refused->string('message'), (new ExpectedValues($api))->children('violations')[0]->string('message'));
+            self::assertStringContainsString(htmlspecialchars($refused->string('message'), ENT_QUOTES | ENT_SUBSTITUTE), $screen, 'the screen says the same sentence');
+        } finally {
+            $this->restoreRemainingWork();
+        }
     }
 
     /** Runs a test body at another reference date: the container is rebuilt for it, and the suite's date is restored after. */

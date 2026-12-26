@@ -57,7 +57,7 @@ Règles :
 | --- | --- | --- |
 | PRJ-01 | Lister les projets avec santé, dérive, marge et prochain jalon | Un chef de projet ne voit que les siens ; tri par dérive par défaut |
 | PRJ-02 | Afficher vendu, consommé, reste à faire et atterrissage, en jours | Valeurs égales à `resultats_attendus.json` |
-| PRJ-03 | Saisir le reste à faire par lot | Chaque valeur est historisée avec auteur et date |
+| PRJ-03 | Saisir le reste à faire par lot | Chaque valeur est historisée avec auteur et date ; une valeur négative est refusée sans rien perdre ; deux saisies simultanées sur le même lot et la même date sont signalées, jamais écrasées en silence |
 | PRJ-04 | Comparer marge vendue et marge à terminaison | Le détail du calcul s'ouvre depuis le chiffre |
 | PRJ-05 | Suivre l'échéancier : à facturer, facturé, encaissé | Une échéance dépassée et non facturée déclenche une alerte |
 | PRJ-08 | Afficher le staffing prévu à 8 semaines | Affectations fermes et provisoires distinguées, besoin visible |

@@ -177,3 +177,15 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 .staff-provisional { border-style: dashed; border-color: var(--chart-3); background: repeating-linear-gradient(135deg, var(--color-surface) 0 5px, var(--color-border) 5px 7px); }
 .staff-absence { border-style: dotted; border-color: var(--chart-neutral); background: var(--color-surface); color: var(--color-text-muted); font-style: italic; font-weight: 500; }
 .staff-legend .staff-chip { display: inline-block; margin: 0 6px 0 0; }
+
+/* US-011 — saisie du reste à faire */
+.remaining-work h3 { margin: 20px 0 8px; font-size: 14px; }
+.remaining-form { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; }
+.remaining-form .field { flex: 1 1 200px; }
+.remaining-form .field input { width: 100%; box-sizing: border-box; }
+.remaining-form .btn { margin-top: 28px; }
+.remaining-form input[aria-invalid='true'] { border-color: var(--color-critical); border-width: 2px; }
+.remaining-feedback { min-height: 0; margin-top: 12px; }
+.remaining-feedback .message { margin: 0; }
+.remaining-work caption { text-align: left; font-weight: 600; padding: 8px 0; }
+.remaining-work .num { text-align: right; font-variant-numeric: tabular-nums; }
