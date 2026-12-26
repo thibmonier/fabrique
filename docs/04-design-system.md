@@ -111,6 +111,7 @@ les graphiques (US-017).
 | 26/12/2026 | Liste des projets | La colonne « Atterrissage » écrit « — j » pour une valeur non calculable, au lieu de « non calculable » | Mesuré par `ProjectListScreenTest`, marqué incomplet, à arbitrer |
 | 26/12/2026 | Les quatre écrans | Les contrastes sans texte ne sont pas testés (bordures de champs, WCAG 1.4.11), mesurés à 3,19:1 en clair par la maquette | Test à écrire |
 | 26/12/2026 | Staffing | Aucun test d'état vide ni de rôle directeur | Test à écrire |
+| 26/12/2026 | Tous | Niveau d'accessibilité visé | **AA confirmé** : hors marché public, sans public à accessibilité renforcée. AAA hors périmètre |
 
 ## Cadre commun
 
@@ -208,7 +209,9 @@ texte accompagne le fichier.
 
 ## Accessibilité
 
-Niveau visé : WCAG 2.2 AA. Points à contrôler sur chaque écran : navigation au clavier, focus visible, contraste du texte à 4,5:1, libellé de chaque champ, tableaux avec en-têtes, respect de la réduction des animations.
+Niveau visé : **WCAG 2.2 AA**, confirmé par le Product Owner le 26/12/2026 : le contexte n'est ni un marché public, ni un public demandant une accessibilité renforcée. Le niveau AAA n'est donc pas un objectif, et un constat qui ne relève que de AAA — contraste de texte à 7:1, cibles de 44 px — est hors périmètre, non un écart.
+
+Points à contrôler sur chaque écran : navigation au clavier, focus visible, contraste du texte à 4,5:1, libellé de chaque champ, tableaux avec en-têtes, respect de la réduction des animations.
 
 ## Adaptation
 

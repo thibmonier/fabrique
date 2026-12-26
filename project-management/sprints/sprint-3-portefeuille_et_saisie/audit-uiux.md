@@ -14,22 +14,27 @@ Trois passes indépendantes, chacune dans son propre worktree et sa propre pile 
 cette synthèse. Les rapports de détail sont à côté : `audit-a11y.md`, `audit-ux.md`,
 `audit-ui.md`.
 
-## 1. Le niveau visé était mal cadré, et c'est ma faute
+## 1. Le niveau visé est AA, et il était mal cadré de ma part
 
 J'ai lancé la passe d'accessibilité au niveau **AAA**, repris du gabarit de la commande
-d'audit. **`docs/04` vise AA** : « Niveau visé : WCAG 2.2 AA », avec un contraste de texte à
-4,5:1.
+d'audit, alors que `docs/04` vise AA.
 
-Les deux lectures sont donc données, et c'est **la lecture AA qui fait foi** puisque c'est
-celle que le projet s'est fixée. La lecture AAA est conservée comme information, pas comme
-verdict : elle dit ce qu'il faudrait pour monter d'un cran, si le Product Owner le décide.
+**Le Product Owner a confirmé AA le 26/12/2026** : le contexte n'est ni un marché public, ni
+un public demandant une accessibilité renforcée. C'est donc **la lecture AA qui fait foi**, et
+un constat qui ne relève que de AAA est **hors périmètre, non un écart** : le contraste de
+texte à 7:1, qui échoue partout en clair de 4,52 à 6,74:1, et les cibles de 44 px, qui ne sont
+pas tenues (bascule de thème 36 px, recherche 38 px, liens de tableau 18 à 21 px), sortent du
+plan d'action.
+
+La lecture AAA reste au rapport comme information sur ce que coûterait un cran de plus, si le
+niveau visé changeait un jour.
 
 ## 2. Scores
 
 | Domaine | Score | Lecture |
 | --- | --- | --- |
 | Accessibilité | **77/100** | AA, le niveau de `docs/04` — **aucun constat bloquant** |
-| Accessibilité | 66,5/100 | AAA, information |
+| Accessibilité | 66,5/100 | AAA, hors périmètre depuis la décision du 26/12/2026 |
 | UX / ergonomie | **58/100** | Dix heuristiques de Nielsen, 29/50 doublé |
 | UI / design system | **62/100** | |
 | **Global** | **65,7/100** | Moyenne des trois, accessibilité lue en AA |
@@ -147,5 +152,5 @@ avant l'expiration de session et ne pas perdre la saisie. Relier les écrans d'u
 **3 — à arbitrer, sans urgence.** L'échelle typographique et d'espacement. Les variantes
 sombres des jetons de graphique. Le favicon, absent des écrans livrés.
 
-Et une question qui précède les autres : **le niveau visé reste-t-il AA**, ou le Product
-Owner veut-il viser AAA ? Les constats changent de gravité selon la réponse.
+La question du niveau est tranchée : **AA**, décidé le 26/12/2026. Les constats purement AAA
+sortent du plan, ce qui allège la priorité 3 de l'essentiel de son volume.

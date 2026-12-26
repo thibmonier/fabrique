@@ -17,10 +17,27 @@ Une application unique découpée en modules, exposée par une API, déployée d
 | Graphiques | Une seule bibliothèque | Voir ADR-06 |
 | Traitements asynchrones | Messenger et Scheduler | Transport en base au départ |
 | Tests | PHPUnit ; Panther pilote un vrai navigateur sur les parcours principaux | Chromium dans l'image de développement seulement |
-| Qualité | PHPStan au niveau maximal, style PER-CS 3.0, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf |
+| Qualité | PHPStan au niveau maximal, style PER-CS 3.0, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf. S'applique à `src/` et `tests/` ; voir « Scripts d'accompagnement » |
 | Démonstration | Railway ou équivalent | Données fictives seulement |
 
 Ces versions datent de décembre 2026. Les vérifier avant de figer le `composer.json`.
+
+### Scripts d'accompagnement
+
+`scripts/` et `Tools/` ne font pas partie de l'application : ce sont des scripts autonomes
+qui l'accompagnent — contrôles de CI, outil de veille. Décision du Product Owner du
+26/12/2026 : leur appliquer les mêmes contraintes que l'application n'est pas justifié.
+
+| Contrainte | S'applique | Pourquoi |
+| --- | --- | --- |
+| Style PER-CS 3.0 | **Oui** | Même langage, même lisibilité ; `php-cs-fixer` les couvre déjà |
+| PHPStan au niveau maximal | Non | Ce sont des scripts procéduraux, sans les types ni l'architecture de l'application |
+| Dépendances entre modules (Deptrac) | Non | Ils n'appartiennent à aucun module |
+| Couverture de tests | Non | Leur vérification est leur propre exécution en CI |
+
+Ils restent soumis aux règles qui protègent le dépôt : aucune donnée réelle, aucun secret.
+Un script qui porterait une règle de calcul n'aurait rien à faire là : une règle de calcul
+vit dans `src/Pilotage`, et nulle part ailleurs.
 
 ## Modules
 
