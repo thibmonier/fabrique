@@ -1,11 +1,11 @@
 # .bmad/sprint-status.yaml
 version: "1.0"
 metadata:
-  sprint_id: "sprint-4-grille_et_graphiques"
-  name: "L'application ressemble a ses maquettes"
-  start_date: "2026-12-26"
-  end_date: "2027-01-09"
-  goal: "Un chef de projet ouvre un ecran et le lit d'un coup d'oeil : une composition, quatre chiffres qui repondent a une question, et des graphiques qui montrent la derive"
+  sprint_id: "sprint-5-garde-fous_et_decisions"
+  name: "La CI arrete ce que les audits trouvaient"
+  start_date: "2026-12-27"
+  end_date: "2027-01-10"
+  goal: "Un defaut visuel, une image de production cassee, un calcul ecrit au mauvais endroit ou une decision contournee sont arretes par l'integration continue avant la fusion, au lieu d'etre decouverts par un audit une fois le code sur main"
   capacity_points: 24
 stories:
   US-001:
@@ -597,12 +597,21 @@ stories:
 
   US-024:
     title: "Page utile sans alerte"
-    status: backlog
+    status: ready-for-dev
     story_points: 3
     epic_id: "EPIC-004"
+    priority: "must"
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    dependencies: []
     tasks:
-      total: 0
+      total: 4
       completed: 0
+      list: ["TASK-163", "TASK-164", "TASK-165", "TASK-166"]
+      status:
+        TASK-163: to-do
+        TASK-164: to-do
+        TASK-165: to-do
+        TASK-166: to-do
     acceptance_criteria:
       total: 5
       validated: 0
@@ -612,6 +621,10 @@ stories:
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-27T18:05:00Z"
+        note: "Selected for sprint 5: small, its mockup exists in both themes, and it exercises the fidelity measure of TASK-142"
   US-025:
     title: "Accueil du directeur : décisions à prendre"
     status: backlog
@@ -852,12 +865,22 @@ stories:
 
   US-038:
     title: "Une intégration continue proportionnée au changement"
-    status: backlog
+    status: ready-for-dev
     story_points: 5
     epic_id: "EPIC-001"
     priority: "should"
+    sprint_id: "sprint-5-garde-fous_et_decisions"
     dependencies: []
-    tasks: { total: 0, completed: 0, list: [] }
+    tasks:
+      total: 5
+      completed: 0
+      list: ["TASK-158", "TASK-159", "TASK-160", "TASK-161", "TASK-162"]
+      status:
+        TASK-158: to-do
+        TASK-159: to-do
+        TASK-160: to-do
+        TASK-161: to-do
+        TASK-162: to-do
     acceptance_criteria:
       total: 6
       validated: 0
@@ -867,11 +890,152 @@ stories:
         to: "backlog"
         at: "2026-12-27T09:52:12Z"
         note: "Story created: the CI went from 8 min to 1 h 19 in four sprints"
+      - from: "backlog"
+        to: "ready-for-dev"
+        at: "2026-12-27T18:05:00Z"
+        note: "Selected for sprint 5: the Product Owner answered its own question 3, a short CI is what lets audits run before the merge"
 
 cross_cutting_tasks:
-  TASK-129:
-    title: "Contrôle de composition en intégration continue"
+  TASK-130:
+    title: "Ecrire CHANGELOG.md au format Keep a Changelog, sprints 1 a 4"
     status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-131:
+    title: "Controle d'integration continue de la section Unreleased du CHANGELOG"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-132:
+    title: "Index (projet_id, date_prevue) sur echeances : migration"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-133:
+    title: "Le plan de requete de l'echeancier utilise l'index"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-134:
+    title: "docs/05 : ce que l'emploi image de production verifie, et .dockerignore en liste blanche"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-135:
+    title: ".dockerignore en liste blanche et l'emploi verifie /sante, /connexion et un actif"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-136:
+    title: "Preuve rouge : l'ancien .dockerignore rend l'emploi image de production rouge"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-137:
+    title: "docs/05 : tout paquet declare, et le champ Decisions applicables des stories"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-138:
+    title: "check-decision-coherence.php : un paquet non nomme dans docs/05 ou un ADR"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-139:
+    title: "Le meme controle exige Decisions applicables dans toute story ready-for-dev"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-140:
+    title: "Preuve rouge : un paquet non declare et une story sans decisions"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-141:
+    title: "check-screen-composition.php : chaque ecran porte les regions que docs/04 lui attribue"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 3
+  TASK-142:
+    title: "Panther : hauteurs et espacements extraits de la maquette, compares a l'ecran"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 3
+  TASK-143:
+    title: "Preuve rouge : UI-B1 et UI-M1 reintroduits rendent la mesure rouge"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-144:
+    title: "CLAUDE.md : une phrase de methode pour tout chiffre communique"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-145:
+    title: "Remplacer architecture/api.md par un renvoi a docs/openapi.yaml"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 0.5
+  TASK-146:
+    title: "docs/05 : la repartition reelle de la pyramide des tests et sa raison"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-147:
+    title: "Seuil de non-regression de la pyramide des tests en integration continue"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-148:
+    title: "Amender US-006 et supprimer le markTestSkipped de ChannelParityTest"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-149:
+    title: "ADR-06 remplace par le SVG serveur, et docs/05 mis en accord"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-150:
+    title: "Droits et absence de cout du graphique de consommation"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-151:
+    title: "docs/02 porte l'ecart de marge et la part facturee"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-152:
+    title: "Les deux regles quittent src/Web pour src/Pilotage"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-153:
+    title: "Les deux regles contre data/resultats_attendus.json"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-154:
+    title: "check-calculation-location.php : un calcul hors src/Pilotage devient rouge"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-155:
+    title: "docs/03 : la liste fermee des lots ; docs/04 : l'ecart U-01 clos et date"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-156:
+    title: "Le lot valide cote serveur, a l'ecran, a l'API et a l'import"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 2
+  TASK-157:
+    title: "Recete refuse, et la marge ne derive plus"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
   TASK-101:
     title: "Régénérer le contrat OpenAPI et le commiter"
     status: done
@@ -889,6 +1053,13 @@ cross_cutting_tasks:
     estimated_hours: 3
 
 archived_sprints:
+  sprint-4-grille_et_graphiques:
+    stories:
+      US-023: {status: "done", points: 8}
+      US-035: {status: "done", points: 8}
+      US-036: {status: "done", points: 8}
+    carried_over:
+      TASK-129: "Repris au sprint 5 sous TASK-141, avec la mesure de TASK-142 qui lui manquait"
   sprint-3-portefeuille_et_saisie:
     stories:
       US-009: {status: "done", points: 5}

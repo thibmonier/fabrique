@@ -3,7 +3,7 @@
 project: fabrique
 track: enterprise
 initialized_at: 2026-12-24T08:27:14Z
-updated_at: "2026-12-26T16:44:00Z"
+updated_at: "2026-12-27T18:10:00Z"
 current_phase: implementation
 
 # Track imposé par l'option --enterprise, et confirmé par le score de
@@ -80,11 +80,11 @@ phases:
       verdict: passed
     open_decisions:
       - "ADR-03 : accepté sous réserve de la mesure de performance, dès le lot 1"
-      - "ADR-06 : accepté (Symfony UX Chart.js) ; accessibilité du canvas à vérifier au lecteur d'écran"
+      - "ADR-06 : amendé le 27/12/2026 vers le SVG servi par le serveur, ce que US-036 a livré ; coût acté : pas d'infobulle au survol sans JavaScript (TASK-149)"
       - "ADR-09 : accepté pour le prototype ; comparaison des bibliothèques CSS rouverte pour la v0"
   implementation:
     status: in_progress
-    current_sprint: "sprint-4-grille_et_graphiques"
+    current_sprint: "sprint-5-garde-fous_et_decisions"
     sprint_ready_gate:
       run_at: "2026-12-24T10:06:30Z"
       score: "100/100"
@@ -180,7 +180,8 @@ sources_of_truth:
   - docs/05-architecture.md
 
 next_action: >-
-  Sprint 4 clos. Avant toute nouvelle story : TASK-129 (contrôle de composition
-  en CI), l'arbitrage des dix écarts de la revue et des trois bloquants ouverts,
-  puis la planification du sprint 5.
-next_command: "/bear-workflow:start 5"
+  Sprint 5 planifié : 37 tâches, 56,5 h, dont les dix actions de la rétrospective
+  et les trois bloquants ouverts. Les actions 3, 4 et 5 passent avant les deux
+  stories (US-038, US-024), comme l'exige la rétrospective. Vérifier la porte,
+  puis implémenter.
+next_command: "/bear-gate:check sprint 5"
