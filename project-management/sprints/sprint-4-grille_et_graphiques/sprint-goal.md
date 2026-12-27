@@ -39,10 +39,9 @@ sur la fiche, 23 sur l'accueil et 47 sur le tableau de bord, pour **zéro `<canv
 
 | Ordre | ID | Titre | Points | Pourquoi à cette place |
 | --- | --- | --- | --- | --- |
-| 1 | US-035 | Une grille unique, des cartes à la taille de leur contenu | 5 | **En premier, sur demande du Product Owner.** Sans elle, chaque story refabrique sa mise en page et la dérive rouvre |
+| 1 | US-035 | Une grille unique, et la fiche qui l'habite : quatre cartes décidées | 8 | **En premier, sur demande du Product Owner.** Sans elle, chaque story refabrique sa mise en page et la dérive rouvre. Absorbe US-037 le 26/12/2026 : 5 + 3 points |
 | 2 | US-036 | Les deux graphiques de la fiche, en SVG servi par le serveur | 8 | Le plus gros levier visuel ; hérite de la grille |
 | 3 | US-023 | Accueil du chef de projet : alertes classées et à faire | 8 | La raison d'être du produit, absente de sa page d'accueil |
-| 4 | US-037 | La fiche porte les quatre cartes décidées | 3 | Ferme l'écart R3 ; touche le même gabarit que US-036, donc après elle |
 
 **Total engagé : 24 points, pour une capacité de 24.**
 
@@ -64,7 +63,6 @@ Celle du projet, plus deux exigences propres à ce sprint :
 | US-035 | *aucune* | — |
 | US-036 | US-035 | Dans le sprint, ordre 1 |
 | US-023 | US-007 (fait), US-035 | US-007 livrée au sprint 2 |
-| US-037 | US-035 | Dans le sprint, ordre 1 |
 
 Aucune dépendance sortante du sprint n'est non résolue.
 
@@ -74,7 +72,7 @@ Aucune dépendance sortante du sprint n'est non résolue.
 | --- | --- | --- | --- |
 | Les courbes des indicateurs de l'accueil demandent un historique qui n'existe pas | Élevée | Moyen | **Déjà tranché** : US-023 livre les quatre indicateurs sans leur courbe, pour la même raison que la mini-courbe « 8 semaines » de la liste (écart L5). L'historique hebdomadaire de l'atterrissage n'est ni dans `docs/03` ni dans US-007 |
 | Les jetons `--chart-*` ne suivent pas le thème sombre | Élevée | Moyen | Mesuré par l'audit UI du 26/12/2026. US-036 exige 3:1 par série ; le sujet de fond reste US-017 |
-| Quatre stories touchent `templates/acces/projet.html.twig` et `app.css` | Élevée | Élevé | Séquencement strict : la grille d'abord, puis US-036, puis US-037. Pas de parallélisation sur ces deux fichiers |
+| Trois stories touchent `templates/acces/projet.html.twig` et `app.css` | Élevée | Élevé | Séquencement strict : la grille d'abord, puis US-036, puis US-023. Pas de parallélisation sur ces deux fichiers |
 | La composition redérive au sprint suivant | Moyenne | Élevé | Une tâche transverse ajoute un contrôle de composition en intégration continue |
 
 ## Notes
@@ -82,5 +80,9 @@ Aucune dépendance sortante du sprint n'est non résolue.
 - US-009 (onze colonnes de la liste) **n'est pas dans ce sprint** : 27 points dépassaient la
   capacité. La liste reste lisible aujourd'hui ; sa mini-courbe dépend du même historique manquant.
 - US-009, US-010, US-011, US-012 et US-013 sont `done` avec des critères d'interface désormais plus
-  larges que ce qui a été livré, conséquence voulue de la reconvergence du 26/12/2026. US-037 ferme
-  la part la plus visible de cette dette ; le reste est du travail de sprint 5.
+  larges que ce qui a été livré, conséquence voulue de la reconvergence du 26/12/2026. Les quatre
+  cartes de la fiche, reprises dans US-035, ferment la part la plus visible de cette dette ; le
+  reste est du travail de sprint 5.
+- US-037 n'a jamais existé comme story : ses trois points et ses cinq scénarios sont passés dans
+  US-035 le 26/12/2026. Ce document la portait encore comme quatrième story jusqu'à la clôture du
+  sprint, le 27/12/2026.

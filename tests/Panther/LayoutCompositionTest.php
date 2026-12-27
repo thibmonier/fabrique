@@ -213,6 +213,37 @@ final class LayoutCompositionTest extends PantherTestCase
         self::assertSame([], $tight, sprintf('every section is spaced by at least %.0f px, but: %s', $expected, implode(' | ', $tight)));
     }
 
+    /**
+     * US-023, scenario "Deux colonnes inegales": the alerts take about two thirds of the width
+     * and the weekly actions about one third. Nothing measured it until the closure of sprint 4,
+     * although the story carried it as an acceptance criterion: this class only ever looked at
+     * the project sheet.
+     */
+    public function testTheHomeLaysTheAlertsOnTwoThirdsAndTheActionsOnOneThird(): void
+    {
+        $client = $this->signedIn(self::WIDE);
+        $client->waitFor('[data-region="alertes"]');
+
+        $alerts = $this->boxes($client, '[data-region="alertes"]', 'width');
+        $actions = $this->boxes($client, '[data-region="a-faire"]', 'width');
+
+        self::assertCount(1, $alerts, 'the home shows one alerts region');
+        self::assertCount(1, $actions, 'the home shows one actions region');
+        self::assertGreaterThan(0.0, $actions[0], 'the actions region has a width');
+
+        $ratio = $alerts[0] / $actions[0];
+        self::assertGreaterThan(
+            1.8,
+            $ratio,
+            sprintf('the alerts take about twice the actions, but %.0f px against %.0f px is %.2f', $alerts[0], $actions[0], $ratio),
+        );
+        self::assertLessThan(
+            2.2,
+            $ratio,
+            sprintf('the alerts take about twice the actions, but %.0f px against %.0f px is %.2f', $alerts[0], $actions[0], $ratio),
+        );
+    }
+
     /** @return list<float> */
     private function boxes(Client $client, string $selector, string $edge): array
     {
