@@ -11,8 +11,10 @@ sans référence. C'est une règle du projet, pas une préférence. Elle complè
 en place : analyse avant le code (règle 01), TDD (règle 07), changement minimal (règle 24),
 sécurité (règle 11), et les portes de `/bear-gate:check`.
 
-Un écran passe par cinq étapes, dans cet ordre. Chacune produit quelque chose d'écrit, et
-chacune est vérifiée par autre chose que la mémoire.
+Un écran passe par six étapes, dans cet ordre. Chacune produit quelque chose d'écrit, et
+chacune est vérifiée par autre chose que la mémoire. Les trois audits se lancent à l'issue des
+tâches du sprint et **avant** la revue et la rétrospective, dans l'ordre du tableau : ce que la
+revue présente a donc déjà été audité.
 
 | # | Étape | Produit | Ce qui la vérifie |
 | --- | --- | --- | --- |
@@ -21,6 +23,7 @@ chacune est vérifiée par autre chose que la mémoire.
 | 3 | **Développement et intégration de la maquette**, avec tests de vérification | Code, tests techniques, unitaires **et visuels** | PHPUnit, Panther dans les deux thèmes, PHPStan, Deptrac, couverture |
 | 4 | **Audit UX/UI** | Rapport d'audit, écarts datés | `/bear-uiux:audit`, `/bear-uiux:a11y-audit` |
 | 5 | **Audit technique et sécurité** | Rapport d'audit noté | `/bear-team:audit`, `/bear-symfony:check security` |
+| 6 | **Audit Docker** | Rapport d'audit noté | `/bear-docker:debug`, `/bear-docker:optimize` |
 
 ### Étape 1 — la conception fonctionnelle précède l'UX
 
