@@ -107,3 +107,58 @@ jobs:
       # holds it, since that sprint showed four times that what nobody verifies ends up missing.
       - name: Every screen-bearing story names a mockup that exists
         run: $RUN php scripts/ci/check-mockup-coverage.php
+
+  production-image:
+    name: Image de production, depuis un dépôt propre
+    runs-on: ubuntu-latest
+    # Parallel with `quality` on purpose: it costs no wall-clock time on a run the test step
+    # dominates. US-038 should make it conditional on the changed paths, not unconditional.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      # A runner's checkout holds no compiled asset, which is exactly the condition the Docker
+      # audit of 27/12/2026 found broken: the prod image answered 200 on /sante and 500 on
+      # /connexion, `@hotwired/stimulus` missing. A local build hid it by inheriting the
+      # developer's own `public/assets`, which `.dockerignore` now excludes.
+      - name: Build the production stage
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: prod
+          load: true
+          tags: fabrique-prod
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start PostgreSQL (throwaway, trust auth on a private network)
+        run: |
+          docker network create prodcheck
+          docker run -d --name prod-database --network prodcheck -e POSTGRES_USER=app -e POSTGRES_DB=app -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18-alpine
+          until docker exec prod-database pg_isready -U app -d app; do sleep 1; done
+
+      # No volume mount: the image has to stand on its own, which is the whole point.
+      - name: Start the application in the production environment
+        run: |
+          docker run -d --name prod-app --network prodcheck \
+            -e APP_ENV=prod -e APP_SECRET=ci-only-not-a-secret \
+            -e DATABASE_URL=postgresql://app@prod-database:5432/app?serverVersion=18 \
+            fabrique-prod
+          docker exec prod-app php bin/console doctrine:migrations:migrate --no-interaction
+
+      - name: Every page answers, not just the health check
+        run: |
+          fail=0
+          for path in /sante /connexion; do
+            code=$(docker exec prod-app curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1$path")
+            if [ "$code" = "200" ]; then
+              echo "✓ $path : HTTP $code"
+            else
+              echo "✗ $path : HTTP $code, attendu 200"
+              fail=1
+            fi
+          done
+          if [ "$fail" -ne 0 ]; then
+            echo "--- journal de l'application ---"
+            docker logs prod-app 2>&1 | tail -30
+            exit 1
+          fi

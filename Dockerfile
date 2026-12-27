@@ -50,5 +50,11 @@ FROM base AS prod
 COPY --from=composer:2.11 /usr/bin/composer /usr/local/bin/composer
 ENV APP_ENV=prod COMPOSER_ALLOW_SUPERUSER=1
 COPY . /app
+# `--no-scripts` ne declenche pas les scripts auto de Symfony : sans les deux commandes
+# ci-dessous, `assets/vendor` et `public/assets` n'existent pas dans l'image et toute page
+# qui charge Stimulus repond 500, alors que `/sante` repond 200 (docs/05, « L'image de
+# production se suffit a elle-meme »).
 RUN composer install --no-dev --optimize-autoloader --no-scripts --no-interaction \
+    && php bin/console importmap:install \
+    && php bin/console asset-map:compile \
     && rm /usr/local/bin/composer

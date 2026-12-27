@@ -182,3 +182,20 @@ foulée. Voir ADR-08.
 - Local : Docker Compose, une commande pour démarrer et charger le jeu fictif.
 - Démonstration : même image, données fictives, accès protégé par mot de passe.
 - Date de référence réglable, pour rejouer le jeu fictif au 18 janvier 2027.
+
+### L'image de production se suffit à elle-même
+
+AssetMapper n'a pas d'étape de construction **Node**, mais il en a une : les assets
+des bibliothèques sont téléchargés par `importmap:install` et le manifeste est écrit
+par `asset-map:compile`. L'image de production exécute les deux, puisque
+`composer install --no-scripts` ne les déclenche pas. Sans eux l'application démarre
+et répond sur `/sante`, mais toute page qui charge Stimulus répond 500.
+
+`public/assets/` et `assets/vendor/` sont produits, jamais versionnés, et le
+`.dockerignore` les exclut : une image construite depuis un poste de développement
+contient alors exactement ce que contient une image construite depuis un dépôt
+fraîchement cloné. Sans cette exclusion, `COPY . /app` embarque les artefacts du
+poste et l'image passe les essais pour une mauvaise raison.
+
+Un `.dockerignore` unique sert les deux étages : `tests/` et `scripts/` restent dans
+l'image, l'intégration continue en ayant besoin pour l'étage de développement.
