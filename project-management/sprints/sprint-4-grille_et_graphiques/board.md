@@ -2,11 +2,29 @@
 
 > Vue générée depuis `.bmad/sprint-status.yaml`. Ne pas éditer à la main.
 
-**L'application ressemble a ses maquettes** — Un chef de projet ouvre un ecran et le lit d'un coup d'oeil : une composition, quatre chiffres qui repondent a une question, et des graphiques qui montrent la derive
+**Un chef de projet ouvre un ecran et le lit d'un coup d'oeil : une composition, quatre chiffres qui repondent a une question, et des graphiques qui montrent la derive**
 
 Du 2026-12-26 au 2027-01-09 · capacité 24 points
 
-## to-do (27)
+## to-do (1)
+
+| ID | US | Tâche | Estimation |
+| --- | --- | --- | --- |
+| TASK-129 | — | Contrôle de composition en intégration continue | 3 h |
+
+## in-progress (0)
+
+| ID | US | Tâche | Estimation |
+| --- | --- | --- | --- |
+| — | — | *aucune* | — |
+
+## review (0)
+
+| ID | US | Tâche | Estimation |
+| --- | --- | --- | --- |
+| — | — | *aucune* | — |
+
+## done (26)
 
 | ID | US | Tâche | Estimation |
 | --- | --- | --- | --- |
@@ -32,29 +50,10 @@ Du 2026-12-26 au 2027-01-09 · capacité 24 points
 | TASK-122 | US-023 | Les quatre indicateurs de l'accueil, sans leur courbe | 3 h |
 | TASK-123 | US-023 | Droits de l'accueil, prouvés par mutation | 3 h |
 | TASK-124 | US-023 | docs/04 : l'accueil au tableau écran, maquette, story | 1 h |
-| TASK-125 | US-037 | Tests des quatre cartes de la fiche, avant leur code | 3 h |
-| TASK-126 | US-037 | Facturé et avancement, dans le service de la fiche et dans l'API | 4 h |
-| TASK-127 | US-037 | Les quatre cartes dans le gabarit de la fiche | 3 h |
-| TASK-128 | US-037 | Parité écran / API des quatre grandeurs | 2 h |
-| TASK-129 | — | Contrôle de composition en intégration continue | 3 h |
-
-## in-progress (0)
-
-| ID | US | Tâche | Estimation |
-| --- | --- | --- | --- |
-| — | — | *aucune* | — |
-
-## review (0)
-
-| ID | US | Tâche | Estimation |
-| --- | --- | --- | --- |
-| — | — | *aucune* | — |
-
-## done (0)
-
-| ID | US | Tâche | Estimation |
-| --- | --- | --- | --- |
-| — | — | *aucune* | — |
+| TASK-125 | US-035 | Tests des quatre cartes de la fiche, avant leur code | 3 h |
+| TASK-126 | US-035 | Facturé et avancement, dans le service de la fiche et dans l'API | 4 h |
+| TASK-127 | US-035 | Les quatre cartes dans le gabarit de la fiche | 3 h |
+| TASK-128 | US-035 | Parité écran / API des quatre grandeurs | 2 h |
 
 ## blocked (0)
 
@@ -64,7 +63,8 @@ Du 2026-12-26 au 2027-01-09 · capacité 24 points
 
 ## Métriques
 
-- **Tâches** : 27 au total | 0 terminées (0 %)
-- **Heures** : 92 h estimées | 0 h passées | 92 h restantes
-- **Points** : 24 engagés sur une capacité de 24
+- **Tâches** : 27 au total | 26 terminées (96 %)
+- **Heures** : 92 h estimées | 89 h sur les tâches terminées | 3 h restantes
+- **Points** : 24 livrés sur une capacité de 24
 - **Scénarios couverts** : 20 sur 20, vérifié par `scripts/ci/check-task-coverage.php`
+- **Critères d'acceptation** : 20 sur 20, chacun porté par un test

@@ -557,7 +557,7 @@ stories:
         note: "Story created"
   US-023:
     title: "Accueil du chef de projet : alertes classées et expliquées"
-    status: review
+    status: done
     story_points: 8
     epic_id: "EPIC-004"
     tasks:
@@ -574,8 +574,8 @@ stories:
         TASK-123: done
         TASK-124: done
     acceptance_criteria:
-      total: 5
-      validated: 5
+      total: 6
+      validated: 6
     blocked_reason: null
     history:
       - from: "none"
@@ -590,6 +590,11 @@ stories:
         to: "review"
         at: "2026-12-26T23:29:28Z"
         note: "Home screen rebuilt on its validated mockup: alerts, weekly actions, four figures"
+      - from: "review"
+        to: "done"
+        at: "2026-12-27T14:41:04Z"
+        note: "Closed with sprint 4: 6 criteria verified, the two unequal columns measured at closure"
+
   US-024:
     title: "Page utile sans alerte"
     status: backlog
@@ -763,7 +768,7 @@ stories:
 # Taches transverses : rattachees a aucune story, cle racine du schema.
   US-035:
     title: "Une grille unique, et la fiche qui l'habite : quatre cartes decidees"
-    status: review
+    status: done
     story_points: 8
     epic_id: "EPIC-002"
     priority: "must"
@@ -783,8 +788,8 @@ stories:
         TASK-127: done
         TASK-128: done
     acceptance_criteria:
-      total: 5
-      validated: 0
+      total: 9
+      validated: 9
     blocked_reason: null
     history:
       - from: "none"
@@ -795,9 +800,14 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-26T16:40:03Z"
         note: "Selected for sprint 4"
+      - from: "review"
+        to: "done"
+        at: "2026-12-27T14:41:04Z"
+        note: "Closed with sprint 4: 9 criteria after the merge of US-037, each with its test"
+
   US-036:
     title: "Les deux graphiques de la fiche, en SVG servi par le serveur"
-    status: review
+    status: done
     story_points: 8
     epic_id: "EPIC-002"
     priority: "must"
@@ -835,6 +845,29 @@ stories:
         to: "review"
         at: "2026-12-26T23:28:53Z"
         note: "Two charts written as inline SVG by the server, contrasts measured in both themes"
+      - from: "review"
+        to: "done"
+        at: "2026-12-27T14:41:04Z"
+        note: "Closed with sprint 4: 5 criteria verified"
+
+  US-038:
+    title: "Une intégration continue proportionnée au changement"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    priority: "should"
+    dependencies: []
+    tasks: { total: 0, completed: 0, list: [] }
+    acceptance_criteria:
+      total: 6
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-27T09:52:12Z"
+        note: "Story created: the CI went from 8 min to 1 h 19 in four sprints"
+
 cross_cutting_tasks:
   TASK-129:
     title: "Contrôle de composition en intégration continue"

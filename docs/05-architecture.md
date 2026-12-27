@@ -134,6 +134,46 @@ de calcul ne s'en trouvent pas gênés : ils sont du PHP pur, sans serveur. Rest
 à vérifier au démarrage qu'un Xdebug stable existe pour PHP 8.6 : au 8 septembre
 2026, seule une préversion était publiée.
 
+### Où la couverture est mesurée, et ce que cela expose
+
+**Décision du Product Owner du 27 décembre 2026.** La couverture n'est plus mesurée
+sur une *pull request*. Elle l'est sur `main` après fusion, et une fois par jour.
+
+Ce que cela corrige est mesuré : l'étape de tests et couverture portait **98 % du
+temps de l'intégration continue**, 4 736 secondes sur 4 837. Un seul test en portait
+la moitié — `StatusAccessTest::…DirectorSeesTheStatusOfEveryProjectOnBothChannels`,
+**2 175 secondes** sous la couverture de chemins, contre **0,5 seconde** sans
+couverture et **7,2 secondes** avec la seule couverture de lignes. Les soixante tests
+de navigateur, souvent soupçonnés, ne pèsent que 3,4 %. La cause est la couverture de
+chemins elle-même : `pathCoverage="true"` n'est lu que lorsqu'une couverture est
+demandée, et le coût d'instrumentation croît avec le nombre de chemins exécutés, non
+avec le nombre de tests.
+
+D'où le partage :
+
+| Déclencheur | Ce qui s'exécute |
+| --- | --- |
+| *Pull request*, exécution manuelle | Style, PHPStan, Deptrac, la suite **nue**, le contrat OpenAPI, les deux contrôles de couverture documentaire, l'image de production |
+| `push` sur `main`, et une fois par jour | La même suite **avec** Xdebug et `pathCoverage`, puis les trois seuils |
+
+Les seuils eux-mêmes ne bougent pas : 90 % des lignes, 90 % des branches sur
+`src/Pilotage`, 85 % sur `src/Acces`.
+
+**Ce que la décision expose, sans détour.** Les trois seuils cessent d'être une porte
+de fusion ; ils deviennent un constat *a posteriori*. Une *pull request* qui fait
+tomber la couverture de branches sous son seuil est donc fusionnable, et la chute se
+découvre sur `main` — au plus tard le lendemain, par l'exécution quotidienne. La
+règle 07 continue d'exiger 80 % : elle est désormais vérifiée après coup et non
+avant. Le cliquet contre les régressions reste, mais il se déclenche une fois la
+régression entrée.
+
+Une mesure quotidienne sur chaque *pull request* ouverte n'est pas exprimable : un
+`schedule:` GitHub s'exécute sur la branche par défaut. Il faudrait construire une
+matrice depuis `gh pr list`, ce que le prototype ne fait pas.
+
+Suite prévue : `US-038`, qui doit rendre l'intégration continue proportionnée au
+changement — une modification purement documentaire n'a pas à payer la suite entière.
+
 ## Sécurité
 
 - Mots de passe hachés par le composant Security de Symfony, limitation des tentatives de connexion.
@@ -182,3 +222,20 @@ foulée. Voir ADR-08.
 - Local : Docker Compose, une commande pour démarrer et charger le jeu fictif.
 - Démonstration : même image, données fictives, accès protégé par mot de passe.
 - Date de référence réglable, pour rejouer le jeu fictif au 18 janvier 2027.
+
+### L'image de production se suffit à elle-même
+
+AssetMapper n'a pas d'étape de construction **Node**, mais il en a une : les assets
+des bibliothèques sont téléchargés par `importmap:install` et le manifeste est écrit
+par `asset-map:compile`. L'image de production exécute les deux, puisque
+`composer install --no-scripts` ne les déclenche pas. Sans eux l'application démarre
+et répond sur `/sante`, mais toute page qui charge Stimulus répond 500.
+
+`public/assets/` et `assets/vendor/` sont produits, jamais versionnés, et le
+`.dockerignore` les exclut : une image construite depuis un poste de développement
+contient alors exactement ce que contient une image construite depuis un dépôt
+fraîchement cloné. Sans cette exclusion, `COPY . /app` embarque les artefacts du
+poste et l'image passe les essais pour une mauvaise raison.
+
+Un `.dockerignore` unique sert les deux étages : `tests/` et `scripts/` restent dans
+l'image, l'intégration continue en ayant besoin pour l'étage de développement.

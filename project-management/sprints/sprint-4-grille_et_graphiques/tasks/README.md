@@ -49,7 +49,7 @@ ce sprint ferme.
 
 **Total : 27 h**
 
-## US-037 — La fiche porte les quatre cartes décidées (3 pts)
+## US-035 (suite) — La fiche porte les quatre cartes décidées
 
 | ID | Type | Tâche | Estimation | Dépend de |
 | --- | --- | --- | --- | --- |
@@ -100,9 +100,13 @@ graph LR
     T108 --> T129
 ```
 
-`T111 --> T125` et `T126 --> T127` ne sont pas des dépendances fonctionnelles : US-036 et US-037
+`T111 --> T125` et `T126 --> T127` ne sont pas des dépendances fonctionnelles : US-035 et US-036
 écrivent toutes deux dans `templates/acces/projet.html.twig`. Elles sont séquencées pour éviter le
 conflit de fusion qu'a connu le sprint 3.
+
+TASK-125 à TASK-128 portaient le titre de US-037, absorbée par US-035 le 26/12/2026 : ce document
+la nommait encore jusqu'à la clôture du sprint, le 27/12/2026. Les quatre tâches ont toujours été
+enregistrées sous US-035 dans `.bmad/sprint-status.yaml`.
 
 ## Répartition par type
 

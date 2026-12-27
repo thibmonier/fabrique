@@ -9,3 +9,12 @@ Tools
 var
 vendor
 node_modules
+# Produits, jamais versionnes : les exclure rend une image construite depuis un poste
+# identique a une image construite depuis un depot fraichement clone.
+/public/assets
+/assets/vendor
+# Seul .env.example est versionne ; les autres n'ont rien a faire dans une image.
+.env
+.env.local
+.env.dev
+.env.prod

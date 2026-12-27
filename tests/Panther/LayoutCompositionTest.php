@@ -162,8 +162,89 @@ final class LayoutCompositionTest extends PantherTestCase
     }
 
     /**
-     * @return list<float>
+     * The sheet is one Live Component: its root div wraps every section, so it is `main`'s only
+     * child and `main`'s gap has nothing to space. Measured on 27/12/2026, the sections touched at
+     * 0 px where docs/04 asks for `--gap-cards`. The other tests of this class measure cards inside
+     * a row; none of them looked between the rows, which is why the audit found it and not the CI.
      */
+    public function testTheSectionsOfAScreenAreSpacedByTheGridGap(): void
+    {
+        $client = $this->signedIn(self::WIDE);
+        $client->request('GET', '/projets/P001');
+        $client->waitFor('.figures [data-figure]');
+
+        $rowGap = $client->executeScript(
+            'return parseFloat(getComputedStyle(document.querySelector("main")).rowGap) || 0;',
+        );
+        if (!is_numeric($rowGap)) {
+            self::fail('the row gap of main did not come back as a number');
+        }
+        $expected = (float) $rowGap;
+        self::assertGreaterThan(0.0, $expected, 'main declares a row gap');
+
+        /** @var list<array{name: string, top: float, bottom: float}> $sections */
+        $sections = $client->executeScript(<<<'JS'
+            const main = document.querySelector('main');
+            // A Live Component inserts one root div between main and the sections it holds: flatten it,
+            // so the measure follows what the reader sees and not the component boundary.
+            const sections = [...main.children].flatMap(
+                (el) => (el.hasAttribute('data-live-name-value') || el.hasAttribute('data-live-id') ? [...el.children] : [el])
+            );
+            return sections
+                .map((el) => ({ el, box: el.getBoundingClientRect() }))
+                .filter(({ box }) => box.height > 0)
+                .map(({ el, box }) => ({
+                    name: el.tagName.toLowerCase() + (el.className ? '.' + String(el.className).trim().split(/\s+/).join('.') : ''),
+                    top: box.top,
+                    bottom: box.bottom,
+                }));
+            JS);
+
+        self::assertGreaterThan(2, count($sections), 'the sheet shows several sections');
+
+        $tight = [];
+        for ($i = 1, $n = count($sections); $i < $n; ++$i) {
+            $gap = $sections[$i]['top'] - $sections[$i - 1]['bottom'];
+            if ($gap < $expected - 1.0) {
+                $tight[] = sprintf('%s → %s : %.1f px', $sections[$i - 1]['name'], $sections[$i]['name'], $gap);
+            }
+        }
+
+        self::assertSame([], $tight, sprintf('every section is spaced by at least %.0f px, but: %s', $expected, implode(' | ', $tight)));
+    }
+
+    /**
+     * US-023, scenario "Deux colonnes inegales": the alerts take about two thirds of the width
+     * and the weekly actions about one third. Nothing measured it until the closure of sprint 4,
+     * although the story carried it as an acceptance criterion: this class only ever looked at
+     * the project sheet.
+     */
+    public function testTheHomeLaysTheAlertsOnTwoThirdsAndTheActionsOnOneThird(): void
+    {
+        $client = $this->signedIn(self::WIDE);
+        $client->waitFor('[data-region="alertes"]');
+
+        $alerts = $this->boxes($client, '[data-region="alertes"]', 'width');
+        $actions = $this->boxes($client, '[data-region="a-faire"]', 'width');
+
+        self::assertCount(1, $alerts, 'the home shows one alerts region');
+        self::assertCount(1, $actions, 'the home shows one actions region');
+        self::assertGreaterThan(0.0, $actions[0], 'the actions region has a width');
+
+        $ratio = $alerts[0] / $actions[0];
+        self::assertGreaterThan(
+            1.8,
+            $ratio,
+            sprintf('the alerts take about twice the actions, but %.0f px against %.0f px is %.2f', $alerts[0], $actions[0], $ratio),
+        );
+        self::assertLessThan(
+            2.2,
+            $ratio,
+            sprintf('the alerts take about twice the actions, but %.0f px against %.0f px is %.2f', $alerts[0], $actions[0], $ratio),
+        );
+    }
+
+    /** @return list<float> */
     private function boxes(Client $client, string $selector, string $edge): array
     {
         $values = $client->executeScript(sprintf(

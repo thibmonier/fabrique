@@ -84,7 +84,7 @@ phases:
       - "ADR-09 : accepté pour le prototype ; comparaison des bibliothèques CSS rouverte pour la v0"
   implementation:
     status: in_progress
-    current_sprint: "sprint-3-portefeuille_et_saisie"
+    current_sprint: "sprint-4-grille_et_graphiques"
     sprint_ready_gate:
       run_at: "2026-12-24T10:06:30Z"
       score: "100/100"
@@ -106,18 +106,51 @@ phases:
         tasks: "37/37"
         merged: "PR #2, puis les correctifs de maquette par la PR #3"
       sprint-3-portefeuille_et_saisie:
-        status: in_progress
-        points: "23/24 engagés"
-        tasks: "0/30 terminées"
-        hours_estimated: 82
-        branch: chore/sprint-3-start
-        pull_request: "#6, brouillon"
+        status: done
+        merged: "PR #7, squash 33ce317, fusionnée le 2026-12-26T13:53:45Z"
+        points: "23/23"
+        tasks: "30/30"
+        audit:
+          run_at: "2026-12-26T12:04:00Z"
+          score: "92/100"
+          report: project-management/sprints/sprint-3-portefeuille_et_saisie/audit.md
+        ceremonies:
+          review: project-management/sprints/sprint-3-portefeuille_et_saisie/sprint-review.md
+          retro: project-management/sprints/sprint-3-portefeuille_et_saisie/sprint-retro.md
         note: >-
-          Démarré et décomposé. Les 25 scénarios d'acceptation des cinq stories
-          sont couverts par au moins une tâche, et la CI le vérifie désormais
-          (scripts/ci/check-task-coverage.php). L'implémentation attend que la
-          PR #6 soit fusionnée : une branche partie de main n'aurait aucune
-          tâche à exécuter.
+          Livré, mesuré et fusionné. Quatre écrans sont nés sans maquette : la
+          règle « maquette avant code » du Product Owner et les 48 écarts
+          relevés en sont la conséquence, reconvergés par 98f22bf.
+      sprint-4-grille_et_graphiques:
+        status: done
+        merged: "PR #8, squash 0fb2d1d, fusionnée le 2026-12-27T08:37:28Z"
+        points: "24/24"
+        tasks: "26/27"
+        carried_over: "TASK-129, le contrôle de composition en intégration continue"
+        audits:
+          a11y: project-management/sprints/sprint-4-grille_et_graphiques/audit-a11y.md
+          ux: project-management/sprints/sprint-4-grille_et_graphiques/audit-ux.md
+          ui: project-management/sprints/sprint-4-grille_et_graphiques/audit-ui.md
+          technique: project-management/sprints/sprint-4-grille_et_graphiques/audit.md
+          docker: project-management/sprints/sprint-4-grille_et_graphiques/audit-docker.md
+        scores:
+          a11y: "84/100"
+          ux: "60/100"
+          ui: "45/100 sur la grille du sprint 4, 61 sur celle du sprint 3"
+          technique: "86/100"
+          docker: "60/100"
+        ceremonies:
+          review: project-management/sprints/sprint-4-grille_et_graphiques/sprint-review.md
+          retro: project-management/sprints/sprint-4-grille_et_graphiques/sprint-retro.md
+        note: >-
+          Objectif non atteint : l'accueil du chef et les graphiques de la fiche
+          se lisent d'un coup d'œil, la fidélité reste basse ailleurs. Cinq
+          bloquants, deux corrigés après la fusion (l'espacement des sections de
+          la fiche, l'image de production qui ne démarrait pas depuis un dépôt
+          propre), trois ouverts : deux règles de calcul hors de src/Pilotage,
+          ADR-06 contre le SVG serveur livré, le lot en texte libre. Dix écarts
+          attendent l'arbitrage du Product Owner. La CI n'aurait vu aucun des
+          cinq.
       sprint-2-statuts_et_explication:
         status: done
         merged: "PR #5, squash 3d5d7a7, fusionnée le 2026-12-26T07:55:19Z"
@@ -146,5 +179,8 @@ sources_of_truth:
   - docs/04-design-system.md
   - docs/05-architecture.md
 
-next_action: "Sprint 4 pret : lancer l'implementation, la grille (US-035) en premier"
-next_command: "/bear-workflow:auto-sprint 4"
+next_action: >-
+  Sprint 4 clos. Avant toute nouvelle story : TASK-129 (contrôle de composition
+  en CI), l'arbitrage des dix écarts de la revue et des trois bloquants ouverts,
+  puis la planification du sprint 5.
+next_command: "/bear-workflow:start 5"

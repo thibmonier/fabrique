@@ -12,7 +12,9 @@ Doctrine ORM, Messenger and Scheduler, Twig with Stimulus and Live Components
 
 **Quality**: PHPStan at its maximum level with no baseline, PER-CS 3.0 style,
 module dependency check, 90% branch coverage on calculation code, 85% on access control and 90% line
-coverage elsewhere
+coverage elsewhere. The three coverage thresholds are measured on `main` and once a
+day, never on a pull request: a pull request runs the suite bare. Product owner's
+decision of 27/12/2026, and what it exposes, in `docs/05-architecture.md`.
 
 These versions date from December 2026. Check them before freezing
 `composer.json`.

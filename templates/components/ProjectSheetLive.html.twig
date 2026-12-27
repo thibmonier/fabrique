@@ -2,7 +2,9 @@
 {# Every figure arrives calculated and formatted by ProjectSheetService: this template only lays it out (US-010). #}
 {% set sheet = this.sheet %}
 {% set project = sheet.project %}
-<div {{ attributes }}>
+{# The root of a Live Component sits between main and the sections, so main's gap cannot reach
+   them: the root carries the same column and gap (US-035, écart d'espacement du 27/12/2026). #}
+<div {{ attributes.defaults({ class: 'sections' }) }}>
 
 <div class="page-head">
     <div>
