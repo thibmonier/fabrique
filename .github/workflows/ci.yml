@@ -7,14 +7,21 @@ on:
   # Lets anyone re-run the checks on a branch without pushing an empty commit, which
   # GitHub otherwise makes the only way to ask for a run again.
   workflow_dispatch:
+  # For `coverage` only. A GitHub schedule always runs on the default branch, so this
+  # measures main and never an open pull request: docs/05, "Ou la couverture est mesuree".
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
 
 jobs:
   quality:
-    name: Qualité, tests, couverture, OpenAPI
+    name: Qualité, tests, OpenAPI
     runs-on: ubuntu-latest
+    # A scheduled run exists for `coverage` alone: this job already ran on the commit when
+    # it was pushed, and running it again every night would buy nothing.
+    if: github.event_name != 'schedule'
     env:
       # Every PHP command runs in the project image, never on the runner's own PHP.
       # Tests and coverage use the CLI SAPI: pcov and Xdebug are not supported inside FrankenPHP.
@@ -77,19 +84,12 @@ jobs:
       - name: Browser available for Panther
         run: $RUN sh -c 'chromium --version && chromedriver --version'
 
-      - name: Tests and coverage (Xdebug, CLI SAPI)
-        run: |
-          $RUN php -d memory_limit=2G -d zend_extension=xdebug -d xdebug.mode=coverage \
-            bin/phpunit --coverage-text --coverage-clover var/coverage/clover.xml --coverage-php var/coverage/coverage.php
-
-      - name: Line coverage threshold (90 %)
-        run: $RUN php scripts/ci/check-line-coverage.php var/coverage/clover.xml 90
-
-      - name: Branch coverage threshold on calculation code (90 %, src/Pilotage)
-        run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Pilotage 90
-
-      - name: Branch coverage threshold on access control (85 %, src/Acces)
-        run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Acces 85
+      # The suite, bare: no Xdebug, no --coverage-*. phpunit.xml.dist keeps
+      # pathCoverage="true", which PHPUnit reads only when a coverage report is asked for,
+      # so the configuration needs no branch of its own. The three thresholds moved to the
+      # `coverage` job below. Product owner's decision of 27/12/2026, docs/05.
+      - name: Tests (CLI SAPI, no coverage)
+        run: $RUN php -d memory_limit=2G bin/phpunit
 
       # docs/openapi.yaml is the committed contract. The step regenerates it from the code and fails,
       # with the diff and the command that fixes it, when the two differ.
@@ -108,9 +108,74 @@ jobs:
       - name: Every screen-bearing story names a mockup that exists
         run: $RUN php scripts/ci/check-mockup-coverage.php
 
+  coverage:
+    name: Couverture, mesurée après coup
+    runs-on: ubuntu-latest
+    # On main after a merge, and once a day. Never on a pull request: the coverage step
+    # carried 98 % of the run (4 736 s of 4 837 s), one test alone 2 175 s of it against
+    # 0.5 s bare. Product owner's decision of 27/12/2026: the three thresholds are a finding
+    # after the fact, not a merge gate. What that exposes is written in docs/05.
+    if: github.event_name == 'push' || github.event_name == 'schedule'
+    env:
+      # Same image, same variables, same throwaway database as `quality`: the measure has to
+      # run the suite the pull request ran, only instrumented.
+      COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ github.token }}"}}'
+      RUN: docker run --rm --network ci -e APP_ENV=test -e COMPOSER_AUTH -e APP_DEBUG=1 -e APP_SECRET=ci-only-not-a-secret -e DATABASE_URL=postgresql://app@database:5432/app?serverVersion=18 -v ${{ github.workspace }}:/app -w /app fabrique-dev
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: Build the project image
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          target: dev
+          load: true
+          tags: fabrique-dev
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Start PostgreSQL (throwaway, trust auth on a private network)
+        run: |
+          docker network create ci
+          docker run -d --name database --network ci -e POSTGRES_USER=app -e POSTGRES_DB=app -e POSTGRES_HOST_AUTH_METHOD=trust postgres:18-alpine
+          until docker exec database pg_isready -U app -d app; do sleep 1; done
+
+      - name: Install dependencies
+        run: $RUN composer install --no-interaction --prefer-dist
+
+      - name: Create the test schema
+        run: |
+          $RUN php bin/console doctrine:database:create --if-not-exists
+          $RUN php bin/console doctrine:migrations:migrate --no-interaction
+
+      # The suite includes the Panther tests, so the browser has to be there here too.
+      - name: Browser available for Panther
+        run: $RUN sh -c 'chromium --version && chromedriver --version'
+
+      # pathCoverage="true" lives in phpunit.xml.dist and is read only because a coverage
+      # report is asked for here. Hours, not minutes: that is the whole reason this job is
+      # not on the pull request path.
+      - name: Tests and coverage (Xdebug, CLI SAPI)
+        timeout-minutes: 180
+        run: |
+          $RUN php -d memory_limit=2G -d zend_extension=xdebug -d xdebug.mode=coverage \
+            bin/phpunit --coverage-text --coverage-clover var/coverage/clover.xml --coverage-php var/coverage/coverage.php
+
+      - name: Line coverage threshold (90 %)
+        run: $RUN php scripts/ci/check-line-coverage.php var/coverage/clover.xml 90
+
+      - name: Branch coverage threshold on calculation code (90 %, src/Pilotage)
+        run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Pilotage 90
+
+      - name: Branch coverage threshold on access control (85 %, src/Acces)
+        run: $RUN php scripts/ci/check-branch-coverage.php var/coverage/coverage.php src/Acces 85
+
   production-image:
     name: Image de production, depuis un dépôt propre
     runs-on: ubuntu-latest
+    if: github.event_name != 'schedule'
     # Parallel with `quality` on purpose: it costs no wall-clock time on a run the test step
     # dominates. US-038 should make it conditional on the changed paths, not unconditional.
     steps:

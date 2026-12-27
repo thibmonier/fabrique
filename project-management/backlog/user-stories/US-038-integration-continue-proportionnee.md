@@ -30,6 +30,36 @@ La cause n'est pas une anomalie : la couverture de branches sous Xdebug porte su
 dont une cinquantaine pilotent un vrai navigateur. Le coût est le prix de garanties que le projet a
 choisies — il n'est pas question de les retirer, mais de ne pas les payer quand elles ne prouvent rien.
 
+### Première part livrée le 27/12/2026 : la couverture sort du chemin des pull requests
+
+Le Product Owner a tranché le premier levier, avant que la story soit planifiée, parce que la
+couverture de chemins bloquait le travail courant. L'audit technique a établi où va le temps :
+
+| Mesure | Valeur |
+| --- | --- |
+| Part de l'étape « tests et couverture » dans la durée totale | **98 %** — 4 736 s sur 4 837 |
+| `StatusAccessTest::…DirectorSeesTheStatusOfEveryProjectOnBothChannels` sous couverture de chemins | **2 175 s** |
+| Le même test sans couverture | **0,5 s** |
+| Le même test avec la seule couverture de lignes | **7,2 s** |
+| Part des soixante tests de navigateur | **3,4 %** |
+
+Ce qui a changé dans `.github/workflows/ci.yml` :
+
+- Le job `quality` exécute la suite **nue** — `php -d memory_limit=2G bin/phpunit`, sans Xdebug ni
+  `--coverage-*`. `pathCoverage="true"` reste dans `phpunit.xml.dist`, que PHPUnit ne lit que
+  lorsqu'une couverture est demandée : la configuration n'a pas de variante.
+- Un job `coverage` refait la même suite instrumentée, sur `push` vers `main` et sur un `schedule:`
+  quotidien, puis applique les trois seuils inchangés.
+- `quality` et `production-image` sautent les exécutions planifiées : la nuit ne mesure que la
+  couverture.
+
+Ce que cela expose est inscrit dans `docs/05-architecture.md` : les trois seuils cessent d'être une
+porte de fusion. Une *pull request* qui fait tomber la couverture sous son seuil est fusionnable, et
+la chute se découvre sur `main`, au plus tard le lendemain.
+
+Reste donc à faire, pour cette story : **la détection de périmètre** — une modification purement
+documentaire ne doit pas payer la suite entière — et **la parallélisation** du reste.
+
 Questions ouvertes, à trancher avec le Product Owner :
 
 - Quel plafond de durée vise-t-on pour un changement de code complet ? 20 minutes, 30 ?
