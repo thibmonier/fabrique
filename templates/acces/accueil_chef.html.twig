@@ -2,9 +2,80 @@
 
 {% block title %}Accueil du chef de projet – Pilotage de projets{% endblock %}
 
+{# US-023. Reference: design/maquettes/accueil-chef-de-projet.html (+ -sombre). Every sentence, value and
+   threshold arrives worded by HomeAlertsService, WeeklyTodoService and HomeFiguresService, the services the
+   API also reads: this template lays them out and decides nothing. The mockup's curves are absent on purpose
+   (docs/04, "Écarts connus"). The rows reuse `.page-head` (a wrapping flex row, text left and action right)
+   because this story may not touch assets/styles/app.css. #}
 {% block body %}
-<h1>Accueil du chef de projet</h1>
-<p class="muted">Vos projets uniquement : les totaux ci-dessous portent sur ces projets.</p>
+<div class="page-head">
+    <div>
+        <h1>{{ alerts.headline }}</h1>
+        <p class="muted">{{ alerts.on|date('d/m/Y') }} · semaine {{ alerts.on|date('W')|number_format(0) }}</p>
+    </div>
+</div>
+
+<div class="split">
+    <section class="card" data-region="alertes" aria-labelledby="alertes">
+        <h2 id="alertes">Alertes</h2>
+        <p class="hint">Classées par gravité, puis par ancienneté</p>
+        {% if alerts.shown is empty %}
+            <p class="empty" data-alerts-empty>
+                {% if alerts.projectCount == 0 %}
+                    Aucun projet ne vous est attribué : il n’y a rien à surveiller pour le moment.
+                {% else %}
+                    Aucune alerte : vos {{ alerts.projectCount }} projets sont sous contrôle au {{ alerts.on|date('d/m/Y') }}.
+                {% endif %}
+            </p>
+        {% else %}
+            <ul class="plain">
+            {% for alert in alerts.shown %}
+                <li class="page-head" data-alert data-project="{{ alert.projectId }}">
+                    <div>
+                        <span class="pill pill-{{ alert.status.value }}" data-severity>{{ alert.word }}</span>
+                        <strong data-project-name>{{ alert.projectName }}</strong>
+                        <p data-finding>{{ alert.finding }}</p>
+                        <p class="hint"><span data-rule>{{ alert.rule }}</span> · <span data-threshold>{{ alert.thresholdLine }}</span></p>
+                    </div>
+                    <a href="{{ alert.actionPath }}" data-action>{{ alert.actionLabel }}<span class="sr-only"> : {{ alert.projectName }}</span></a>
+                </li>
+            {% endfor %}
+            </ul>
+            {% if alerts.hidden > 0 %}
+                <p data-more><a href="{{ path('app_projects') }}">Voir les {{ alerts.hidden }} autre{{ alerts.hidden > 1 ? 's' }} alerte{{ alerts.hidden > 1 ? 's' }} dans la liste des projets</a></p>
+            {% endif %}
+        {% endif %}
+    </section>
+
+    <section class="card" data-region="a-faire" aria-labelledby="a-faire">
+        <h2 id="a-faire">À faire cette semaine</h2>
+        {% if todo is empty %}
+            <p class="empty" data-todo-empty>Rien à faire cette semaine : aucun point hebdomadaire en retard sur vos projets.</p>
+        {% else %}
+            {# The first line is the one to start with: it carries the primary button, the others the secondary one. #}
+            <ul class="plain">
+            {% for item in todo %}
+                <li class="page-head" data-todo data-project="{{ item.projectId }}">
+                    <div>
+                        <strong>{{ item.title }}</strong>
+                        <p class="hint">{{ item.detail }}{% if item.dueOn %} · avant le {{ item.dueOn|date('d/m/Y') }}{% endif %}</p>
+                    </div>
+                    {# A GET form rather than a link: `.btn` sets its 44 px target on a button, not on an anchor. #}
+                    <form method="get" action="{{ item.actionPath }}">
+                        <button type="submit" class="btn {{ loop.first ? 'btn-primary' : 'btn-secondary' }}" data-action>{{ item.actionLabel }}<span class="sr-only"> : {{ item.projectName }}</span></button>
+                    </form>
+                </li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+    </section>
+</div>
+
+{% if home_figures %}
+<div class="figures" data-region="indicateurs">
+    {% for figure in home_figures.figures %}{{ include('components/_figure_card.html.twig') }}{% endfor %}
+</div>
+{% endif %}
 
 {{ include('acces/_projets.html.twig') }}
 {% endblock %}

@@ -18,8 +18,10 @@ final class PortfolioSearchTest extends AccesWebTestCase
 
         $crawler = $this->client->request('GET', '/accueil?q=intranet');
 
-        self::assertStringContainsString('Refonte intranet', $crawler->filter('main')->text());
-        self::assertStringNotContainsString('Portail adhérents', $crawler->filter('main')->text());
+        // The search narrows the list of projects. The alerts and figures above it (US-023) are the
+        // manager's whole watch-list: an alert about a project does not vanish because of a search.
+        self::assertStringContainsString('Refonte intranet', $crawler->filter('section[aria-labelledby="projets"]')->text());
+        self::assertStringNotContainsString('Portail adhérents', $crawler->filter('section[aria-labelledby="projets"]')->text());
     }
 
     public function testItAlsoMatchesTheClient(): void

@@ -27,11 +27,11 @@ le contenu a bougé.
 
 ## Critères de validation
 
-- [ ] Les six écrans portent la grille
-- [ ] Aucun test d'écran existant n'est modifié, et tous restent verts
-- [ ] `asset-map:compile` relancé, sinon le navigateur sert un hachage périmé
-- [ ] Clair et sombre vérifiés tous les deux
+- [x] Les six écrans portent la grille
+- [x] Aucun test d'écran existant n'est modifié, et tous restent verts
+- [x] `asset-map:compile` relancé, sinon le navigateur sert un hachage périmé
+- [x] Clair et sombre vérifiés tous les deux
 
 ## Scénarios d'acceptation couverts
 
-Une colonne en écran étroit · Deux colonnes inégales
+Une colonne en écran étroit

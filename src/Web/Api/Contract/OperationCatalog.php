@@ -77,6 +77,15 @@ final class OperationCatalog
                 'Identifiant du projet, par exemple `P001`.',
                 'Nom du lot, par exemple `Recette` ; un lot encore inconnu du projet est créé par sa première saisie.',
             ),
+            new OperationContract(
+                'get',
+                '/api/accueil/chef-de-projet',
+                Access::Session,
+                [401 => null],
+                'Accueil du chef de projet : alertes, actions de la semaine, indicateurs.',
+                'Une alerte par projet qui n\'est pas vert, classée par gravité puis par ancienneté, cinq au plus (`masquees` compte les autres, `liste` mène à la liste des projets). Chaque alerte porte sa règle, sa valeur, son seuil et l\'action qui la résout ; une alerte dont la règle n\'est pas lisible le dit (`regle` : « Règle non lisible », `critere` null) au lieu de disparaître. `a_faire` liste les points hebdomadaires à remplir ; une action sans date a une `echeance` null. `indicateurs` ne porte aucune courbe : l\'historique hebdomadaire qu\'elle demande n\'existe pas. Un chef de projet ne reçoit que ses projets.',
+                'accueil',
+            ),
             new OperationContract('get', '/api/couts-profils', Access::Director, [401 => null, 403 => null], 'Coût journalier par profil.', 'La donnée la plus sensible du prototype : réservée au directeur.', 'couts-profils'),
             new OperationContract(
                 'get',

@@ -78,6 +78,23 @@
   --chart-good: #2E8B5B;
 }
 
+/* Repères posés sur la surface de la PAGE (pastilles du staffing), pas sur celle d'un graphique.
+   En sombre, les jetons --chart-* restent ceux de la surface claire des graphiques (DES-03) : un
+   bleu pensé pour du blanc y mesurait 4,1:1 quand la bordure « absence » montait à 12,4:1, soit
+   la hiérarchie inversée (audit du 26/12/2026). Chaque thème a donc ses repères, mesurés dans le
+   navigateur : clair 4,4 / 3,1 / 1,5 et sombre 7,6 / 5,6 / 2,4, du ferme au provisoire à l'absence. */
+:root {
+  --mark-firm: var(--chart-1);
+  --mark-provisional: var(--chart-3);
+  --mark-absence: var(--chart-neutral);
+}
+
+:root[data-theme='dark'] {
+  --mark-firm: #7BA7F7;
+  --mark-provisional: #2F9E8A;
+  --mark-absence: #4A5079;
+}
+
 /* Option « graphiques sombres », active seulement avec le thème sombre */
 :root[data-theme='dark'][data-charts='dark'] {
   --chart-surface: #10132B;

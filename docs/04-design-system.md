@@ -76,7 +76,7 @@ du code déjà livré est un constat, et le dit.
 | Écran | Route | Maquette | Story |
 | --- | --- | --- | --- |
 | Connexion | `/connexion` | *aucune* | US-008 |
-| Accueil du chef de projet | `/accueil` | `accueil-chef-de-projet.html` + `-sombre` | US-023 |
+| Accueil du chef de projet | `/accueil` | `accueil-chef-de-projet.html` + `-sombre` (24/12). Régions attendues, dans l'ordre : le constat chiffré en titre (`3 alertes sur vos 4 projets`) ; **Alertes** (deux tiers, cinq au plus, chacune avec sa gravité en mot et en forme, son projet, son constat, sa règle et son seuil, et son lien d'action) ; **À faire cette semaine** (un tiers, une ligne par action avec son bouton, le premier en principal) ; la rangée de **quatre indicateurs** (dérive, marge à terminaison, facturé sur contrat, temps saisis) ; **Mes projets** | US-023 |
 | Accueil du directeur | `/accueil` | `accueil-directeur.html` | US-025 |
 | Liste des projets | `/projets` | **`dashboard-projets.html`** (24/12), tableau « Les 12 projets actifs » ; `liste-projets.html` + `-sombre` (26/12) | US-009 |
 | Fiche projet | `/projets/{id}` | **`fiche-projet.html`** + `-sombre` (24/12) | US-010, US-005, US-006, US-007 |
@@ -119,9 +119,16 @@ s'applique : la conception fonctionnelle tranche, et la maquette suit.
 | 26/12/2026 | Liste des projets | La colonne « Atterrissage » écrit « — j » pour une valeur non calculable, au lieu de « non calculable » | Mesuré par `ProjectListScreenTest`, marqué incomplet, à arbitrer |
 | 26/12/2026 | Les quatre écrans | Les contrastes sans texte ne sont pas testés (bordures de champs, WCAG 1.4.11), mesurés à 3,19:1 en clair par la maquette | Test à écrire |
 | 26/12/2026 | Liste des projets | Le code rend cinq colonnes là où la maquette validée en porte onze (écarts L3, L4, L5, L6, L11) | Spécifié dans PRJ-01 et US-009 ; page partielle acceptée, le reste est du travail de sprint 4 |
+| 26/12/2026 | Tous les écrans | La page empilait ses cartes sans composition, et une rangée de six cartes laissait 27 % de vide | **Clos le 26/12/2026** : grille unique, quatre cartes décidées (US-035) |
 | 26/12/2026 | Fiche projet | Le code rend six cartes sans Facturé ni Avancement, et ni graphiques, ni échéancier, ni notes, ni bouton de point (écarts R3, R4) | Spécifié dans US-010 ; morceaux portés par US-012, US-017, US-018, US-021 |
 | 26/12/2026 | Saisie du reste à faire | Le lot se saisit en texte libre, sans préremplissage ni total (écart R1) | Spécifié dans US-011 : liste fermée, prérempli, total. À coder |
 | 26/12/2026 | Échéancier | Le montant du contrat n'est pas affiché (écart E3) | Spécifié dans US-012. À coder |
+| 26/12/2026 | Accueil du chef de projet | Les quatre indicateurs n'ont pas leur mini-courbe : elle demande un historique hebdomadaire de l'atterrissage qui n'existe ni dans `docs/03` ni dans `historique_statuts` (même cause que l'écart L5 de la liste) | Aucune courbe tracée, aucun historique créé ; à reprendre quand l'historique sera spécifié |
+| 26/12/2026 | Accueil du chef de projet | « Faire compléter les temps », « Clore une action échue » et le « / 40 j » de « Temps saisis » ne se calculent pas : `docs/03` les déclare illustratifs et interdit de les développer. L'indicateur affiche les jours saisis, sans attendu ; « À faire cette semaine » ne liste que les points hebdomadaires | `docs/03` l'emporte sur la maquette et sur TASK-120 ; à arbitrer par le Product Owner |
+| 26/12/2026 | Accueil du chef de projet | La maquette liste deux points hebdomadaires à remplir pour Portail adhérents et Refonte intranet ; `docs/03` en laisse trois sans point (P006, P007, P011), aucun chez C01 : sur le jeu fictif, la colonne de C01 est vide | État vide écrit ; la maquette ne se reproduit pas à l'identique sur ces données |
+| 26/12/2026 | Accueil du chef de projet | « Facturé sur contrat » : la maquette écrit 379 600 € et 59 %, l'oracle additionne 379 550 € et `docs/02` demande une décimale (58,7 %) | Chiffres du calcul ; la maquette se corrige |
+| 26/12/2026 | Accueil du chef de projet | Le lien de la troisième alerte (dérive orange) est « Voir le projet » dans la maquette, « Revoir le reste à faire » pour la même règle en rouge ; le code lie la règle, pas la gravité. La règle est nommée dans la sous-ligne, ce que la maquette ne montre pas (US-023 l'exige) | Lien par règle ; à confirmer par le Product Owner |
+| 26/12/2026 | Accueil du chef de projet | « Commencer » (point hebdomadaire) mène à la fiche du projet : l'écran de point (`point-hebdomadaire.html`) n'existe pas encore | À relier à US-018 |
 | 26/12/2026 | Liste des projets | « Marge finale » (maquette validée) contre « Marge à terminaison » (`docs/02`) | **Contradiction signalée, non tranchée** : la règle 3 du CLAUDE.md donne la spécification gagnante, le Product Owner n'a pas confirmé |
 | 26/12/2026 | Échéancier, staffing | Les en-têtes nom + pastille + méta sont transposés de l'en-tête de `fiche-projet.html` ; aucune maquette validée ne porte ces écrans | Motif adopté pour tout sous-écran d'un projet |
 | 26/12/2026 | Staffing | Aucun test d'état vide ni de rôle directeur | Test à écrire |
@@ -177,6 +184,39 @@ libellé ou une forme.
 | Orange | À surveiller | Triangle | Seuil d'attention franchi |
 | Vert | Sous contrôle | Rond | Aucun seuil franchi |
 
+## Composition
+
+Une page se compose de régions, pas d'une pile verticale. Trois règles, déclarées une
+seule fois dans la feuille de style et partagées par tous les écrans.
+
+| Règle | Valeur | Pourquoi |
+| --- | --- | --- |
+| Rangée d'indicateurs | Colonnes de 220 px au minimum, qui remplissent la largeur | Quatre cartes tiennent sur une ligne pleine ; trois aussi, sans trou à droite |
+| Carte à hauteur de contenu | `align-items: start` | Sans lui, la grille étire chaque carte à la plus haute de sa rangée : 27 % de vide mesuré le 26/12/2026 |
+| Deux tiers / un tiers | `2fr` et `1fr`, repli en une colonne sous 1100 px | La découpe des maquettes validées le 24/12/2026 |
+
+Une carte d'indicateur seule est bornée à 360 px : un chiffre unique étalé sur toute la
+largeur se lit comme une erreur, pas comme une emphase. Sous 640 px, la rangée passe à une
+colonne et aucune page ne défile latéralement, tableaux exceptés.
+
+Les classes `figures`, `kpis`, `billing-figures` partagent la même déclaration : une
+composition se change à un seul endroit, comme une règle de calcul.
+
+## Titres : constat ou description
+
+**Un titre de page et un titre de graphique énoncent un constat**, chiffré quand il y a un
+chiffre : « Il manque 23 j de staffing sur 8 semaines », « 3 alertes sur vos 4 projets ».
+Un écran sans rien à signaler le dit tout de même : « Aucune échéance en retard ». Le
+chiffre vient du calcul, jamais d'un texte figé.
+
+**Un titre de carte posée sur un tableau reste descriptif** : « Mes projets (12) », « Les
+12 projets actifs ». Il nomme ce que la carte contient ; le constat est déjà en haut de la
+page et ne se répète pas.
+
+Cette distinction manquait le 26/12/2026, et son absence a produit le même jour deux
+corrections opposées : des titres-constats retirés de cartes de tableau, et des titres de
+page laissés à l'état d'étiquette.
+
 ## Typographie et espacements
 
 La police est **Plus Jakarta Sans**, celle des maquettes, hébergée par le projet
@@ -220,6 +260,10 @@ texte accompagne le fichier.
 - Valeur exacte au survol et au clavier.
 - Tableau des données accessible depuis chaque graphique.
 - Dans le thème sombre, les graphiques gardent leur fond clair par défaut (DES-03).
+- Un graphique est écrit par le serveur en SVG inline, sans script ni bibliothèque. Son titre énonce un constat chiffré par le calcul, son `aria-label` le répète avec les chiffres, et un tableau « Voir les données du graphique » donne les mêmes valeurs en texte (US-036).
+- Sans donnée à tracer, la carte reste, dit pourquoi et ce qui fera apparaître le graphique.
+- La courbe de consommation s'arrête à la date de référence : la maquette prolonge le consommé jusqu'à l'atterrissage à une date de fin qu'aucune donnée ne porte. Question ouverte de US-036 pour le Product Owner.
+- Les pastilles du staffing, posées sur la surface de la page, lisent les jetons `--mark-*` : un jeu par thème, mesuré dans le navigateur (3:1 au moins pour le ferme et le provisoire, même ordre de contraste en clair et en sombre).
 
 ## Accessibilité
 

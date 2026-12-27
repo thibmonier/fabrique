@@ -24,11 +24,11 @@ rouvre la dérive que ce sprint ferme.
 
 ## Critères de validation
 
-- [ ] La rangée d'indicateurs ne laisse pas de carte orpheline étirée
-- [ ] Une carte s'arrête à la hauteur de son contenu
-- [ ] Aucune nouvelle dépendance : ni Node, ni bibliothèque, ni étape de construction
-- [ ] Les règles remplacées sont retirées, pas doublées
+- [x] La rangée d'indicateurs ne laisse pas de carte orpheline étirée
+- [x] Une carte s'arrête à la hauteur de son contenu
+- [x] Aucune nouvelle dépendance : ni Node, ni bibliothèque, ni étape de construction
+- [x] Les règles remplacées sont retirées, pas doublées
 
 ## Scénarios d'acceptation couverts
 
-Une rangée d'indicateurs sans trou · Deux colonnes inégales · Une carte d'indicateur isolée
+Une rangée d'indicateurs sans trou · Une carte d'indicateur isolée

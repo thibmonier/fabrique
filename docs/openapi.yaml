@@ -8,6 +8,56 @@ servers:
     url: /
     description: ''
 paths:
+  /api/accueil/chef-de-projet:
+    get:
+      operationId: api_accueilchef-de-projet_get
+      tags:
+        - Accueil
+      responses:
+        '200':
+          description: 'Accueil resource'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accueil'
+              example:
+                id: chef-de-projet
+                titre: '3 alertes sur vos 4 projets'
+                date_reference: '2027-01-18'
+                nombre_projets: 4
+                alertes:
+                  total: 3
+                  masquees: 0
+                  liste: /projets
+                  membres: [{ projet_id: P001, projet: 'Portail adhérents', gravite: rouge, libelle: Critique, critere: derive, regle: Dérive, constat: 'Atterrissage à 360 jours pour 320 vendus, soit +12,5 %.', valeur: 12.5, seuil: 10, unite: '%', seuil_texte: 'Seuil critique : 10 % · dépassé cette semaine', depuis: '2027-01-18', action: { libelle: 'Revoir le reste à faire', chemin: '/projets/P001#reste-saisie' } }, { projet_id: P002, projet: 'Refonte intranet', gravite: orange, libelle: 'À surveiller', critere: derive, regle: Dérive, constat: 'Atterrissage à 190 jours pour 180 vendus, soit +5,6 %.', valeur: 5.56, seuil: 5, unite: '%', seuil_texte: 'Seuil : 5 % · dépassé cette semaine', depuis: '2027-01-18', action: { libelle: 'Revoir le reste à faire', chemin: '/projets/P002#reste-saisie' } }, { projet_id: P004, projet: 'TMA catalogue', gravite: orange, libelle: 'À surveiller', critere: echeance_non_facturee, regle: 'Échéance non facturée', constat: "Échéance de 14 400\_€ à facturer depuis 8 jours.", valeur: 8, seuil: 5, unite: jours, seuil_texte: 'Seuil : 5 jours de retard · dépassé cette semaine', depuis: '2027-01-18', action: { libelle: 'Voir l’échéancier', chemin: /echeancier/P004 } }]
+                a_faire: []
+                indicateurs:
+                  - { cle: derive, libelle: 'Dérive de mes projets', valeur: '+4,5 %', sous_ligne: '1 087 jours à terminaison pour 1 040 vendus' }
+                  - { cle: marge, libelle: 'Marge à terminaison', valeur: '31,1 %', sous_ligne: 'Vendue à 34,0 % · écart de −3,0 points' }
+                  - { cle: facture, libelle: 'Facturé sur contrat', valeur: '58,7 %', sous_ligne: "379 550\_€ sur 646 400\_€" }
+                  - { cle: temps, libelle: 'Temps saisis, semaine 2', valeur: '38 j', sous_ligne: 'Les jours attendus ne figurent pas dans les données : aucun manque n’est calculé' }
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Accueil.jsonld'
+        '401':
+          description: 'Aucune session ouverte, ou identifiants invalides.'
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Probleme'
+              example:
+                type: /erreurs/identifiants-invalides
+                title: 'Authentification requise'
+                status: 401
+      summary: 'Accueil du chef de projet : alertes, actions de la semaine, indicateurs.'
+      description: |-
+        Une alerte par projet qui n'est pas vert, classée par gravité puis par ancienneté, cinq au plus (`masquees` compte les autres, `liste` mène à la liste des projets). Chaque alerte porte sa règle, sa valeur, son seuil et l'action qui la résout ; une alerte dont la règle n'est pas lisible le dit (`regle` : « Règle non lisible », `critere` null) au lieu de disparaître. `a_faire` liste les points hebdomadaires à remplir ; une action sans date a une `echeance` null. `indicateurs` ne porte aucune courbe : l'historique hebdomadaire qu'elle demande n'existe pas. Un chef de projet ne reçoit que ses projets.
+
+        Authentification : session ouverte par `POST /api/login` (cookie `PHPSESSID`). Sans session : 401.
+      parameters: []
+      security:
+        -
+          session: []
   /api/anomalies:
     get:
       operationId: api_anomalies_get
@@ -1057,6 +1107,52 @@ paths:
           session: []
 components:
   schemas:
+    Accueil:
+      type: object
+      description: "L'accueil du chef de projet : alertes classées, actions de la semaine et indicateurs. Un chef de projet ne reçoit que ses projets."
+      properties:
+        id:
+          type: string
+        titre:
+          type: string
+        date_reference:
+          type: string
+        nombre_projets:
+          type: integer
+        alertes:
+          type: array
+          items: {}
+        a_faire:
+          type: array
+          items: {}
+        indicateurs:
+          type: array
+          items: {}
+    Accueil.jsonld:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              type: string
+            titre:
+              type: string
+            date_reference:
+              type: string
+            nombre_projets:
+              type: integer
+            alertes:
+              type: array
+              items: {}
+            a_faire:
+              type: array
+              items: {}
+            indicateurs:
+              type: array
+              items: {}
+      description: "L'accueil du chef de projet : alertes classées, actions de la semaine et indicateurs. Un chef de projet ne reçoit que ses projets."
     Anomalies:
       type: object
       description: "Les anomalies d'un import : type, niveau, ligne ou clé, et message qui nomme la donnée à corriger."
@@ -1837,6 +1933,12 @@ tags:
       GET /api/couts/total (NFR-006). Σ jours × coût du profil over the visible projects, narrowed by
       the filters. When the filtered total would reveal one person's cost, `montant` is null,
       `masque` is true and `motif` says why.
+  -
+    name: Accueil
+    description: |-
+      GET /api/accueil/chef-de-projet. The same alerts, actions and figures as the home screen, for the
+      same scope: both read HomeAlertsService, WeeklyTodoService and HomeFiguresService, which apply
+      the actor's rights before anything else (CLAUDE.md rule 5).
   -
     name: Logout
     description: 'POST /api/logout: ends the session on the server side (api.md, "Authentification").'

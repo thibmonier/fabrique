@@ -54,6 +54,10 @@ final class MarginDetailMaskingTest extends AccesWebTestCase
         self::assertNotEmpty($days[1], 'the page shows day counts, so the check is not empty');
         foreach ($euros[1] as $amount) {
             foreach ($days[1] as $count) {
+                // The staffing chart prints "0 j provisoires" (US-036): a zero count divides nothing.
+                if (0.0 === $this->number($count)) {
+                    continue;
+                }
                 $ratio = $this->number($amount) / $this->number($count);
                 self::assertNotEquals(410.0, round(abs($ratio), 2), "$amount € ÷ $count j gives the daily cost");
             }

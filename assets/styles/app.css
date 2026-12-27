@@ -69,7 +69,16 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 /* Project sheet (US-010) */
 .page-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 14px 24px; }
 .page-head p { margin: 0; }
-.figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap-cards); }
+/* La composition, en un seul endroit (US-035). Une rangee d'indicateurs a nombre fixe de
+   colonnes : quatre cartes y tiennent sur une ligne pleine, et une carte seule ne s'etire pas sur
+   toute la largeur. `align-items: start` arrete chaque carte a son contenu : sans lui, la grille
+   l'etire a la plus haute de sa rangee et laisse le vide mesure a 27 % le 26/12/2026. */
+.figures, .kpis, .billing-figures, .figures-secondaires { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap-cards); align-items: start; }
+/* Une carte seule ne s'etire pas sur toute la largeur : un chiffre unique etale sur 1160 px se
+   lit comme une erreur, pas comme une emphase. */
+.figures > :only-child, .kpis > :only-child, .billing-figures > :only-child, .figures-secondaires > :only-child { max-width: 360px; }
+/* Deux tiers / un tiers, comme les maquettes validees le 24/12/2026. */
+.split { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--gap-cards); align-items: start; }
 .figure { min-width: 0; padding: 18px; }
 .figure p { margin: 0; }
 .figure .figure-label { margin: 0; font-size: 13px; font-weight: 600; color: var(--color-text-muted); }
@@ -115,7 +124,6 @@ tfoot th, tfoot td { font-weight: 700; border-bottom: 0; }
 .num-negative, .figure-value.num-negative { color: var(--color-critical); }
 
 /* Import screens, moved out of their own inline stylesheet so both sections share one frame. */
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--gap-cards); }
 .kpi-value { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .hint { color: var(--color-text-muted); font-size: 12.5px; margin: 4px 0 0; }
 .empty { color: var(--color-text-muted); margin: 0; }
@@ -125,7 +133,9 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 .message.warning { background: var(--color-warning-soft); color: var(--color-warning); border-color: var(--color-warning); }
 .message.ok { background: var(--color-good-soft); color: var(--color-good); border-color: var(--color-good); }
 .message ul { margin: 0; padding-left: 18px; }
+@media (max-width: 1100px) { .split { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) { .nav { flex-basis: 100%; padding: 12px 16px; } main { padding: 20px 16px; } .search input { min-width: 0; } }
+
 .chip-warning { background: var(--color-warning-soft); color: var(--color-warning); border-color: var(--color-warning); }
 .chip-critical { background: var(--color-critical-soft); color: var(--color-critical); border-color: var(--color-critical); }
 .icone { flex: none; }
@@ -161,7 +171,7 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 .billing h2 { margin-top: 0; }
 .billing-alert { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 12px; }
 .billing-alert p { margin: 0; font-weight: 600; }
-.billing-figures { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--gap-cards); margin: 0 0 12px; }
+.billing-figures { margin: 0 0 12px; }
 .billing-figures dt { color: var(--color-text-muted); font-size: 12.5px; }
 .billing-figures dd { margin: 0; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .billing tbody th[scope='row'] { font-weight: 600; }
@@ -173,9 +183,9 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 .staffing td { vertical-align: top; }
 /* Three marks that do not rely on hue: the word, the border style and the hatch (docs/04, "la couleur n'est jamais le seul signal"). The tints only echo them. */
 .staff-chip { display: block; margin: 0 0 4px; padding: 3px 8px; border-radius: var(--radius-chip); border: 2px solid var(--color-border); color: var(--color-text); font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.staff-firm { border-style: solid; border-color: var(--chart-1); background: var(--color-surface-alt); }
-.staff-provisional { border-style: dashed; border-color: var(--chart-3); background: repeating-linear-gradient(135deg, var(--color-surface) 0 5px, var(--color-border) 5px 7px); }
-.staff-absence { border-style: dotted; border-color: var(--chart-neutral); background: var(--color-surface); color: var(--color-text-muted); font-style: italic; font-weight: 500; }
+.staff-firm { border-style: solid; border-color: var(--mark-firm); background: var(--color-surface-alt); }
+.staff-provisional { border-style: dashed; border-color: var(--mark-provisional); background: repeating-linear-gradient(135deg, var(--color-surface) 0 5px, var(--color-border) 5px 7px); }
+.staff-absence { border-style: dotted; border-color: var(--mark-absence); background: var(--color-surface); color: var(--color-text-muted); font-style: italic; font-weight: 500; }
 .staff-legend .staff-chip { display: inline-block; margin: 0 6px 0 0; }
 
 /* US-011 — saisie du reste à faire */
@@ -192,3 +202,34 @@ select, input[type='file'] { width: 100%; max-width: 460px; min-height: var(--ta
 
 /* US-009 / L1 — la ligne entière ouvre la fiche : le curseur annonce ce que le survol promettait déjà. */
 .project-list tbody tr[data-href] { cursor: pointer; }
+
+/* Graphiques de la fiche (US-036) : SVG écrit par le serveur, couleurs des jetons --chart-* de theme.css. */
+.chart { background: var(--chart-surface); color: var(--chart-text); min-width: 0; }
+.chart h2 { margin: 0; font-size: 16px; line-height: 1.35; }
+.chart .chart-subtitle { margin: 3px 0 14px; font-size: 13px; color: var(--chart-text-muted); }
+.chart-svg { display: block; width: 100%; height: auto; font-family: inherit; }
+.chart-grid { stroke: var(--chart-grid); }
+.chart-axis { stroke: var(--chart-axis); }
+.chart-text { fill: var(--chart-text-muted); }
+.chart-label { fill: var(--chart-text); }
+.chart-s-consomme { stroke: var(--chart-1); }
+.chart-s-atterrissage { stroke: var(--chart-2); }
+.chart-s-vendu { stroke: var(--chart-text-muted); }
+.chart-key.chart-s-consomme { fill: var(--chart-1); }
+.chart-key.chart-s-atterrissage { fill: var(--chart-2); }
+.chart-key.chart-s-vendu { fill: var(--chart-text-muted); }
+.chart-dot { fill: var(--chart-1); stroke: var(--chart-surface); }
+.chart-dot.chart-s-atterrissage { fill: var(--chart-2); }
+.chart-data { margin-top: 12px; font-size: 13px; }
+.chart-data summary { cursor: pointer; min-height: 24px; color: var(--chart-text-muted); }
+.chart-data table { width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; }
+.chart-data th, .chart-data td { padding: 4px 8px; text-align: left; border-bottom: 1px solid var(--chart-grid); font-weight: 400; }
+.chart-data thead th { font-weight: 600; color: var(--chart-text-muted); }
+.chart-data .num { text-align: right; }
+.chart-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 8px; padding: 0; list-style: none; font-size: 12.5px; color: var(--chart-text-muted); }
+.chart-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.chart-swatch { display: inline-block; width: 14px; height: 10px; border-radius: 2px; }
+.chart-swatch-line { height: 3px; background: var(--chart-text); }
+.chart-f-ferme { fill: var(--chart-1); background: var(--chart-1); }
+.chart-f-provisoire { fill: var(--chart-3); background: var(--chart-3); }
+.chart-need { stroke: var(--chart-text); }

@@ -557,31 +557,39 @@ stories:
         note: "Story created"
   US-023:
     title: "Accueil du chef de projet : alertes classées et expliquées"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-004"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list: [TASK-117, TASK-118, TASK-119, TASK-120, TASK-121, TASK-122, TASK-123, TASK-124]
       status:
-        TASK-117: to-do
-        TASK-118: to-do
-        TASK-119: to-do
-        TASK-120: to-do
-        TASK-121: to-do
-        TASK-122: to-do
-        TASK-123: to-do
-        TASK-124: to-do
+        TASK-117: done
+        TASK-118: done
+        TASK-119: done
+        TASK-120: done
+        TASK-121: done
+        TASK-122: done
+        TASK-123: done
+        TASK-124: done
     acceptance_criteria:
       total: 5
-      validated: 0
+      validated: 5
     blocked_reason: null
     history:
       - from: "none"
         to: "backlog"
         at: "2026-12-24T09:11:23Z"
         note: "Story created"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-26T23:29:28Z"
+        note: "Wave 3 of sprint 4"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-26T23:29:28Z"
+        note: "Home screen rebuilt on its validated mockup: alerts, weekly actions, four figures"
   US-024:
     title: "Page utile sans alerte"
     status: backlog
@@ -754,22 +762,26 @@ stories:
         note: "Story created"
 # Taches transverses : rattachees a aucune story, cle racine du schema.
   US-035:
-    title: "Une grille unique, des cartes a la taille de leur contenu"
-    status: ready-for-dev
-    story_points: 5
+    title: "Une grille unique, et la fiche qui l'habite : quatre cartes decidees"
+    status: review
+    story_points: 8
     epic_id: "EPIC-002"
     priority: "must"
     tasks:
-      total: 6
-      completed: 0
-      list: [TASK-103, TASK-104, TASK-105, TASK-106, TASK-107, TASK-108]
+      total: 10
+      completed: 10
+      list: [TASK-103, TASK-104, TASK-105, TASK-106, TASK-107, TASK-108, TASK-125, TASK-126, TASK-127, TASK-128]
       status:
-        TASK-103: to-do
-        TASK-104: to-do
-        TASK-105: to-do
-        TASK-106: to-do
-        TASK-107: to-do
-        TASK-108: to-do
+        TASK-103: done
+        TASK-104: done
+        TASK-105: done
+        TASK-106: done
+        TASK-107: done
+        TASK-108: done
+        TASK-125: done
+        TASK-126: done
+        TASK-127: done
+        TASK-128: done
     acceptance_criteria:
       total: 5
       validated: 0
@@ -785,26 +797,26 @@ stories:
         note: "Selected for sprint 4"
   US-036:
     title: "Les deux graphiques de la fiche, en SVG servi par le serveur"
-    status: ready-for-dev
+    status: review
     story_points: 8
     epic_id: "EPIC-002"
     priority: "must"
     tasks:
       total: 8
-      completed: 0
+      completed: 8
       list: [TASK-109, TASK-110, TASK-111, TASK-112, TASK-113, TASK-114, TASK-115, TASK-116]
       status:
-        TASK-109: to-do
-        TASK-110: to-do
-        TASK-111: to-do
-        TASK-112: to-do
-        TASK-113: to-do
-        TASK-114: to-do
-        TASK-115: to-do
-        TASK-116: to-do
+        TASK-109: done
+        TASK-110: done
+        TASK-111: done
+        TASK-112: done
+        TASK-113: done
+        TASK-114: done
+        TASK-115: done
+        TASK-116: done
     acceptance_criteria:
       total: 5
-      validated: 0
+      validated: 5
     blocked_reason: null
     history:
       - from: "none"
@@ -815,34 +827,14 @@ stories:
         to: "ready-for-dev"
         at: "2026-12-26T16:40:03Z"
         note: "Selected for sprint 4"
-  US-037:
-    title: "La fiche porte les quatre cartes decidees"
-    status: ready-for-dev
-    story_points: 3
-    epic_id: "EPIC-002"
-    priority: "must"
-    tasks:
-      total: 4
-      completed: 0
-      list: [TASK-125, TASK-126, TASK-127, TASK-128]
-      status:
-        TASK-125: to-do
-        TASK-126: to-do
-        TASK-127: to-do
-        TASK-128: to-do
-    acceptance_criteria:
-      total: 5
-      validated: 0
-    blocked_reason: null
-    history:
-      - from: "none"
-        to: "backlog"
-        at: "2026-12-26T16:40:03Z"
-        note: "Story created for sprint 4, visual reconvergence"
-      - from: "backlog"
-        to: "ready-for-dev"
-        at: "2026-12-26T16:40:03Z"
-        note: "Selected for sprint 4"
+      - from: "ready-for-dev"
+        to: "in-progress"
+        at: "2026-12-26T23:28:53Z"
+        note: "Wave 3 of sprint 4"
+      - from: "in-progress"
+        to: "review"
+        at: "2026-12-26T23:28:53Z"
+        note: "Two charts written as inline SVG by the server, contrasts measured in both themes"
 cross_cutting_tasks:
   TASK-129:
     title: "Contrôle de composition en intégration continue"

@@ -23,9 +23,9 @@ jour.
 
 ## Critères de validation
 
-- [ ] La grille est décrite, pas seulement illustrée
-- [ ] La nuance constat / descriptif est écrite avec son exemple de chaque côté
-- [ ] L'écart enregistré du 26/12/2026 sur la composition est clos et daté
+- [x] La grille est décrite, pas seulement illustrée
+- [x] La nuance constat / descriptif est écrite avec son exemple de chaque côté
+- [x] L'écart enregistré du 26/12/2026 sur la composition est clos et daté
 
 ## Scénarios d'acceptation couverts
 

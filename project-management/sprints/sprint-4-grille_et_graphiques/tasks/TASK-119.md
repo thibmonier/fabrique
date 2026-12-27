@@ -27,4 +27,4 @@ reste à faire », « Voir l'échéancier », « Voir le projet »).
 
 ## Scénarios d'acceptation couverts
 
-Lecture en moins de deux minutes · Accès direct à l'action · Classement par gravité
+Lecture en moins de deux minutes · Accès direct à l'action · Classement par gravité · Deux colonnes inégales

@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Type | `[FE-WEB] Frontend` |
-| User story | US-037 |
+| User story | US-035 |
 | Estimation | 3 h |
 | Dépend de | TASK-126 |
 | Créée le | 2026-12-26 |
@@ -22,10 +22,10 @@ Même fichier que TASK-111 : cette fiche vient après, jamais en parallèle.
 
 ## Critères de validation
 
-- [ ] Quatre cartes, dans l'ordre de la maquette validée
-- [ ] Aucun chiffre aujourd'hui visible n'est perdu
-- [ ] Comparée à la maquette par capture, dans les deux thèmes
-- [ ] La rangée est pleine : plus de trou à droite
+- [x] Quatre cartes, dans l'ordre de la maquette validée
+- [x] Aucun chiffre aujourd'hui visible n'est perdu
+- [x] Comparée à la maquette par capture, dans les deux thèmes
+- [x] La rangée est pleine : plus de trou à droite
 
 ## Scénarios d'acceptation couverts
 

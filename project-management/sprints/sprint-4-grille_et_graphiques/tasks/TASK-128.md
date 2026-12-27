@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Type | `[TEST] Tests` |
-| User story | US-037 |
+| User story | US-035 |
 | Estimation | 2 h |
 | Dépend de | TASK-127 |
 | Créée le | 2026-12-26 |
@@ -19,9 +19,9 @@ le masquage du coût journalier s'applique des deux côtés.
 
 ## Critères de validation
 
-- [ ] Les quatre grandeurs comparées écran / API
-- [ ] Le masquage s'applique à l'identique sur les deux canaux
-- [ ] Le contrat OpenAPI régénéré et commité, sinon la CI échoue
+- [x] Les quatre grandeurs comparées écran / API
+- [x] Le masquage s'applique à l'identique sur les deux canaux
+- [x] Le contrat OpenAPI régénéré et commité, sinon la CI échoue
 
 ## Scénarios d'acceptation couverts
 

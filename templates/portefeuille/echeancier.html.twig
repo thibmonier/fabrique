@@ -18,7 +18,7 @@
 {% block body %}
 <div class="page-head">
     <div>
-        <h1>Échéancier</h1>
+        <h1>{% if sheets is empty %}Aucune échéance à suivre{% elseif late == 0 %}Aucune échéance en retard{% else %}{{ late }} échéance{{ late > 1 ? 's' }} en retard{% endif %}</h1>
         <p class="muted">Ce qui est à facturer, facturé et encaissé{{ single ? ' sur ' ~ sheets[0].projectName : ', projet par projet' }}.</p>
     </div>
 </div>

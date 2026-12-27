@@ -51,6 +51,14 @@ Scénario: Classement par gravité
     Alors les rouges précèdent les oranges
 ```
 
+```gherkin
+Scénario: Deux colonnes inégales
+    Étant donné l'accueil, qui porte les alertes et les actions de la semaine
+    Quand je l'ouvre en 1440 px de large
+    Alors la région des alertes occupe environ deux tiers de la largeur
+    Et la région des actions occupe environ un tiers
+```
+
 ### Scénarios d'erreur
 
 ```gherkin

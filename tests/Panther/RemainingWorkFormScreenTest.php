@@ -115,7 +115,7 @@ final class RemainingWorkFormScreenTest extends PantherTestCase
         $client->getWebDriver()->switchTo()->activeElement()->sendKeys(WebDriverKeys::ENTER);
         $client->waitFor('[data-saved]');
         // 84 + 34 of the other lots, plus the 41,5 just entered for Recette.
-        self::assertSame('159,5 j', trim($client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="reste"] [data-figure-value]'))->getText()));
+        self::assertStringContainsString('159,5 restants', trim($client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="atterrissage"] .figure-hint'))->getText()));
     }
 
     public function testTheSheetIsCrossedWithTheKeyboardAndEveryStopIsOutlined(): void
@@ -134,9 +134,9 @@ final class RemainingWorkFormScreenTest extends PantherTestCase
     {
         $client = $this->sheet('P004');
 
-        $figure = $client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="reste"]'));
+        $figure = $client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="atterrissage"]'));
         self::assertStringContainsString('non calculable', mb_strtolower($figure->getText()), 'the reason is written in words');
-        $value = $client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="reste"] [data-figure-value]'));
+        $value = $client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-figure="atterrissage"] [data-figure-value]'));
         self::assertStringNotContainsString('num-', (string) $value->getAttribute('class'), 'no status colour on a value that cannot be calculated');
         self::assertStringContainsString('Aucune saisie', $client->getWebDriver()->findElement(WebDriverBy::cssSelector('[data-no-history]'))->getText(), 'the empty history says what to do');
     }

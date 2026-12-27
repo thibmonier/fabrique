@@ -24,12 +24,12 @@ contrastes, jamais une structure. Rien n'aurait attrapé le trou de la fiche pro
 
 ## Critères de validation
 
-- [ ] La phase rouge est constatée et sa valeur reportée dans le commit
-- [ ] Une rangée d'indicateurs, mesurée par la position verticale des cartes
-- [ ] Deux tiers / un tiers, mesurés en largeur réelle
-- [ ] Une colonne en 390 px, sans défilement horizontal hors tableau
-- [ ] Aucune carte dont le vide sous le contenu dépasse la moitié de sa hauteur
+- [x] La phase rouge est constatée et sa valeur reportée dans le commit
+- [x] Une rangée d'indicateurs, mesurée par la position verticale des cartes
+- [x] Deux tiers / un tiers, mesurés en largeur réelle
+- [x] Une colonne en 390 px, sans défilement horizontal hors tableau
+- [x] Aucune carte dont le vide sous le contenu dépasse la moitié de sa hauteur
 
 ## Scénarios d'acceptation couverts
 
-Une rangée d'indicateurs sans trou · Deux colonnes inégales · Une colonne en écran étroit · Une carte d'indicateur isolée
+Une rangée d'indicateurs sans trou · Une colonne en écran étroit · Une carte d'indicateur isolée
