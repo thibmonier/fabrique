@@ -835,6 +835,24 @@ stories:
         to: "review"
         at: "2026-12-26T23:28:53Z"
         note: "Two charts written as inline SVG by the server, contrasts measured in both themes"
+  US-038:
+    title: "Une intégration continue proportionnée au changement"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    priority: "should"
+    dependencies: []
+    tasks: { total: 0, completed: 0, list: [] }
+    acceptance_criteria:
+      total: 6
+      validated: 0
+    blocked_reason: null
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-27T09:52:12Z"
+        note: "Story created: the CI went from 8 min to 1 h 19 in four sprints"
+
 cross_cutting_tasks:
   TASK-129:
     title: "Contrôle de composition en intégration continue"
