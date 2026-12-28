@@ -76,7 +76,7 @@ Scénario: Doublon exact dans le fichier
 | Couche | Critère |
 | --- | --- |
 | Interface | Écran de dépôt, compte rendu lisible, erreurs listées par numéro de ligne |
-| API | POST /api/imports et GET /api/imports/{id}, conformes au schéma de architecture/api.md |
+| API | POST /api/imports et GET /api/imports/{id}, conformes au schéma de `docs/openapi.yaml` |
 | Persistance | Clés d'unicité de docs/03 posées comme contraintes de base |
 
 ## Notes techniques

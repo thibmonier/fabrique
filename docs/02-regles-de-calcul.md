@@ -58,6 +58,38 @@ Classement d'une personne pour une semaine, dans cet ordre : en congés si 5 jou
 
 Simplification assumée : le taux d'intercontrat compte des personnes entières. L'outil complet le calculera en jours pour traiter les temps partiels et les absences de quelques jours.
 
+## Écart de marge et part facturée
+
+Ces deux règles s'appliquent à la fiche projet comme à l'accueil. Elles appartiennent au module Pilotage, comme toute règle de calcul : l'écran, l'API et les exports les appellent.
+
+| Indicateur | Entrées | Formule | Unité |
+| --- | --- | --- | --- |
+| Écart de marge (projet) | Marge vendue et marge à terminaison du projet | Marge vendue − marge à terminaison | Points de pourcentage |
+| Écart de marge (ensemble de projets) | Marge totale vendue et marge totale à terminaison (« Entité ») | Marge totale vendue − marge totale à terminaison | Points de pourcentage |
+| Part facturée (projet) | Facturé (Σ échéances facturées ou encaissées), montant du contrat | Facturé ÷ montant du contrat | Pourcentage |
+| Part facturée (ensemble de projets) | Facturé et montant de chaque projet | Σ facturé ÷ Σ montants, jamais la moyenne des parts | Pourcentage |
+
+L'écart est positif quand la marge à terminaison est inférieure à la marge vendue. C'est la valeur que le critère de statut « Écart entre marge vendue et marge à terminaison » compare à ses seuils. À l'affichage, il s'écrit comme la variation qu'il représente : « −8,0 points » pour une perte, « +2,0 points » pour un gain, sans signe quand il vaut 0,0.
+
+**Arrondi.** Le calcul et la comparaison aux seuils portent sur les valeurs exactes. L'écart se calcule sur les deux marges non arrondies, jamais sur les marges affichées. Seul l'affichage arrondit, à une décimale.
+
+| Cas limite | Résultat attendu |
+| --- | --- |
+| Une des deux marges est « non calculable » | Écart « non calculable », avec le motif de la marge manquante ; jamais zéro |
+| Montant du contrat absent, nul ou négatif | Aucune division : marges, écart et part facturée « non calculables », motif « montant du contrat absent ou nul » |
+| Aucune échéance facturée ou encaissée | Facturé de 0 €, part facturée de 0 % : ce n'est pas une donnée manquante |
+| Facturé supérieur au montant du contrat | Part supérieure à 100 %, affichée telle quelle, sans plafond |
+| Ensemble dont un projet n'a pas de montant de contrat | Part facturée « non calculable » : une somme partielle serait fausse |
+| Ensemble vide | « Non calculable », jamais zéro |
+
+Valeurs attendues sur le jeu fictif, calculées depuis `data/projets.csv` (montants, jours vendus) et `data/resultats_attendus.json` (facturé, atterrissage), au coût de 410 € par jour :
+
+| Périmètre | Facturé ÷ contrat | Part facturée | Écart de marge |
+| --- | --- | --- | --- |
+| P001 | 122 880 € ÷ 204 800 € | 60,0 % | 8,0 points |
+| Projets de C01 (P001 à P004) | 379 550 € ÷ 646 400 € | 58,7 % | 3,0 points |
+| Les 12 projets | 1 094 920 € ÷ 2 010 400 € | 54,5 % | 2,7 points |
+
 ## Statut d'un projet
 
 Le statut est le plus grave des critères ci-dessous. Il est recalculé à chaque import et à chaque saisie.

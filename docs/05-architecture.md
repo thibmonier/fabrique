@@ -14,7 +14,7 @@ Une application unique découpée en modules, exposée par une API, déployée d
 | Interface | Twig, Stimulus, Live Components | Voir ADR-02 |
 | Assets | AssetMapper, sans Node ni étape de construction | Importmap servie avec un nonce ; polyfill désactivé, la CSP l'interdit |
 | Icônes | Symfony UX Icons, jeu Lucide (ISC) importé dans `assets/icons/` | Jamais de tracé écrit à la main |
-| Graphiques | Une seule bibliothèque | Voir ADR-06 |
+| Graphiques | SVG écrit par le serveur en Twig, sans bibliothèque ni script | Voir ADR-06, amendé le 27/12/2026 |
 | Traitements asynchrones | Messenger et Scheduler | Transport en base au départ |
 | Tests | PHPUnit ; Panther pilote un vrai navigateur sur les parcours principaux | Chromium dans l'image de développement seulement |
 | Qualité | PHPStan au niveau maximal, style PER-CS 3.0, contrôle des dépendances entre modules | Sans liste d'erreurs tolérées : le code est neuf. S'applique à `src/` et `tests/` ; voir « Scripts d'accompagnement » |
@@ -38,6 +38,65 @@ qui l'accompagnent — contrôles de CI, outil de veille. Décision du Product O
 Ils restent soumis aux règles qui protègent le dépôt : aucune donnée réelle, aucun secret.
 Un script qui porterait une règle de calcul n'aurait rien à faire là : une règle de calcul
 vit dans `src/Pilotage`, et nulle part ailleurs.
+
+## Décisions et code : les deux liens obligatoires
+
+**Règles du 27 décembre 2026** (rétrospective du sprint 4, action 4). `US-036` a livré un
+SVG serveur que `ADR-06` écartait en toutes lettres, sans que rien le signale : aucun lien
+mécanique ne reliait une décision à son code. Les deux règles ci-dessous le créent. Elles
+seront contrôlées par `scripts/ci/check-decision-coherence.php`.
+
+### Tout paquet déclaré
+
+Tout paquet de `composer.json`, sous `require` comme sous `require-dev`, est nommé par son
+nom complet (`éditeur/paquet`) dans ce document ou dans un fichier de `docs/adr/`. Sinon il
+n'a pas été décidé. `php` et les extensions `ext-*` relèvent de la plateforme et sont hors
+périmètre. Un ADR au statut « remplacé par » nomme ce qui le remplace.
+
+Paquets déclarés au 28 décembre 2026 (noms lus dans `composer.json`, licences dans
+`composer.lock`) :
+
+| Rôle | Paquets | Licence |
+| --- | --- | --- |
+| API | `api-platform/symfony`, `api-platform/doctrine-orm` | MIT |
+| Persistance | `doctrine/orm`, `doctrine/doctrine-bundle`, `doctrine/doctrine-migrations-bundle` | MIT |
+| Socle Symfony | `symfony/framework-bundle`, `symfony/runtime`, `symfony/flex`, `symfony/console`, `symfony/dotenv`, `symfony/yaml` | MIT |
+| Sécurité | `symfony/security-bundle`, `symfony/rate-limiter` | MIT |
+| Interface et assets | `symfony/twig-bundle`, `symfony/stimulus-bundle`, `symfony/ux-live-component`, `symfony/ux-icons`, `symfony/asset-mapper` | MIT |
+| Tests (développement) | `symfony/panther`, `symfony/browser-kit`, `symfony/css-selector` | MIT |
+| Tests (développement) | `phpunit/phpunit` | BSD-3-Clause |
+| Qualité (développement) | `phpstan/phpstan`, `phpstan/phpstan-doctrine`, `phpstan/phpstan-phpunit`, `phpstan/phpstan-symfony`, `friendsofphp/php-cs-fixer`, `deptrac/deptrac` | MIT |
+| Veille des versions (développement) | `composer/semver` | MIT |
+
+### Le champ « Décisions applicables » des stories
+
+Toute story au statut `ready-for-dev` ou au-delà (statut lu dans `.bmad/sprint-status.yaml`)
+porte une section de ce nom. Elle cite chaque ADR et chaque ligne de ce document qui
+contraignent la story, **mot pour mot**, sans résumer :
+
+```markdown
+## Décisions applicables
+
+| Source | Ligne citée |
+| --- | --- |
+| `docs/adr/ADR-06-bibliotheque-de-graphiques.md:<ligne>` | « <texte exact de la ligne> » |
+| `docs/05-architecture.md:<ligne>` | « <texte exact de la ligne> » |
+```
+
+Une story que rien ne contraint écrit « Aucune » suivi de la raison : un champ vide ou
+absent n'est pas une réponse.
+
+### Ce que ces règles n'attrapent pas
+
+- **Une décision respectée à la lettre et vidée de son sens.** Un paquet nommé peut servir à
+  autre chose que ce qui a été décidé, et une ligne citée exactement peut être contournée
+  par le code.
+- L'inverse d'un paquet non déclaré : une décision qui n'est suivie par aucun code. `ADR-06`
+  nommait une bibliothèque jamais installée.
+- Ce qui ne passe pas par `composer.json` : bibliothèques de l'`importmap`, image de base,
+  actions d'intégration continue, dépendances transitives, code écrit à la main.
+- La pertinence des citations : le contrôle voit qu'un champ existe, la revue seule voit
+  qu'un ADR manque.
 
 ## Modules
 
@@ -134,6 +193,42 @@ de calcul ne s'en trouvent pas gênés : ils sont du PHP pur, sans serveur. Rest
 à vérifier au démarrage qu'un Xdebug stable existe pour PHP 8.6 : au 8 septembre
 2026, seule une préversion était publiée.
 
+### La pyramide des tests, telle qu'elle est
+
+**Constat acté le 28 décembre 2026.** La règle 07 vise environ 70 % de tests unitaires,
+20 % d'intégration et 10 % de bout en bout. La pyramide réelle est différente :
+
+| Niveau | Classe de base | Méthodes de test | Part | Visée par la règle 07 |
+| --- | --- | --- | --- | --- |
+| Unitaires | `TestCase` | 152 | 25,2 % | ~70 % |
+| Intégration | `KernelTestCase`, `WebTestCase` et leurs dérivées | 400 | 66,4 % | ~20 % |
+| Bout en bout | `PantherTestCase` | 50 | 8,3 % | ~10 % |
+
+Mesure sur le commit `987bd6d`, en méthodes `public function test…` et non en exécutions
+(un fournisseur de données ne compte qu'une fois). L'audit du sprint 4 donnait, avec le
+même classement et avant les derniers correctifs du sprint, 26,7 / 64,6 / 8,8. La commande,
+à la racine du dépôt :
+
+```bash
+docker compose exec -T app sh -s <<'EOF'
+for f in $(find tests -name '*Test.php'); do
+  echo "$(grep -m1 -oE 'extends [A-Za-z]+' "$f" | cut -d' ' -f2) $(grep -cE 'public function test' "$f")"
+done | awk '{ k = $1 == "TestCase" ? "unitaires" : ($1 == "PantherTestCase" ? "bout-en-bout" : "integration"); n[k] += $2; t += $2 }
+  END { for (k in n) printf "%s %d %.1f %%\n", k, n[k], 100 * n[k] / t; print "total", t }'
+EOF
+```
+
+**La raison de l'écart.** Les droits se prouvent à la frontière HTTP. Un test unitaire de
+*voter* ou de table de droits prouve qu'une règle répond juste ; il ne prouve pas qu'une
+route, un écran ou une opération d'API l'appelle. La règle 5 du projet exige des droits
+identiques sur tous les canaux, et cela ne se vérifie qu'en les traversant : ces preuves
+sont des tests d'intégration, et leur nombre croît avec les routes et les profils. Les
+calculs restent, eux, éprouvés en unitaire.
+
+**Seuil de non-régression : la part des tests unitaires ne descend pas sous 25 %.** Ce
+n'est pas une nouvelle cible qui vaudrait la règle 07, seulement un plancher : il interdit
+de s'éloigner davantage de l'état acté. La marge est faible à dessein.
+
 ### Où la couverture est mesurée, et ce que cela expose
 
 **Décision du Product Owner du 27 décembre 2026.** La couverture n'est plus mesurée
@@ -192,7 +287,7 @@ changement — une modification purement documentaire n'a pas à payer la suite 
 | ADR-04 | Format commun des connecteurs ? | Le format CSV de `docs/03-donnees.md` |
 | ADR-05 | Où déployer la démonstration ? | Railway |
 | ADR-10 | Comment les assets arrivent-ils au navigateur ? | AssetMapper sans Node, Stimulus, UX Icons (Lucide) |
-| ADR-06 | Quelle bibliothèque de graphiques ? | Les composants Symfony en priorité : Symfony UX Chart.js. À éprouver sur : barres empilées, nuage de points, accessibilité, poids |
+| ADR-06 | Comment dessiner les graphiques ? | SVG écrit par le serveur, sans bibliothèque (arbitrage du 27/12/2026, qui remplace la position de départ) |
 | ADR-07 | Quel fournisseur d'IA ? | Un seul au départ, derrière une interface |
 | ADR-09 | Framework CSS ou CSS natif ? | CSS natif et `design/theme.css`, comme les maquettes ; les bibliothèques CSS restent à comparer pour la v0 |
 
@@ -232,10 +327,39 @@ par `asset-map:compile`. L'image de production exécute les deux, puisque
 et répond sur `/sante`, mais toute page qui charge Stimulus répond 500.
 
 `public/assets/` et `assets/vendor/` sont produits, jamais versionnés, et le
-`.dockerignore` les exclut : une image construite depuis un poste de développement
-contient alors exactement ce que contient une image construite depuis un dépôt
-fraîchement cloné. Sans cette exclusion, `COPY . /app` embarque les artefacts du
+`.dockerignore` les exclut : sans cette exclusion, `COPY . /app` embarque les artefacts du
 poste et l'image passe les essais pour une mauvaise raison.
 
-Un `.dockerignore` unique sert les deux étages : `tests/` et `scripts/` restent dans
-l'image, l'intégration continue en ayant besoin pour l'étage de développement.
+### `.dockerignore` en liste blanche
+
+**Décision du 27 décembre 2026.** `.dockerignore` exclut tout, puis réintroduit les seuls
+chemins dont l'image de production a besoin. Une liste noire laisse entrer tout fichier
+nouveau, sauf si quelqu'un pense à l'exclure ; la liste blanche inverse la charge de la
+preuve. Les artefacts produits (`public/assets/`, `assets/vendor/`) restent exclus, même
+quand leur répertoire parent est réintroduit. Ce qui manque à la liste doit faire échouer
+l'emploi ci-dessous, pas la démonstration.
+
+L'étage de développement ne copie pas le code : il est monté en volume, en local comme en
+intégration continue. La liste blanche n'a donc pas à réintroduire pour lui `tests/` ni
+`scripts/`.
+
+### Ce que l'emploi « image de production » construit et vérifie
+
+L'emploi `production-image` construit l'étage `prod` du `Dockerfile` **depuis un export
+`git archive` du commit vérifié**, démarre l'image sans aucun volume, en `APP_ENV=prod`,
+devant un PostgreSQL jetable, et joue les migrations. Il exige une réponse 200 sur :
+
+| Chemin | Ce que cela prouve |
+| --- | --- |
+| `/sante` | L'application démarre |
+| `/connexion` | Une page qui charge gabarits et assets se rend |
+| Un fichier servi depuis `public/assets` | Les assets compilés sont dans l'image et le serveur les sert |
+
+`/sante` seul ne suffit pas : le 27 décembre 2026, l'image répondait 200 sur `/sante` et
+500 sur `/connexion`.
+
+**Pourquoi `git archive` et non le répertoire de travail.** L'export ne contient que ce qui
+est versionné. Un poste de développement porte des fichiers produits (`public/assets`,
+`assets/vendor`) qui ont masqué ce défaut : la construction locale héritait des assets du
+développeur et réussissait. Construire depuis l'export est la forme qui l'a reproduit, et
+elle donne le même résultat sur un poste et sur la machine d'intégration.

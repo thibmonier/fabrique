@@ -1,17 +1,41 @@
 # ADR-06 — Bibliothèque de graphiques
 
-- **Statut** : accepté sous réserve de la vérification d'accessibilité décrite plus bas
-- **Date** : 2026-12-24
-- **Référence** : `docs/05-architecture.md`, DES-03, DES-04, DES-05, `docs/04-design-system.md`, ADR-02
+- **Statut** : remplacé par la décision du 27/12/2026 ci-dessous (SVG écrit par le serveur)
+- **Date** : 2026-12-24, amendé le 2026-12-27
+- **Référence** : `docs/05-architecture.md`, DES-03, DES-04, DES-05, `docs/04-design-system.md`, ADR-02, US-036
 
-## Contexte
+## Décision en vigueur (Product Owner, 27/12/2026)
+
+Les graphiques sont **écrits par le serveur en SVG inline, avec Twig**, sans bibliothèque
+ni script. C'est ce que `US-036` a livré, et l'option la moins chère.
+
+| Exigence | Comment elle est tenue |
+| --- | --- |
+| Lecteur d'écran | `role="img"` et un `aria-label` qui énonce le constat avec les chiffres |
+| Valeur exacte au clavier | Tableau « Voir les données du graphique », à partir des mêmes données |
+| Aucun second calcul (NFR-010) | Le tracé reçoit les chiffres que l'application calcule déjà |
+
+**Ce que la décision coûte.** Pas d'infobulle au survol sans JavaScript. La valeur exacte
+se lit dans le tableau des données ; `docs/04-design-system.md` demande la « valeur exacte
+au survol et au clavier », et le survol n'est pas tenu par une infobulle de l'application.
+Les gabarits livrés posent des éléments `<title>` que le navigateur peut afficher au
+survol : affichage natif, sans maîtrise du délai ni du style, qui ne sert pas le clavier.
+
+---
+
+## Décision initiale du 24/12/2026 (historique, remplacée)
+
+Ce qui suit est conservé pour mémoire et ne s'applique plus. Elle retenait Symfony UX
+Chart.js, qui n'a pas été installé, et écartait le SVG servi par le serveur.
+
+### Contexte
 
 C'était le seul ADR de `docs/05-architecture.md` sans position de départ. Le
 projet étant un monolithe Symfony servi par Twig, Stimulus et Live Components
 (ADR-02), l'orientation retenue est d'utiliser **au maximum les composants
 Symfony** plutôt que d'ajouter un écosystème JavaScript parallèle.
 
-## Décision
+### Décision
 
 **Symfony UX Chart.js** (`symfony/ux-chartjs`), le pont Symfony officiel vers
 Chart.js.
@@ -23,7 +47,7 @@ Chart.js.
 | Compatibilité | Le paquet demande PHP ≥ 8.1 et `symfony/stimulus-bundle` ; `symfony/ux-turbo` demande PHP ≥ 8.4. Les deux sont compatibles avec PHP 8.6 |
 | Licence | MIT, dépendance publique déclarée (règle 2 de `CLAUDE.md`) |
 
-## Ce qui a emporté la décision : FR-032 et FR-034
+### Ce qui a emporté la décision : FR-032 et FR-034
 
 Deux exigences ne sont pas des réglages courants — le **rendu clair forcé sous
 thème sombre** (FR-032) et l'**export en clair** (FR-034). Beaucoup de
@@ -37,7 +61,7 @@ CSS — est ici exactement ce que la spécification demande. La palette vient de
 `design/theme.css` et est injectée dans la configuration, ce qui satisfait aussi
 FR-033.
 
-## La réserve : le canvas et l'accessibilité
+### La réserve : le canvas et l'accessibilité
 
 Chart.js dessine dans un `<canvas>`. Un canvas n'a **aucun nœud du DOM par
 point** : il est opaque au clavier et aux technologies d'assistance. Or
@@ -64,7 +88,7 @@ un lecteur d'écran. Si cette vérification échoue, l'alternative est une
 bibliothèque rendant du SVG, où chaque point est un nœud du DOM focalisable.
 C'est la seule raison qui ferait rouvrir cet ADR.
 
-## Alternatives écartées
+### Alternatives écartées
 
 | Alternative | Pourquoi écartée |
 | --- | --- |
@@ -72,7 +96,7 @@ C'est la seule raison qui ferait rouvrir cet ADR.
 | Graphiques rendus côté serveur en SVG | Pas d'infobulle au survol sans JavaScript ; DES-04 exige la valeur exacte au survol |
 | Plusieurs bibliothèques selon le type de graphique | `docs/05-architecture.md` impose une seule bibliothèque |
 
-## Conséquences
+### Conséquences
 
 - Les six familles de graphiques de `docs/04` (mini-courbe, barres horizontales, barres empilées, courbe, nuage de points) se construisent toutes avec le même pont.
 - Chaque graphique livré s'accompagne de son tableau de données : c'est une ligne de la Definition of Done, pas une option.

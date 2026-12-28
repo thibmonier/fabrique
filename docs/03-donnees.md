@@ -144,6 +144,27 @@ c'est son choix correct, pas un défaut.
 | `cas-limites/reste_a_faire.csv` | Saisies récentes, anciennes ou absentes | Statuts selon l'ancienneté |
 | `cas-limites/attendus.csv` | Statut et motif par projet | À reproduire à l'identique |
 
+## Lots admis (US-011, PRJ-03)
+
+Le lot est une **liste fermée**, arbitrée par le Product Owner le 27/12/2026. La liste est commune à tous les projets et reprend les lots du jeu fictif (`data/reste_a_faire.csv`) :
+
+| Lot |
+| --- |
+| `Global` |
+| `Développement` |
+| `Reprise de données` |
+| `Recette` |
+
+La valeur est comparée exactement, après retrait des espaces aux deux extrémités : la casse et les accents comptent. Rien n'est deviné ni corrigé. Ajouter un lot commence par modifier cette liste.
+
+La vérification est faite côté serveur, à l'identique à l'écran, à l'API et à l'import. Une valeur hors liste est **refusée**, avec le même message aux trois entrées, et **aucune écriture** n'a lieu :
+
+> Lot inconnu : « Recete ». Lots admis : Global, Développement, Reprise de données, Recette.
+
+- À l'écran, le message porte sur le champ « lot » ; à l'API, la réponse est une erreur de validation (HTTP 422) sur ce champ.
+- À l'import de `reste_a_faire.csv`, la ligne est rejetée avec une anomalie bloquante `ligne_invalide` portant ce message ; les autres lignes sont importées (« Règles d'import »).
+- Les saisies déjà enregistrées, y compris sous un lot hors liste, restent lisibles.
+
 ## Saisie du reste à faire (US-011, PRJ-03)
 
 La table `reste_a_faire` est historisée par sa clé `(projet_id, lot, date_saisie)` : une saisie d'un autre jour s'ajoute, une saisie du même jour remplace celle que son auteur a lue.

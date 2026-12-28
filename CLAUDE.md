@@ -30,6 +30,12 @@ En cas de contradiction, la spécification l'emporte sur la maquette. Signaler l
 - Comparer chaque écran à sa maquette, en thème clair et sombre.
 - Ne pas committer ni pousser sans demande.
 
+## Chiffres communiqués
+
+Règle de méthode du 27/12/2026. Tout chiffre communiqué porte quatre éléments : sa **valeur**, son **unité de compte** (propre ou partage), son **périmètre** (Fabrique ou la machine) et **la commande ou le fichier qui le produit**.
+
+Elle vient des quatre rectifications du sprint 4 : « 27 Go » d'images, « 26,72 Go » de cache attribués à tort, « 2 Go » pour `fabrique-dev` et « 26 tâches sur 26 ». Mesure au sprint 5 : zéro rectification après coup.
+
 ## Langues
 
 - Code, commentaires techniques et commits : anglais.

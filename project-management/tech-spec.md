@@ -150,7 +150,7 @@ local comme sur la démonstration (`docs/05`, Environnements).
 ## 4. API
 
 Détail complet, endpoints, schémas de requête et de réponse, codes d'erreur :
-`architecture/api.md`.
+`docs/openapi.yaml`, le contrat que la CI vérifie.
 
 Principe, FR-027 : **toute action possible à l'écran existe comme opération
 d'API, et un test échoue si une action n'en a pas**. Le contrat OpenAPI est
@@ -263,7 +263,7 @@ rupture le plus probable de cette conception.
 ## 9. Gestion des erreurs
 
 Format RFC 7807 (`application/problem+json`), messages en français (NFR-025).
-Table complète dans `architecture/api.md`.
+Table complète dans `docs/openapi.yaml`.
 
 | Situation | Traitement |
 | --- | --- |

@@ -19,7 +19,7 @@ sinon la contradiction se déplace au lieu de disparaître.
 
 ## Fichiers à créer ou modifier
 
-- `docs/adr/ADR-06-bibliotheque-graphique.md`
+- `docs/adr/ADR-06-bibliotheque-de-graphiques.md`
 - `docs/05-architecture.md`
 
 ## Critères de validation
