@@ -71,7 +71,7 @@ Scénario: Aucun projet du tout
 
 | Couche | Critère |
 | --- | --- |
-| Interface | Contenu de repli conforme à docs/04, jamais un cadre vide |
+| Interface | Contenu de repli conforme à `design/maquettes/accueil-chef-de-projet.html` (clair) et `accueil-chef-de-projet-sombre.html`, jamais un cadre vide |
 | API | La même réponse porte jalons et échéances |
 | Persistance | Aucune |
 
