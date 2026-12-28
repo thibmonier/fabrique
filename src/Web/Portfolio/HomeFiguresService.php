@@ -6,6 +6,7 @@ namespace App\Web\Portfolio;
 
 use App\Pilotage\Computed;
 use App\Pilotage\Indicator;
+use App\Pilotage\MarginGap;
 use App\Pilotage\PortfolioFigures;
 use App\Pilotage\Ratio;
 use App\Shared\ReferenceDate;
@@ -53,11 +54,12 @@ final readonly class HomeFiguresService
 
     private function margin(PortfolioFigures $f): SheetFigure
     {
-        $sold = $f->soldMargin instanceof Computed ? $f->soldMargin->value->percent() : null;
+        $sold = $f->soldMargin;
         $completion = $f->completionMargin instanceof Computed ? $f->completionMargin->value->percent() : null;
-        $hint = null === $sold || null === $completion
-            ? $this->missing($f->completionMargin)
-            : sprintf('Vendue à %s · écart de %s', NumberFormat::percent($sold), NumberFormat::pointsGap($sold->sub($completion)));
+        $gap = MarginGap::between($sold, $f->completionMargin);
+        $hint = $sold instanceof Computed && $gap instanceof Computed
+            ? sprintf('Vendue à %s · écart de %s', NumberFormat::percent($sold->value->percent()), NumberFormat::pointsGap($gap->value->percent()))
+            : $this->missing($gap);
 
         return new SheetFigure('marge', 'Marge à terminaison', null === $completion ? null : NumberFormat::percent($completion), $hint);
     }

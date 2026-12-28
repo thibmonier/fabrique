@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Web\Portfolio;
 
 use App\Acces\Masking\MaskedTotal;
+use App\Pilotage\BilledShare;
 use App\Pilotage\Computed;
 use App\Pilotage\CriterionKey;
 use App\Pilotage\ProjectIndicators;
@@ -33,7 +34,7 @@ final class ProjectSheetBuilder
             [
                 $this->landing($indicators, $sold, $health->status->result(CriterionKey::Drift)->status),
                 $this->margins->build($health, $consumedCost)[1],
-                $this->invoiced($indicators, $project),
+                $this->invoiced($indicators),
                 $this->progress($indicators),
             ],
             // The sold margin keeps its own calculation, opened from the completion margin's card.
@@ -54,20 +55,20 @@ final class ProjectSheetBuilder
     }
 
     /** "122 880 € / 60 % du contrat de 204 800 €" — the validated mockup's own card. */
-    private function invoiced(ProjectIndicators $indicators, ProjectSummary $project): SheetFigure
+    private function invoiced(ProjectIndicators $indicators): SheetFigure
     {
         $invoiced = Ratio::fromInt($indicators->invoicedCents);
-        $contractCents = (int) round($project->montantContrat * 100);
-        if ($contractCents <= 0) {
+        $contract = $indicators->marginTerms->contract;
+        $share = BilledShare::of($indicators->invoicedCents, $contract);
+        if (!$share instanceof Computed || !$contract instanceof Computed) {
             return new SheetFigure('facture', 'Facturé', NumberFormat::euros($invoiced), 'Aucun montant de contrat : la part ne se calcule pas');
         }
-        $share = $invoiced->div(Ratio::fromInt($contractCents));
 
         return new SheetFigure(
             'facture',
             'Facturé',
             NumberFormat::euros($invoiced),
-            NumberFormat::percent($share->percent()) . ' du contrat de ' . NumberFormat::euros(Ratio::fromInt($contractCents)),
+            NumberFormat::percent($share->value->percent()) . ' du contrat de ' . NumberFormat::euros($contract->value),
         );
     }
 

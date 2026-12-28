@@ -7,6 +7,7 @@ namespace App\Pilotage\Criterion;
 use App\Pilotage\Computed;
 use App\Pilotage\CriterionKey;
 use App\Pilotage\CriterionResult;
+use App\Pilotage\MarginGap;
 use App\Pilotage\ProjectIndicators;
 use App\Pilotage\StatusFacts;
 use App\Pilotage\Threshold;
@@ -23,8 +24,9 @@ final readonly class MarginGapCriterion implements Criterion
         if (null !== $missing) {
             return $missing;
         }
-        \assert($sold instanceof Computed && $completion instanceof Computed);
-        $points = $sold->value->sub($completion->value)->percent();
+        $gap = MarginGap::between($sold, $completion);
+        \assert($gap instanceof Computed);
+        $points = $gap->value->percent();
         $status = $this->threshold->statusOf($points);
 
         return CriterionResult::evaluated(CriterionKey::MarginGap, $status, $points, $this->threshold->limitOf($status));

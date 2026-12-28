@@ -41,7 +41,7 @@ final readonly class PortfolioFigures
             self::divide($completionAmount, $contract, Reason::ContractAmountMissing),
             $contract,
             $invoiced,
-            self::divide(new Computed(Ratio::fromInt($invoiced)), $contract, Reason::ContractAmountMissing),
+            BilledShare::of($invoiced, $contract),
         );
     }
 

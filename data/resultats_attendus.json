@@ -674,5 +674,24 @@
       "premiere_saisie": 260.0,
       "seconde_saisie": 270.0
     }
+  },
+  "ecart_et_part_facturee": {
+    "source": "TASK-153, docs/02 « Écart de marge et part facturée » : calculé hors application depuis data/projets.csv (montant, jours vendus, chef de projet), data/echeances.csv (facturé = échéances « facturé » ou « encaissé », identique à projets.*.facture) et projets.*.atterrissage, au coût de 410 € par jour. Part = Σ facturé ÷ Σ montants × 100 ; écart = (marge vendue − marge à terminaison) × 100, soit (Σ atterrissage − Σ jours vendus) × 410 ÷ Σ montants × 100. Valeurs arrondies à quatre décimales.",
+    "projets": {
+      "P001": {"facture": 122880.0, "montant": 204800.0, "part_facturee_pct": 60.0, "ecart_de_marge_points": 8.0078},
+      "P002": {"facture": 56700.0, "montant": 113400.0, "part_facturee_pct": 50.0, "ecart_de_marge_points": 3.6155},
+      "P003": {"facture": 163970.0, "montant": 256200.0, "part_facturee_pct": 64.0008, "ecart_de_marge_points": -0.3201},
+      "P004": {"facture": 36000.0, "montant": 72000.0, "part_facturee_pct": 50.0, "ecart_de_marge_points": -0.5694},
+      "P005": {"facture": 120960.0, "montant": 151200.0, "part_facturee_pct": 80.0, "ecart_de_marge_points": 7.8638},
+      "P006": {"facture": 190960.0, "montant": 347200.0, "part_facturee_pct": 55.0, "ecart_de_marge_points": 0.5904},
+      "P007": {"facture": 74240.0, "montant": 185600.0, "part_facturee_pct": 40.0, "ecart_de_marge_points": 0.8836},
+      "P008": {"facture": 102380.0, "montant": 227500.0, "part_facturee_pct": 45.0022, "ecart_de_marge_points": 7.0286},
+      "P009": {"facture": 77880.0, "montant": 118000.0, "part_facturee_pct": 66.0, "ecart_de_marge_points": 0.0},
+      "P010": {"facture": 31320.0, "montant": 54000.0, "part_facturee_pct": 58.0, "ecart_de_marge_points": 3.7963},
+      "P011": {"facture": 89280.0, "montant": 186000.0, "part_facturee_pct": 48.0, "ecart_de_marge_points": 0.6613},
+      "P012": {"facture": 28350.0, "montant": 94500.0, "part_facturee_pct": 30.0, "ecart_de_marge_points": 0.8677}
+    },
+    "chef_de_projet_C01": {"facture": 379550.0, "montant": 646400.0, "part_facturee_pct": 58.7175, "ecart_de_marge_points": 2.9811},
+    "portefeuille": {"facture": 1094920.0, "montant": 2010400.0, "part_facturee_pct": 54.4628, "ecart_de_marge_points": 2.7328}
   }
 }
