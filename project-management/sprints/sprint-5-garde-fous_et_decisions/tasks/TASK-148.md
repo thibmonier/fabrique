@@ -19,7 +19,7 @@ dette invisible, et c'est la troisième fois qu'il traverse une clôture de spri
 
 ## Fichiers à créer ou modifier
 
-- `project-management/backlog/user-stories/US-006-detail-du-calcul.md`
+- `project-management/backlog/user-stories/US-006-marges-vendue-et-a-terminaison.md`
 - `tests/Acces/ChannelParityTest.php`
 
 ## Critères de validation

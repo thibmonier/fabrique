@@ -11,8 +11,10 @@
 ## Description
 
 Bloquant 5 du sprint 4, ouvert depuis le sprint 3, arbitré par le Product Owner le 27/12/2026 :
-le lot devient une liste fermée. « Recete » est aujourd'hui accepté et fait dériver la marge de
-+12,3 % à +15,5 % sans qu'aucun message ne le signale.
+le lot devient une liste fermée. « Recete » est aujourd'hui accepté et fait passer la dérive de
++12,3 % à +15,5 % sans qu'aucun message ne le signale. C'est la **dérive** que les audits
+mesurent, pas la marge : `audit-ux.md` du sprint 4 écrit « la dérive passe de +12,3 % à
++15,5 % ».
 
 `docs/03` porte la liste des valeurs admises ; `docs/04` clôt l'écart U-01 qui y est consigné
 depuis le sprint 3, avec sa date — la rétrospective reproche justement à cet écart de servir

@@ -8,6 +8,30 @@
 | MoSCoW | Must |
 | Sprint | sprint-2 |
 
+## Deux arbitrages, et ce qui est livré
+
+| Date | Arbitrage |
+| --- | --- |
+| 27/12/2026 | Amender la story : le détail du calcul reste à l'écran, pas de route d'API |
+| **28/12/2026** | **Revenu dessus** : `API-01` l'emporte, la route d'API est livrée |
+
+La contradiction a été signalée au Product Owner le 28/12/2026 : `API-01` de `docs/01` exige de
+« rendre par l'API toute action possible à l'écran », et qu'« un test échoue si une action n'a pas
+d'opération ». Le `markTestSkipped` de `ChannelParityTest` était exactement ce test, et le supprimer
+retirait l'échec sans combler le manque. `docs/01` n'est pas modifié.
+
+| Ce qui est demandé | Écran | API |
+| --- | --- | --- |
+| Marge vendue et marge à terminaison | Livrées | Livrées (`GET /api/projets/{id}`) |
+| Détail du calcul (formule, termes, résultat) | Livré, ouvert depuis le chiffre | **À livrer** : `GET /api/projets/{id}/calculs/{indicateur}` (TASK-167, TASK-168, TASK-169) |
+| Marge perdue | Non affichée sur la fiche projet | Livrée (`GET /api/projets/{id}`) |
+
+Deux manques mis au jour en passant, tous deux traités par `TASK-169` :
+
+- le masquage du coût journalier dans le détail n'est vérifié qu'à l'écran
+  (`MarginDetailMaskingTest`), pas sur les deux accès ;
+- la marge vendue n'a aucun test qui compare l'écran et l'API.
+
 ## Card
 
 > En tant que **chef de projet**,
@@ -90,7 +114,7 @@ Scénario: Projet d'un autre chef de projet
 | Couche | Critère |
 | --- | --- |
 | Interface | Marges sur la fiche projet, détail ouvrable depuis le chiffre |
-| API | GET /api/projets/{id}/calculs/{indicateur} |
+| API | Les marges dans GET /api/projets/{id} ; le détail par GET /api/projets/{id}/calculs/{indicateur} |
 | Persistance | Coût journalier par profil et date d'effet, lu par le calcul |
 
 ## Notes techniques

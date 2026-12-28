@@ -895,10 +895,25 @@ stories:
         at: "2026-12-27T18:05:00Z"
         note: "Selected for sprint 5: the Product Owner answered its own question 3, a short CI is what lets audits run before the merge"
 
+  US-039:
+    title: "Le schema ORM en accord avec la base"
+    status: backlog
+    story_points: 5
+    epic_id: "EPIC-001"
+    priority: "should"
+    dependencies: []
+    tasks: { total: 0, completed: 0, list: [] }
+    acceptance_criteria: { total: 3, validated: 0 }
+    history:
+      - from: "none"
+        to: "backlog"
+        at: "2026-12-28T07:42:25Z"
+        note: "Found during TASK-132 of sprint 5: doctrine:schema:validate is red, and was red before, because 14 of 19 tables have no ORM entity. Product Owner decision of 28/12/2026: backlog, not sprint 5"
+
 cross_cutting_tasks:
   TASK-130:
     title: "Ecrire CHANGELOG.md au format Keep a Changelog, sprints 1 a 4"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-131:
@@ -908,17 +923,17 @@ cross_cutting_tasks:
     estimated_hours: 1
   TASK-132:
     title: "Index (projet_id, date_prevue) sur echeances : migration"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-133:
     title: "Le plan de requete de l'echeancier utilise l'index"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-134:
     title: "docs/05 : ce que l'emploi image de production verifie, et .dockerignore en liste blanche"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-135:
@@ -933,7 +948,7 @@ cross_cutting_tasks:
     estimated_hours: 1
   TASK-137:
     title: "docs/05 : tout paquet declare, et le champ Decisions applicables des stories"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-138:
@@ -968,17 +983,17 @@ cross_cutting_tasks:
     estimated_hours: 2
   TASK-144:
     title: "CLAUDE.md : une phrase de methode pour tout chiffre communique"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-145:
     title: "Remplacer architecture/api.md par un renvoi a docs/openapi.yaml"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 0.5
   TASK-146:
     title: "docs/05 : la repartition reelle de la pyramide des tests et sa raison"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-147:
@@ -988,12 +1003,12 @@ cross_cutting_tasks:
     estimated_hours: 2
   TASK-148:
     title: "Amender US-006 et supprimer le markTestSkipped de ChannelParityTest"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-149:
     title: "ADR-06 remplace par le SVG serveur, et docs/05 mis en accord"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-150:
@@ -1003,17 +1018,17 @@ cross_cutting_tasks:
     estimated_hours: 2
   TASK-151:
     title: "docs/02 porte l'ecart de marge et la part facturee"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-152:
     title: "Les deux regles quittent src/Web pour src/Pilotage"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 2
   TASK-153:
     title: "Les deux regles contre data/resultats_attendus.json"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-154:
@@ -1023,7 +1038,7 @@ cross_cutting_tasks:
     estimated_hours: 2
   TASK-155:
     title: "docs/03 : la liste fermee des lots ; docs/04 : l'ecart U-01 clos et date"
-    status: to-do
+    status: done
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1
   TASK-156:
@@ -1033,6 +1048,21 @@ cross_cutting_tasks:
     estimated_hours: 2
   TASK-157:
     title: "Recete refuse, et la marge ne derive plus"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-167:
+    title: "Describe the calculation-detail operation in the OpenAPI contract"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 1
+  TASK-168:
+    title: "Deliver GET /api/projets/{id}/calculs/{indicateur}, rights included"
+    status: to-do
+    sprint_id: "sprint-5-garde-fous_et_decisions"
+    estimated_hours: 3
+  TASK-169:
+    title: "Screen/API parity of the calculation detail becomes verifiable again"
     status: to-do
     sprint_id: "sprint-5-garde-fous_et_decisions"
     estimated_hours: 1

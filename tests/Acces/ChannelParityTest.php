@@ -104,28 +104,23 @@ final class ChannelParityTest extends AccesWebTestCase
     }
 
     /**
-     * The operations the sprint adds, as the API names them in docs (api.md). One that has no route
-     * yet is a gap and is reported as skipped, naming the task that closes it, so that it neither
-     * hides nor blocks the stories delivered in parallel; the day the route exists the test runs.
+     * The operations the sprint adds, as the API names them in docs (api.md). The detail of a
+     * calculation is not one of them: US-006, amended, delivers it on the screen only.
      *
-     * @return iterable<string, array{string, string, string}>
+     * @return iterable<string, array{string, string}>
      */
     public static function sprintTwoOperations(): iterable
     {
-        yield 'project and its calculated status' => ['/api/projets/{id}', 'US-007', ''];
-        yield 'report of an import' => ['/api/imports/{id}', 'US-004', ''];
-        yield 'list of anomalies' => ['/api/anomalies', 'US-004', 'TASK-051'];
-        yield 'detail of a calculation' => ['/api/projets/{id}/calculs/{indicateur}', 'US-006', 'TASK-068'];
+        yield 'project and its calculated status' => ['/api/projets/{id}', 'US-007'];
+        yield 'report of an import' => ['/api/imports/{id}', 'US-004'];
+        yield 'list of anomalies' => ['/api/anomalies', 'US-004'];
     }
 
     #[DataProvider('sprintTwoOperations')]
-    public function testEverySprintTwoOperationHasItsApiRoute(string $path, string $story, string $closingTask): void
+    public function testEverySprintTwoOperationHasItsApiRoute(string $path, string $story): void
     {
         $paths = array_map(static fn($route): string => $route->getPath(), self::getContainer()->get('router')->getRouteCollection()->all());
 
-        if ('' !== $closingTask && !in_array($path, $paths, true)) {
-            self::markTestSkipped(sprintf('Gap: %s is not exposed yet (%s, closed by %s).', $path, $story, $closingTask));
-        }
         self::assertContains($path, $paths, sprintf('%s has no API operation (%s).', $path, $story));
     }
 

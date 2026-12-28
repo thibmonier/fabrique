@@ -1,4 +1,4 @@
-# TASK-157 — Recete refuse, et la marge ne dérive plus
+# TASK-157 — Recete refusé, et la dérive ne bouge plus
 
 | | |
 | --- | --- |
@@ -12,7 +12,8 @@
 
 Le critère mesurable de U-01, et le cinquième des cinq bloquants à devenir rouge. Le test rejoue
 exactement le scénario de l'audit : saisir « Recete », constater le refus, puis vérifier que la
-marge du projet reste à +12,3 % au lieu de passer à +15,5 %.
+dérive du projet reste à +12,3 % au lieu de passer à +15,5 %. L'assertion porte sur la
+dérive, telle que `audit-ux.md` du sprint 4 la mesure, et non sur la marge.
 
 C'est la forme qui a tenu au sprint 4 : reproduire le défaut lui-même, pas une approximation.
 
@@ -24,7 +25,7 @@ C'est la forme qui a tenu au sprint 4 : reproduire le défaut lui-même, pas une
 ## Critères de validation
 
 - [ ] « Recete » est refuse aux trois entrées
-- [ ] La marge du projet témoin reste à sa valeur attendue
+- [ ] La dérive du projet témoin reste à sa valeur attendue
 - [ ] Retirer la validation rend les deux tests rouges
 - [ ] Les tests citent U-01 et la référence de l'exigence
 
